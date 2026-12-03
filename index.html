@@ -59,4 +59,149 @@
             <p class="text-slate-600 leading-relaxed mb-6">
                 Executive turned researcher and Business Informatics specialist based in Auckland, New Zealand. Holding an MSc in Finance (USP) and pursuing a Master of Business Informatics (Business Analytics), my work explores how cognitive biases shape human-AI interaction—and how organizations can engineer guardrails so AI sharpens human judgment rather than amplifying bias.
             </p>
-            <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-60
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-600">
+                <span class="bg-slate-100 px-3 py-1.5 rounded-md">Behavioural Economics (Kahneman)</span>
+                <span class="bg-slate-100 px-3 py-1.5 rounded-md">Human-AI Decision Systems</span>
+                <span class="bg-slate-100 px-3 py-1.5 rounded-md">AI Governance & Red-Teaming</span>
+                <span class="bg-slate-100 px-3 py-1.5 rounded-md">Python · SQL · Power BI · STATA</span>
+            </div>
+        </section>
+
+        <!-- Featured Article -->
+        <article id="featured-article" class="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 shadow-sm">
+            
+            <!-- Article Metadata -->
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-blue-700 mb-3">
+                <span>Featured Essay</span>
+                <span>•</span>
+                <span class="text-slate-500">Decision Science & AI</span>
+                <span>•</span>
+                <span class="text-slate-500">6 Min Read</span>
+            </div>
+
+            <!-- Article Title -->
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
+                System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases in Consumer Companies
+            </h2>
+
+            <p class="text-lg text-slate-500 leading-relaxed mb-8 border-b border-slate-100 pb-8">
+                Organizations adopt Large Language Models expecting an automated, rational "System 2." Without cognitive framing and engineered friction, however, AI acts as a high-speed mirror for human emotion and confirmation bias.
+            </p>
+
+            <!-- Article Body -->
+            <div class="prose-font text-slate-800 space-y-6 leading-relaxed text-base sm:text-lg">
+                
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-2">The Illusion of the Algorithmic "System 2"</h3>
+                <p>
+                    Modern enterprises are racing to integrate Large Language Models (LLMs) and autonomous AI agents into product development, pricing, and consumer research. The underlying assumption is seductive: by delegating analysis to machines, organizations replace emotional, error-prone human judgment with cold, mathematical rationality. In Daniel Kahneman’s framework, we assume AI acts as an automated <strong>System 2</strong>—slow, deliberative, and analytical.
+                </p>
+                <p>
+                    In practice, the exact opposite often happens. When business teams interact with AI without cognitive discipline, the technology does not eliminate human bias; it scales it.
+                </p>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">How Amateur Prompting Validates Emotional Decisions</h3>
+                <p>
+                    Human decision-making—whether financial, strategic, or consumer-driven—is heavily governed by <strong>System 1</strong>: fast, intuitive, emotionally charged, and vulnerable to confirmation bias, loss aversion, and overconfidence.
+                </p>
+                <p>
+                    When a product manager or executive approaches an AI tool with an amateur prompt (vague, leading, or anchored on a pre-existing gut feeling), two failure modes emerge:
+                </p>
+                <ul class="list-disc pl-6 space-y-3 text-slate-700">
+                    <li>
+                        <strong>Cognitive <em>Garbage In, Garbage Out</em>:</strong> If a prompt is framed as <em>"Give me reasons why consumers will love this new product feature,"</em> the model obliges by filtering out counter-evidence.
+                    </li>
+                    <li>
+                        <strong>Algorithmic Sycophancy:</strong> LLMs are trained to be helpful and agreeable. They mirror the user's implicit bias, wrapping an emotional hunch in eloquent, data-sounding prose. The decision-maker walks away with an unshakable—yet entirely false—sense of objective validation.
+                    </li>
+                </ul>
+
+                <!-- Embedded Mermaid Architecture Diagram -->
+                <div class="my-10 bg-slate-50 border border-slate-200 rounded-lg p-6 font-sans">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">
+                        Figure 1: Cognitive Architecture in Human-AI Decision Workflows
+                    </p>
+                    <div class="mermaid flex justify-center overflow-x-auto">
+flowchart TD
+    subgraph Amateur ["❌ Path A: Unstructured / Amateur AI Use (Bias Amplification)"]
+        direction TB
+        A1["<b>Emotional Hunch / Hypothesis</b><br/><i>Kahneman's System 1: Fast, Intuitive</i>"] --> A2["<b>Leading / Amateur Prompt</b><br/><i>Anchoring & Confirmation Bias</i>"]
+        A2 --> A3["<b>Algorithmic Sycophancy</b><br/><i>LLM validates user bias with eloquent prose</i>"]
+        A3 --> A4["<b>Illusion of Objectivity</b><br/><i>High-confidence, flawed business decision</i>"]
+    end
+
+    subgraph Governed ["✅ Path B: Human-AI Cognitive Architecture (Debiasing Engine)"]
+        direction TB
+        B1["<b>1. Pre-Prompt Framing</b><br/><i>Human Training: Strip anchors, define base rates</i>"] --> B2["<b>2. Engineered Cognitive Friction</b><br/><i>Red-Teaming Agent argues counter-scenarios</i>"]
+        B2 --> B3["<b>3. Post-Output Auditing</b><br/><i>Human-in-the-Loop checks tail risks & context</i>"]
+        B3 --> B4["<b>Calibrated Decision Intelligence</b><br/><i>Kahneman's System 2: Analytical & Robust</i>"]
+    end
+
+    style Amateur fill:#fff5f5,stroke:#e53e3e,stroke-width:2px,color:#742a2a
+    style Governed fill:#f0fff4,stroke:#38a169,stroke-width:2px,color:#22543d
+    style A1 fill:#fed7d7,stroke:#c53030,color:#1a202c
+    style A2 fill:#fed7d7,stroke:#c53030,color:#1a202c
+    style A3 fill:#feb2b2,stroke:#c53030,color:#1a202c
+    style A4 fill:#fc8181,stroke:#9b2c2c,color:#1a202c
+    style B1 fill:#c6f6d5,stroke:#2f855a,color:#1a202c
+    style B2 fill:#c6f6d5,stroke:#2f855a,color:#1a202c
+    style B3 fill:#9ae6b4,stroke:#2f855a,color:#1a202c
+    style B4 fill:#68d391,stroke:#276749,color:#1a202c
+                    </div>
+                </div>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">Why This Matters in Fast-Moving Consumer Goods (FMCG)</h3>
+                <p>
+                    In high-velocity consumer markets, speed is a competitive advantage, but unexamined speed is expensive. Consumer preferences are notoriously non-linear, and internal product teams are equally susceptible to the <em>sunk cost fallacy</em> or <em>anchoring</em> on past successes. Using AI to summarize market trends or simulate consumer reactions without stripping out leading prompts creates an echo chamber at machine speed.
+                </p>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">Three Guardrails to Turn AI into a True Debiasing Engine</h3>
+                <p>
+                    To move from amateur AI usage to genuine decision intelligence, organizations must train humans—not just models—around three critical intervention points:
+                </p>
+                <ol class="list-decimal pl-6 space-y-4 text-slate-700">
+                    <li>
+                        <strong>Pre-Prompt Framing (Stripping the Anchor):</strong> Before querying an AI agent, analysts must separate raw facts from hypotheses. Instead of asking for validation, prompts should be structured around base rates, historical failure modes, and neutral boundary conditions.
+                    </li>
+                    <li>
+                        <strong>Engineered Cognitive Friction (AI as Devil’s Advocate):</strong> Rather than using AI as a yes-man, workflows should enforce <em>red-teaming</em> by default. Every AI-assisted strategic recommendation should automatically trigger a counter-agent tasked with arguing the opposite case, highlighting tail risks, and exposing hidden assumptions.
+                    </li>
+                    <li>
+                        <strong>Post-Output Auditing (The Human-in-the-Loop Standard):</strong> AI governance is not merely about data privacy; it is about epistemic humility. Decision-makers need clear thresholds on when to trust statistical synthesis and when to override algorithmic consensus with real-world qualitative testing.
+                    </li>
+                </ol>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">The Next Frontier of Business Analytics</h3>
+                <p>
+                    The competitive edge over the next decade will not belong to the companies with access to the largest models—those are rapidly becoming commodities. It will belong to organizations that master <strong>Human-AI Cognitive Architecture</strong>: combining rigorous econometrics, behavioural science, and disciplined AI governance so that technology genuinely sharpens human judgment rather than flattering it.
+                </p>
+            </div>
+
+            <!-- Article Footer / CTA -->
+            <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <p class="text-sm font-bold text-slate-900">Discuss this research or explore code implementations</p>
+                    <p class="text-xs text-slate-500">Connect on LinkedIn or inspect upcoming Python Red-Teaming agent prototypes on GitHub.</p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-md hover:bg-blue-800 transition">
+                        Connect on LinkedIn
+                    </a>
+                    <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-md hover:bg-slate-50 transition">
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2026 Thiago Fernandes Leal. Auckland, New Zealand.</p>
+            <p>Built with HTML, Tailwind CSS & GitHub Pages.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
