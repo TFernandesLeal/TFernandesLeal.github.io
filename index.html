@@ -36,10 +36,10 @@
                 </div>
             </a>
             <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Essays</a>
+                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Essays (4)</a>
                 <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Research Focus</a>
-                <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
-                <a href="https://github.com/TFernandesLeal" target="_blank" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
+                <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
+                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
             </div>
         </div>
     </nav>
@@ -63,7 +63,7 @@
                     <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition shadow-lg shadow-amber-500/20">
                         Explore Essays & Case Studies ↓
                     </a>
-                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
                         Connect on LinkedIn
                     </a>
                 </div>
@@ -74,7 +74,7 @@
     <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-6 py-12">
 
-        <!-- HOME VIEW: Cards Grid (Clean, Not Overwhelming) -->
+        <!-- HOME VIEW: Cards Grid -->
         <div id="home-view">
             
             <!-- Filter Pills -->
@@ -84,15 +84,15 @@
                     <p class="text-sm text-slate-500">Click any card to read the full essay and inspect architecture diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all')" class="filter-btn active px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (3)</button>
-                    <button onclick="filterArticles('behavioural')" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Behavioural AI</button>
-                    <button onclick="filterArticles('governance')" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Governance & ROI</button>
-                    <button onclick="filterArticles('nz-case')" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies</button>
+                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (4)</button>
+                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Behavioural AI</button>
+                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Governance & ROI</button>
+                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
             </div>
 
             <!-- Dynamic Cards Grid -->
-            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
                 <!-- Cards injected cleanly by JavaScript -->
             </div>
 
@@ -139,8 +139,8 @@
                 <span class="text-white font-bold">Thiago Fernandes Leal</span> · Auckland, New Zealand
             </div>
             <div class="flex gap-6">
-                <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" class="hover:text-amber-400 transition">LinkedIn</a>
-                <a href="https://github.com/TFernandesLeal" target="_blank" class="hover:text-amber-400 transition">GitHub</a>
+                <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">LinkedIn</a>
+                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">GitHub</a>
             </div>
         </div>
     </footer>
@@ -154,7 +154,7 @@
                 id: "system-1-ai",
                 category: "behavioural",
                 tag: "Behavioural AI · Kahneman",
-                accent: "amber",
+                badgeStyle: "bg-amber-50 text-amber-700",
                 readTime: "6 min read",
                 date: "January 2027",
                 title: "System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases",
@@ -190,7 +190,7 @@
                 id: "autonomy-paradox",
                 category: "governance",
                 tag: "Enterprise AI · FinOps",
-                accent: "emerald",
+                badgeStyle: "bg-emerald-50 text-emerald-700",
                 readTime: "5 min read",
                 date: "January 2027",
                 title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect ROI",
@@ -218,7 +218,7 @@
                 id: "nz-sisp-sovereignty",
                 category: "nz-case",
                 tag: "NZ Case Study · Data Governance",
-                accent: "indigo",
+                badgeStyle: "bg-indigo-50 text-indigo-700",
                 readTime: "6 min read",
                 date: "December 2026",
                 title: "De-Siloing Tertiary Education: API Architecture, ISO 31000 & Māori Data Sovereignty",
@@ -241,6 +241,60 @@
                     <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Te Tiriti & Phased Implementation</h3>
                     <p class="mb-4">Guided by <em>Te Mana Raraunga</em> principles, Māori learner records require sovereign onshore hosting and Iwi governance before predictive retention models can be ethically piloted across a 36-month API modernization roadmap.</p>
                 `
+            },
+            {
+                id: "schoolbridge-system-architecture",
+                category: "nz-case",
+                tag: "Systems Architecture · Python & SQL",
+                badgeStyle: "bg-purple-50 text-purple-700",
+                readTime: "7 min read",
+                date: "December 2026",
+                title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
+                summary: "How we translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL locking, and clean GRASP/SOLID patterns.",
+                diagramTitle: "Figure 4: Concurrency-Safe Shift Booking & Async Notification Sequence",
+                mermaid: `sequenceDiagram
+    actor Volunteer
+    participant UI as ShiftBookingForm
+    participant Ctrl as BookingController
+    participant Repo as IBookingRepository
+    participant DB as MySQL (Row Lock)
+    participant MQ as MessageQueue
+
+    Volunteer->>UI: confirmBooking(shiftID, volID, idempotencyKey)
+    UI->>Ctrl: reserveShift(shiftID, volID)
+    Ctrl->>DB: BEGIN TRANSACTION
+    Ctrl->>Repo: lockShift(shiftID)
+    Repo->>DB: SELECT remaining_slots ... FOR UPDATE
+    alt remainingSlots > 0
+        Repo->>DB: UPDATE remaining_slots - 1 & INSERT booking
+        DB-->>Ctrl: COMMIT
+        Ctrl--)MQ: publishEvent(VolunteerBookedEvent) [Async]
+        Ctrl-->>UI: BookingResultDTO (Success)
+    else remainingSlots == 0
+        DB-->>Ctrl: ROLLBACK
+        Ctrl-->>UI: ErrorDTO (Shift Full)
+    end`,
+                bodyHtml: `
+                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Why Community Software Demands Enterprise Rigor</h3>
+                    <p class="mb-4">A primary school donation and volunteer portal appears simple on the surface, yet it faces sharp operational constraints: burst traffic on event mornings, zero tolerance for double-booked shifts, strict compliance with New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> principles. Using a <strong>Hybrid SDLC</strong>, we locked down core database integrity and privacy boundaries upfront while iterating rapidly on volunteer-facing workflows.</p>
+                    
+                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Translating Cultural Values into Schema Constraints</h3>
+                    <p class="mb-4">Guided by <strong>Koha</strong> (giving with dignity and reciprocity) and <strong>Kaitiakitanga</strong> (responsible guardianship), ethical principles were engineered directly into the relational model rather than treated as UI afterthoughts:</p>
+                    <ul class="list-disc pl-6 space-y-2 mb-4">
+                        <li><strong>Anonymous Giving by Design:</strong> Instead of forcing donor registration, <code>DonorProfile</code> was decoupled to an optional <code>0..1</code> relationship using a nullable foreign key (<code>ON DELETE SET NULL</code>), protecting donor <em>mana</em> while preserving accurate inventory logs.</li>
+                        <li><strong>Data Minimization & Purging:</strong> Automated retention policies anonymize donor contact records 12 months post-event, enforcing strict purpose limitation under the Privacy Act 2020.</li>
+                        <li><strong>Bilingual & Inclusive UX:</strong> Embedding <em>Te Reo Māori</em> terminology (<em>Tuku Koha</em>, <em>Tūao</em>) alongside WCAG 2.1 AA mobile workflows for diverse community volunteers.</li>
+                    </ul>
+
+                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Solving Concurrency & Scalability Under Burst Load</h3>
+                    <p class="mb-4">When shift schedules open or drop-off mornings peak, concurrent requests can cause race conditions or exhaust database connections. Our architecture addresses both:</p>
+                    <ul class="list-disc pl-6 space-y-2 mb-4">
+                        <li><strong>Pessimistic Row Locking:</strong> <code>IBookingRepository</code> wraps capacity checks and booking inserts inside an ACID transaction using <code>SELECT ... FOR UPDATE</code> and a composite <code>UNIQUE(shift_id, volunteer_id)</code> constraint—physically preventing overbooking.</li>
+                        <li><strong>Atomic Inventory Integrity:</strong> Donation intake commits donor consent, item records, and stock increments inside a single <code>READ_COMMITTED</code> transaction so physical stock never drifts from ledger reports.</li>
+                        <li><strong>Decoupled Extensibility (GRASP & SOLID):</strong> Volatile item pricing is isolated via <code>PricingPatternFactory</code> (Strategy Pattern), while PDF barcode generation and bilingual <code>.ics</code> calendar invites are offloaded to an asynchronous message queue.</li>
+                    </ul>
+                    <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland), and carried forward into a working Python/Django prototype.</p>
+                `
             }
         ];
 
@@ -252,7 +306,7 @@
                 <div onclick="openArticle('${article.id}')" class="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between cursor-pointer card-hover">
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-3">
-                            <span class="px-2.5 py-1 rounded-md bg-${article.accent}-50 text-${article.accent}-700">${article.tag}</span>
+                            <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${article.tag}</span>
                             <span class="text-slate-400 font-medium">${article.readTime}</span>
                         </div>
                         <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${article.title}</h3>
@@ -266,13 +320,15 @@
             `).join('');
         }
 
-        function filterArticles(category) {
+        function filterArticles(category, clickedBtn) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('bg-slate-900', 'text-white');
                 btn.classList.add('bg-white', 'text-slate-600');
             });
-            event.target.classList.remove('bg-white', 'text-slate-600');
-            event.target.classList.add('bg-slate-900', 'text-white');
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-white', 'text-slate-600');
+                clickedBtn.classList.add('bg-slate-900', 'text-white');
+            }
             renderCards(category);
         }
 
@@ -303,6 +359,21 @@
 
                 <div class="editorial-body text-slate-800">
                     ${article.bodyHtml}
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">Discuss this architecture or inspect code implementations</p>
+                        <p class="text-xs text-slate-500">Connect on LinkedIn or view Python/SQL repositories on GitHub.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-700 transition">
+                            Connect on LinkedIn
+                        </a>
+                        <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-semibold rounded-lg hover:bg-slate-50 transition">
+                            View GitHub
+                        </a>
+                    </div>
                 </div>
             `;
 
