@@ -288,6 +288,125 @@ flowchart LR
                 </div>
             </div>
         </article>
+        <!-- ARTICLE 3 (Applied Case Study from MBI800) -->
+        <article id="article-3" class="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 shadow-sm mt-12 scroll-mt-24">
+            
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-purple-700 mb-3">
+                <span>Case Study 03</span>
+                <span>•</span>
+                <span class="text-slate-500">Strategic IS & Data Sovereignty (NZ)</span>
+                <span>•</span>
+                <span class="text-slate-500">6 Min Read</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
+                De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty
+            </h2>
+
+            <p class="text-lg text-slate-500 leading-relaxed mb-8 border-b border-slate-100 pb-8">
+                Why legacy spreadsheet workflows create compliance exposure under New Zealand's Privacy Act 2020—and how a phased RESTful API and onshore data architecture enables ethical predictive analytics.
+            </p>
+
+            <div class="prose-font text-slate-800 space-y-6 leading-relaxed text-base sm:text-lg">
+                
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-2">The Hidden Cost of Manual Spreadsheets</h3>
+                <p>
+                    Across mid-sized tertiary institutions, operational friction rarely stems from a lack of software—it stems from disconnected databases. When Student Management Systems (SMS), Learning Management Systems (LMS), and finance ledgers operate in silos, staff rely on manual CSV exports and unencrypted spreadsheets to bridge the gap.
+                </p>
+                <p>
+                    Applying Kim’s <strong>Systems Thinking Iceberg Model</strong> reveals that visible symptoms—such as 3-day reporting delays or mismatched student records—are driven by deep mental models (<em>"spreadsheets are easiest"</em>) and structural gaps in API governance.
+                </p>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">Regulatory & Cultural Imperatives in Aotearoa New Zealand</h3>
+                <p>
+                    Modernizing data infrastructure in New Zealand requires aligning technical architecture with statutory and cultural obligations before deploying AI or predictive retention models:
+                </p>
+                <ul class="list-disc pl-6 space-y-3 text-slate-700">
+                    <li>
+                        <strong>Privacy Act 2020 (IPP 3A, 5 & 8):</strong> Manual email transfers of student records violate strict security safeguards and data accuracy mandates, exposing institutions to statutory breach notifications.
+                    </li>
+                    <li>
+                        <strong>Te Tiriti o Waitangi & Māori Data Sovereignty:</strong> Guided by <em>Te Mana Raraunga</em> principles, Māori learner data is recognized as <em>taonga</em>. Storing sensitive records offshore without Iwi governance creates jurisdictional and cultural risk.
+                    </li>
+                    <li>
+                        <strong>ISO 31000 Risk Prioritization:</strong> Rating operational, security, and cultural risks on a Likelihood × Impact matrix demonstrates that foundational API integration and Role-Based Access Control (RBAC) must precede advanced analytics.
+                    </li>
+                </ul>
+
+                <!-- Embedded Mermaid ER Diagram -->
+                <div class="my-10 bg-slate-50 border border-slate-200 rounded-lg p-6 font-sans">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">
+                        Figure 3: Normalized Relational Schema for Unified SMS/LMS & Sovereignty Governance
+                    </p>
+                    <div class="mermaid flex justify-center overflow-x-auto">
+erDiagram
+    FACULTY ||--o{ COURSE : administers
+    COURSE ||--o{ ENROLMENT : contains
+    STUDENT ||--o{ ENROLMENT : completes
+    STUDENT ||--o{ FINANCE_RECORD : generates
+    STUDENT ||--o{ INTERVENTION_ALERT : receives
+
+    STUDENT {
+        int StudentID PK
+        string FullName
+        string IwiAffiliation
+        boolean TeTiritiOnshoreHosting
+    }
+    ENROLMENT {
+        int EnrolmentID PK
+        int StudentID FK
+        int CourseID FK
+        string AcademicStatus
+        date LastSubmission
+    }
+    FINANCE_RECORD {
+        int InvoiceID PK
+        int StudentID FK
+        decimal Balance
+        string PaymentStatus
+    }
+    INTERVENTION_ALERT {
+        int AlertID PK
+        int StudentID FK
+        string RiskCategory
+        date AlertDate
+    }
+                    </div>
+                </div>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">A 36-Month Phased Execution Roadmap</h3>
+                <p>
+                    To avoid high-risk "big bang" IT failures, transformation is sequenced across three horizons:
+                </p>
+                <ol class="list-decimal pl-6 space-y-3 text-slate-700">
+                    <li>
+                        <strong>Horizon 1 — Stabilize & Secure (Months 1–12):</strong> Deploy a RESTful API middleware gateway connecting SMS and finance, enforce MFA/RBAC, repatriate student records to Aotearoa cloud regions, and permanently retire shadow-IT spreadsheets.
+                    </li>
+                    <li>
+                        <strong>Horizon 2 — Integrate & Empower (Months 13–24):</strong> Launch a Te Tiriti-aligned bilingual portal and roll out real-time retention dashboards to academic support leads.
+                    </li>
+                    <li>
+                        <strong>Horizon 3 — Innovate & Scale (Months 25–36):</strong> Pilot ethical, AI-driven early-intervention models co-designed with Iwi representatives to support student completion without deficit-based profiling.
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Article Footer / CTA -->
+            <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <p class="text-sm font-bold text-slate-900">Interested in Strategic IS Architecture & Data Governance?</p>
+                    <p class="text-xs text-slate-500">Adapted from Strategic Information Systems Planning research (Auckland, NZ).</p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-purple-700 text-white text-sm font-medium rounded-md hover:bg-purple-800 transition">
+                        Connect on LinkedIn
+                    </a>
+                    <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-md hover:bg-slate-50 transition">
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+        </article>
 
     </main>
 
