@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: 'Inter', sans-serif;
             color: #1e293b;
@@ -33,7 +36,7 @@
                 <p class="text-xs text-slate-500 font-medium">AI & Business Transformation · Behavioural Decision Architecture · Auckland, NZ</p>
             </div>
             <nav class="flex items-center space-x-5 text-sm font-medium text-slate-600">
-                <a href="#featured-article" class="hover:text-slate-900 transition">Research & Essays</a>
+                <a href="#articles-index" class="hover:text-slate-900 transition">Essays (2)</a>
                 <a href="#about" class="hover:text-slate-900 transition">About</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-blue-700 font-semibold transition flex items-center gap-1">
                     LinkedIn ↗
@@ -49,7 +52,7 @@
     <main class="max-w-4xl mx-auto px-6 py-12">
 
         <!-- Hero / Positioning Banner -->
-        <section id="about" class="bg-white rounded-xl border border-slate-200 p-8 mb-12 shadow-sm">
+        <section id="about" class="bg-white rounded-xl border border-slate-200 p-8 mb-8 shadow-sm">
             <div class="inline-block px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider rounded-full mb-4">
                 Research & Applied Analytics Portfolio
             </div>
@@ -67,19 +70,38 @@
             </div>
         </section>
 
-        <!-- Featured Article -->
-        <article id="featured-article" class="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 shadow-sm">
+        <!-- Articles Directory / Quick Navigation -->
+        <section id="articles-index" class="mb-12">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 px-1">Published Essays & Architecture Notes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="#article-1" class="block bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-600 transition shadow-sm group">
+                    <span class="text-xs font-semibold text-blue-700 uppercase tracking-wider">01 · Decision Science & AI</span>
+                    <h3 class="font-bold text-slate-900 mt-1 group-hover:text-blue-700 transition">
+                        System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-2">Kahneman's dual-system theory, algorithmic sycophancy, and red-teaming workflows.</p>
+                </a>
+                <a href="#article-2" class="block bg-white p-5 rounded-xl border border-slate-200 hover:border-emerald-600 transition shadow-sm group">
+                    <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">02 · Enterprise AI Governance</span>
+                    <h3 class="font-bold text-slate-900 mt-1 group-hover:text-emerald-700 transition">
+                        The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect ROI
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-2">Bounded autonomy, financial risk controls, and deterministic vs. probabilistic boundaries.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ARTICLE 1 -->
+        <article id="article-1" class="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 shadow-sm mb-12 scroll-mt-24">
             
-            <!-- Article Metadata -->
             <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-blue-700 mb-3">
-                <span>Featured Essay</span>
+                <span>Essay 01</span>
                 <span>•</span>
                 <span class="text-slate-500">Decision Science & AI</span>
                 <span>•</span>
                 <span class="text-slate-500">6 Min Read</span>
             </div>
 
-            <!-- Article Title -->
             <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
                 System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases in Consumer Companies
             </h2>
@@ -88,7 +110,6 @@
                 Organizations adopt Large Language Models expecting an automated, rational "System 2." Without cognitive framing and engineered friction, however, AI acts as a high-speed mirror for human emotion and confirmation bias.
             </p>
 
-            <!-- Article Body -->
             <div class="prose-font text-slate-800 space-y-6 leading-relaxed text-base sm:text-lg">
                 
                 <h3 class="font-sans text-xl font-bold text-slate-900 pt-2">The Illusion of the Algorithmic "System 2"</h3>
@@ -115,7 +136,7 @@
                     </li>
                 </ul>
 
-                <!-- Embedded Mermaid Architecture Diagram -->
+                <!-- Embedded Mermaid Diagram 1 -->
                 <div class="my-10 bg-slate-50 border border-slate-200 rounded-lg p-6 font-sans">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">
                         Figure 1: Cognitive Architecture in Human-AI Decision Workflows
@@ -175,15 +196,90 @@ flowchart TD
                     The competitive edge over the next decade will not belong to the companies with access to the largest models—those are rapidly becoming commodities. It will belong to organizations that master <strong>Human-AI Cognitive Architecture</strong>: combining rigorous econometrics, behavioural science, and disciplined AI governance so that technology genuinely sharpens human judgment rather than flattering it.
                 </p>
             </div>
+        </article>
+
+        <!-- ARTICLE 2 -->
+        <article id="article-2" class="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 shadow-sm scroll-mt-24">
+            
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3">
+                <span>Essay 02</span>
+                <span>•</span>
+                <span class="text-slate-500">Enterprise AI Governance & Finance</span>
+                <span>•</span>
+                <span class="text-slate-500">5 Min Read</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
+                The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect Measurable ROI
+            </h2>
+
+            <p class="text-lg text-slate-500 leading-relaxed mb-8 border-b border-slate-100 pb-8">
+                A growing wave of SaaS and enterprise AI deployments are quietly rolled back within months of launch. The root cause is rarely model accuracy—it is the failure to separate deterministic financial controls from probabilistic reasoning.
+            </p>
+
+            <div class="prose-font text-slate-800 space-y-6 leading-relaxed text-base sm:text-lg">
+                
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-2">The Anatomy of an Enterprise AI Rollback</h3>
+                <p>
+                    Across boardrooms, the mandate to deploy autonomous AI agents has outpaced operational governance. Companies rush to replace human-led workflows—such as accounts payable reconciliation, dynamic pricing, and customer dispute resolution—with end-to-end LLM pipelines. Yet a pattern has emerged: impressive proof-of-concept demos collapse under production edge cases, forcing costly rollbacks.
+                </p>
+                <p>
+                    From a financial and systems-architecture perspective, these failures stem from a category error: treating <strong>probabilistic language models</strong> as if they were <strong>deterministic accounting engines</strong>.
+                </p>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">Deterministic Rules vs. Probabilistic Reasoning</h3>
+                <p>
+                    An LLM excels at unstructured synthesis—extracting line items from a messy PDF invoice, classifying customer sentiment, or drafting policy exceptions. However, when asked to enforce strict mathematical invariants (such as multi-currency tax compliance, duplicate detection, or margin thresholds), pure prompt-based reasoning introduces unacceptable tail risk.
+                </p>
+                <p>
+                    To achieve sustainable ROI without silent financial leakage, enterprise AI must be designed around <strong>Bounded Autonomy</strong>:
+                </p>
+                <ul class="list-disc pl-6 space-y-3 text-slate-700">
+                    <li>
+                        <strong>AI for Perception & Structuring:</strong> Use LLMs to parse messy inputs, map unstructured context, and propose classifications.
+                    </li>
+                    <li>
+                        <strong>Deterministic Code for Validation:</strong> Pass AI outputs through strict Python/SQL business rules, schema validators, and threshold checks before any ledger or database state is altered.
+                    </li>
+                    <li>
+                        <strong>Exception-Based Human Escalation:</strong> Route only anomalous, high-variance, or out-of-policy transactions to human analysts—preserving operational speed while eliminating catastrophic errors.
+                    </li>
+                </ul>
+
+                <!-- Embedded Mermaid Diagram 2 -->
+                <div class="my-10 bg-slate-50 border border-slate-200 rounded-lg p-6 font-sans">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">
+                        Figure 2: Hybrid Deterministic-Probabilistic Control Loop for Enterprise AI
+                    </p>
+                    <div class="mermaid flex justify-center overflow-x-auto">
+flowchart LR
+    I["<b>Unstructured Input</b><br/><i>Invoices, Contracts, Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM)</b><br/><i>Extraction & Semantic Parsing</i>"]
+    LLM --> DET["<b>Deterministic Guardrails</b><br/><i>Python / SQL Rules & Thresholds</i>"]
+    DET -->|"Pass (Within Tolerance)"| AUTO["<b>Automated Execution</b><br/><i>Database Commit & Audit Log</i>"]
+    DET -->|"Flag (Anomaly / High Value)"| HITL["<b>Human-in-the-Loop</b><br/><i>Analyst Review & Exception Audit</i>"]
+
+    style I fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    style LLM fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    style DET fill:#fef3c7,stroke:#d97706,color:#0f172a
+    style AUTO fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    style HITL fill:#fee2e2,stroke:#dc2626,color:#0f172a
+                    </div>
+                </div>
+
+                <h3 class="font-sans text-xl font-bold text-slate-900 pt-4">Measuring True AI Return on Capital</h3>
+                <p>
+                    In corporate finance, capital allocation requires accounting for both expected yield and downside variance. Measuring AI success solely by "hours saved" ignores the hidden cost of exception remediation and audit failures. True enterprise AI maturity occurs when organizations track <strong>straight-through processing accuracy</strong> alongside <strong>exception capture rates</strong>—turning AI from a fragile novelty into auditable financial infrastructure.
+                </p>
+            </div>
 
             <!-- Article Footer / CTA -->
             <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <p class="text-sm font-bold text-slate-900">Discuss this research or explore code implementations</p>
-                    <p class="text-xs text-slate-500">Connect on LinkedIn or inspect upcoming Python Red-Teaming agent prototypes on GitHub.</p>
+                    <p class="text-xs text-slate-500">Connect on LinkedIn or inspect Python/SQL reconciliation and Red-Teaming prototypes on GitHub.</p>
                 </div>
                 <div class="flex gap-3">
-                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-md hover:bg-blue-800 transition">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-md hover:bg-slate-700 transition">
                         Connect on LinkedIn
                     </a>
                     <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-md hover:bg-slate-50 transition">
