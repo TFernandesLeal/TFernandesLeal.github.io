@@ -12,11 +12,21 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f5f7; color: #111827; }
-        .editorial-body { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.8; }
-        .glass-nav { background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px); }
+        .editorial-body { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.85; color: #1e293b; }
+        .editorial-body h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.5rem; color: #0f172a; margin-top: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+        .editorial-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.2rem; color: #1e293b; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        .editorial-body p { margin-bottom: 1.25rem; }
+        .editorial-body ul, .editorial-body ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .editorial-body li { margin-bottom: 0.65rem; }
+        .editorial-body pre { font-family: 'JetBrains Mono', monospace; background-color: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 0.75rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; margin: 1.75rem 0; border: 1px solid #1e293b; }
+        .editorial-body code:not(pre code) { font-family: 'JetBrains Mono', monospace; background-color: #f1f5f9; color: #0f172a; padding: 0.15rem 0.4rem; border-radius: 0.3rem; font-size: 0.88em; }
+        .editorial-body table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; }
+        .editorial-body th { background-color: #f8fafc; text-align: left; padding: 0.75rem 1rem; border-bottom: 2px solid #cbd5e1; font-weight: 700; color: #0f172a; }
+        .editorial-body td { padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        .glass-nav { background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(12px); }
         .card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
         .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04); }
     </style>
@@ -36,15 +46,15 @@
                 </div>
             </a>
             <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Essays (5)</a>
-                <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Background & Pillars</a>
+                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers & Essays</a>
+                <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Pillars</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
                 <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
             </div>
         </div>
     </nav>
 
-    <!-- Warm & High-Contrast Hero Section (Synced with LinkedIn) -->
+    <!-- Hero Section -->
     <header id="hero-section" class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:24px_24px]"></div>
         <div class="max-w-5xl mx-auto px-6 py-16 sm:py-20 relative z-10">
@@ -57,10 +67,10 @@
                     Engineering environments and AI systems that sharpen <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">human judgment</span>.
                 </h1>
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
-                    Hi, I'm <strong>Thiago Leal</strong>. With <strong>20+ years of executive experience</strong>—including scaling an EdTech company as CEO across 200+ schools—I integrate <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>Neuroeconomics</strong>, <strong>Financial Governance</strong>, and <strong>Applied AI</strong> to build systems that align technology with how people actually decide.
+                    Hi, I'm <strong>Thiago Leal</strong>. With <strong>20+ years of executive experience</strong>—including scaling an EdTech company as CEO across 200+ schools—I integrate <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>Neuroeconomics</strong>, <strong>Financial Governance</strong>, and <strong>Applied AI</strong> into auditable, data-driven architectures.
                 </p>
 
-                <!-- Synced Credentials & Toolkit Strip -->
+                <!-- Credentials & Toolkit Strip -->
                 <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300 mb-8">
                     <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">MBI Business Analytics (Yoobee, NZ)</span>
                     <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">MBA Finance & Management (USP)</span>
@@ -71,7 +81,7 @@
 
                 <div class="flex flex-wrap gap-3">
                     <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition shadow-lg shadow-amber-500/20">
-                        Explore Essays & Case Studies ↓
+                        Read Technical Whitepapers ↓
                     </a>
                     <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
                         Connect on LinkedIn
@@ -84,29 +94,25 @@
     <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-6 py-12">
 
-        <!-- HOME VIEW: Cards Grid -->
+        <!-- HOME VIEW -->
         <div id="home-view">
-            
-            <!-- Filter Pills -->
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Essays, Choice Design & Systems Architecture</h2>
-                    <p class="text-sm text-slate-500">Select any card to read the full analysis and inspect architecture diagrams.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Technical Whitepapers & Case Studies</h2>
+                    <p class="text-sm text-slate-500">Long-form architectural analyses with Python/SQL implementations, trade-off matrices, and Mermaid diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (5)</button>
-                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Behavioural & Nudge (2)</button>
+                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All</button>
+                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition</button>
                     <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">AI Governance & ROI</button>
-                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
+                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies</button>
                 </div>
             </div>
 
-            <!-- Dynamic Cards Grid -->
-            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-                <!-- Cards injected cleanly by JavaScript -->
-            </div>
+            <!-- Cards Grid -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16"></div>
 
-            <!-- Research Pillars & Executive Track Record -->
+            <!-- Pillars -->
             <section id="focus" class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Executive Foundation & Analytical Pillars</h3>
                 <h2 class="text-xl font-bold text-slate-900 mb-6">Bridging Operations, People, Technology & Data</h2>
@@ -135,12 +141,12 @@
             </section>
         </div>
 
-        <!-- FOCUSED READER VIEW (Opens when clicking a card) -->
+        <!-- FOCUSED READER VIEW -->
         <div id="reader-view" class="hidden">
             <button onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition">
-                ← Back to All Essays
+                ← Back to All Whitepapers
             </button>
-            <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-14 shadow-sm">
+            <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-14 shadow-sm max-w-4xl mx-auto">
                 <!-- Full article renders here -->
             </article>
         </div>
@@ -161,193 +167,273 @@
     </footer>
 
     <!-- =====================================================================
-         CONTENT REPOSITORY (ADD NEW ARTICLES HERE ONLY - NO HTML LAYOUT NEEDED)
+         DEEP-DIVE CONTENT REPOSITORY
          ===================================================================== -->
     <script>
         const ARTICLES = [
             {
                 id: "digital-choice-architecture-nudge",
                 category: "behavioural",
-                tag: "Choice Architecture · Nudge",
+                tag: "Choice Architecture · Nudge & Neuroeconomics",
                 badgeStyle: "bg-sky-50 text-sky-700",
-                readTime: "6 min read",
-                date: "January 2027",
-                title: "Digital Choice Architecture: How AI Copilots and Consumer Apps Nudge Decisions—For Better or Worse",
-                summary: "Drawing on Thaler & Sunstein's Nudge and Neuroeconomics, there is no neutral user interface or unbiased AI default. Here is how organizations design ethical choice environments instead of manipulative sludge.",
-                diagramTitle: "Figure 1: Choice Architecture Spectrum in Digital & AI Products",
-                mermaid: `flowchart LR
-    ENV["<b>Digital Environment</b><br/><i>UI Defaults, AI Recommendations & Checkout Flows</i>"] --> DESIGN{"<b>Architectural Intent</b>"}
-    DESIGN -->|"Libertarian Paternalism"| NUDGE["<b>Ethical Nudge</b><br/><i>Transparent defaults, cooling-off friction, clear base rates</i>"]
-    DESIGN -->|"Dark Patterns / Friction"| SLUDGE["<b>Manipulative Sludge</b><br/><i>Hidden opt-outs, urgency traps, sycophantic AI</i>"]
-    NUDGE --> OUT1["<b>Sustained Trust & Retention</b><br/><i>Aligned consumer & enterprise value</i>"]
-    SLUDGE --> OUT2["<b>Short-Term Extraction</b><br/><i>Regret, churn & regulatory risk</i>"]
+                readTime: "11 min read",
+                date: "December 2026",
+                title: "Engineering Digital Choice Architecture: Designing Ethical Nudges vs. Manipulative Sludge in Consumer Apps and AI Copilots",
+                summary: "A deep-dive architectural framework translating Thaler & Sunstein's NUDGES model and neuroeconomic decision theory into production UI defaults, recommendation engines, and Python-based AI guardrails.",
+                diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products",
+                mermaid: `flowchart TD
+    USER["<b>User / Decision-Maker</b><br/><i>Bounded Rationality & Status Quo Bias</i>"] --> ENV["<b>Digital Choice Environment</b><br/><i>Ranking Order, Defaults, Framing & AI Copilots</i>"]
+    ENV --> GATE{"<b>Governance & Regulatory Filter</b><br/><i>Privacy Act 2020 · Fair Trading · Ethics</i>"}
+    
+    GATE -->|"Transparent & Welfare-Enhancing"| NUDGE["<b>Libertarian Paternalism (Nudge)</b><br/>• Privacy-first opt-in defaults<br/>• Base-rate & total-cost mapping<br/>• Constructive cooling-off friction"]
+    GATE -->|"Opaque / Exploitative Friction"| SLUDGE["<b>Manipulative Sludge (Dark Patterns)</b><br/>• Pre-checked recurring add-ons<br/>• Artificial scarcity countdowns<br/>• Labyrinthine cancellation flows"]
 
-    style ENV fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    NUDGE --> METRICS1["<b>Long-Term Value Creation</b><br/><i>High LTV, Low Churn, Regulatory Resilience</i>"]
+    SLUDGE --> METRICS2["<b>Value Extraction & Decay</b><br/><i>Chargebacks, Brand Erosion, Enforcement Fines</i>"]
+
+    style ENV fill:#e0f2fe,stroke:#0284c7,color:#0f172a
     style NUDGE fill:#dcfce7,stroke:#16a34a,color:#0f172a
     style SLUDGE fill:#fee2e2,stroke:#dc2626,color:#0f172a
-    style OUT1 fill:#ecfdf5,stroke:#059669,color:#065f46
-    style OUT2 fill:#fef2f2,stroke:#b91c1c,color:#7f1d1d`,
+    style METRICS1 fill:#ecfdf5,stroke:#059669,color:#065f46
+    style METRICS2 fill:#fef2f2,stroke:#b91c1c,color:#7f1d1d`,
                 bodyHtml: `
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">There Is No Neutral Interface</h3>
-                    <p class="mb-4">In <em>Nudge</em>, Richard Thaler and Cass Sunstein demonstrate a foundational truth of decision science and neuroeconomics: every environment shapes choice. Just as the placement of food in a cafeteria alters eating habits without banning any option, the ordering of search results, default privacy toggles, and the phrasing of an AI assistant’s recommendation silently steer human decisions.</p>
-                    <p class="mb-4">For consumer brands and enterprise software teams alike, the strategic question is never <em>whether</em> to influence users—it is whether that influence is engineered transparently as an empowering <strong>nudge</strong> or weaponized as friction-heavy <strong>sludge</strong>.</p>
-                    
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Four Levers of AI-Powered Choice Architecture</h3>
-                    <ul class="list-disc pl-6 space-y-3 mb-4">
-                        <li><strong>Smart Defaults (Status Quo Bias):</strong> Humans overwhelmingly stick with pre-selected options. In enterprise analytics and consumer apps, setting privacy-preserving or financially prudent defaults (such as opt-in data sharing or automated savings allocations) protects users while preserving full freedom to opt out.</li>
-                        <li><strong>Structured Mapping (Translating Complexity):</strong> Consumers struggle to compare multi-attribute products or financial trade-offs. AI copilots add genuine value when they translate technical specifications or interest rates into concrete, relatable outcomes rather than overwhelming users with raw numbers.</li>
-                        <li><strong>Constructive Friction (Cooling-Off Prompts):</strong> While e-commerce optimizes for one-click speed, high-stakes actions—such as irreversible financial transfers, enterprise database commits, or large credit commitments—benefit from intentional micro-friction that prompts deliberate verification.</li>
-                        <li><strong>Timely Feedback Loops:</strong> Systems guide better behavior when they surface immediate, non-judgmental feedback—such as showing a manager the historical base-rate failure of similar projects before budget sign-off.</li>
-                    </ul>
+                    <h2>1. The Myth of the Neutral User Interface</h2>
+                    <p>In classical microeconomics, agents are modeled as <em>Homo economicus</em>—possessing stable preferences, infinite computational bandwidth, and immunity to how choices are framed. Decades of empirical research in <strong>neuroeconomics</strong> and <strong>behavioural decision science</strong> demonstrate the exact opposite: human preferences are frequently constructed on the spot, heavily anchored by the immediate environment in which a decision occurs.</p>
+                    <p>Richard Thaler and Cass Sunstein formalized this insight through the concept of <strong>Choice Architecture</strong>. Just as a school cafeteria director influences dietary outcomes simply by placing fruit at eye level and desserts further back—without banning any food—every digital product manager, data scientist, and AI engineer is a choice architect. The sequence in which search results appear, the pre-selected tier on a SaaS pricing table, and the confidence tone of an LLM copilot are never neutral. They systematically steer human behavior.</p>
 
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Why Consumer Brands Win with Ethical Nudges</h3>
-                    <p class="mb-4">In fast-moving consumer markets, manipulative dark patterns ("sludge") may temporarily inflate conversion metrics, but they erode brand equity and trigger customer churn. Combining behavioural choice architecture with data analytics allows product teams to build self-reinforcing trust: guiding customers toward products and habits that genuinely fit their needs.</p>
+                    <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
+                        <strong>Core Strategic Thesis:</strong> Organizations cannot opt out of influencing user decisions. The only strategic choice is whether influence is architected transparently as a welfare-enhancing <strong>Nudge</strong>—which builds customer lifetime value (LTV)—or weaponized as friction-heavy <strong>Sludge</strong>, which trades short-term conversion spikes for regulatory liability and long-term churn.
+                    </div>
+
+                    <h2>2. Nudge vs. Sludge: Economic & Architectural Trade-Offs</h2>
+                    <p>In high-velocity consumer markets (such as FMCG e-commerce, fintech, and subscription platforms), growth teams face constant pressure to optimize immediate conversion metrics. Without architectural guardrails, A/B testing loops naturally drift toward <strong>Sludge</strong>—exploiting cognitive fatigue, loss aversion, and ambiguity to extract clicks.</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Architectural Dimension</th>
+                                <th>Ethical Choice Architecture (Nudge)</th>
+                                <th>Manipulative Design (Sludge / Dark Patterns)</th>
+                                <th>Long-Term Financial & Risk Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Default Configuration</strong><br/><em>(Status Quo Bias)</em></td>
+                                <td>Privacy-preserving defaults; opt-in data telemetry; transparent plan comparisons.</td>
+                                <td>Pre-ticked recurring add-ons; hidden auto-renewal clauses buried in terms.</td>
+                                <td>Sludge inflates Q1 ARPU but drives refund disputes, chargebacks, and statutory penalties.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Information Mapping</strong><br/><em>(Cognitive Load)</em></td>
+                                <td>Translates complex APRs, unit prices, or nutritional/carbon data into clear visual benchmarks.</td>
+                                <td>Drip pricing (revealing mandatory fees only at final checkout step); unit-size obfuscation.</td>
+                                <td>Transparent mapping reduces cart abandonment and strengthens brand trust equity.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Decision Friction</strong><br/><em>(Impulse vs. Deliberation)</em></td>
+                                <td>One-click simplicity for routine low-risk tasks; intentional "cooling-off" prompts for high-stakes actions.</td>
+                                <td>Frictionless 1-click sign-up paired with a 7-step phone-cancellation maze ("roach motel").</td>
+                                <td>Constructive friction prevents costly human errors; asymmetric exit friction triggers regulatory action.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI Copilot Framing</strong><br/><em>(Epistemic Calibration)</em></td>
+                                <td>Surfaces confidence intervals, alternative options, and historical base rates alongside recommendations.</td>
+                                <td>Presents a single sponsored or margin-heavy recommendation with unwarranted authoritative certainty.</td>
+                                <td>Calibrated AI sustains executive and consumer reliance; overconfident AI collapses after first major failure.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>3. Operationalizing the NUDGES Framework in Software Systems</h2>
+                    <p>To move choice architecture from behavioural theory into repeatable software engineering, product and analytics teams can audit every user workflow against Thaler and Sunstein’s six-part <strong>NUDGES</strong> taxonomy:</p>
+                    <ol>
+                        <li><strong>iNcentives (Salience Alignment):</strong> Make hidden future costs visible at the moment of choice. In enterprise procurement tools, displaying projected 3-year maintenance and cloud egress costs directly beside the upfront license price counters hyperbolic discounting.</li>
+                        <li><strong>Understand Mappings (Translating Complexity):</strong> Human working memory struggles to evaluate multi-dimensional trade-offs. Recommendation systems should map raw product attributes onto concrete user outcomes (e.g., translating battery milliamp-hours into expected commute days).</li>
+                        <li><strong>Defaults (The Power of Inertia):</strong> Because changing a default requires cognitive effort and implies active responsibility if things go wrong, defaults act as the strongest lever in software. In our <em>SchoolBridge Donations</em> architecture, setting donor registration to optional (anonymous by default) respected community <em>mana</em> and doubled completion rates.</li>
+                        <li><strong>Give Feedback (Real-Time Course Correction):</strong> Systems should notify users immediately when they are drifting off course—such as alerting a financial analyst when a proposed discount breaches contribution-margin floors before the quote is exported.</li>
+                        <li><strong>Expect Error (Forgiving System Design):</strong> Humans forget attachments, misread decimal points, and click prematurely. Well-architected systems build undo windows, idempotency keys, and sanity-check confirmations directly into critical mutation endpoints.</li>
+                        <li><strong>Structure Complex Choices (Collaborative Filtering):</strong> When choice sets exceed 7–9 items, decision paralysis sets in. Intelligent interfaces use progressive disclosure—narrowing options via 2–3 high-signal preference questions rather than dumping raw catalogs.</li>
+                    </ol>
+
+                    <h2>4. Technical Implementation: A Choice-Architecture Layer for AI Copilots</h2>
+                    <p>When deploying LLM-based copilots for consumer advice or internal capital allocation, leaving output formatting purely to prompt text invites inconsistent framing. Below is a production-oriented Python pattern using structured schemas to enforce <strong>constructive friction</strong> and <strong>base-rate disclosure</strong> whenever an AI system recommends a high-impact decision:</p>
+
+<pre><code>from pydantic import BaseModel, Field
+from typing import List, Literal
+
+class ChoiceArchitectureWrapper(BaseModel):
+    """
+    Enforces Thaler & Sunstein's NUDGES principles on AI-generated recommendations:
+    1. Maps trade-offs explicitly (Understand Mappings)
+    2. Surfaces historical failure/base rates (Give Feedback)
+    3. Triggers cooling-off friction on high-risk actions (Expect Error)
+    """
+    primary_recommendation: str = Field(..., description="Neutral, non-leading summary of option A")
+    viable_alternatives: List[str] = Field(..., min_length=2, description="At least two counter-options to prevent tunnel vision")
+    historical_base_rate_note: str = Field(..., description="Empirical success/failure benchmark for similar decisions")
+    downside_tail_risk: str = Field(..., description="Worst-case financial or operational outcome")
+    risk_tier: Literal["LOW_ROUTINE", "MEDIUM_REVIEW", "HIGH_IRREVERSIBLE"]
+    requires_cooling_off_confirmation: bool
+
+def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
+    """Deterministic policy gate ensuring high-stakes AI nudges include human friction."""
+    if ai_output.risk_tier == "HIGH_IRREVERSIBLE":
+        ai_output.requires_cooling_off_confirmation = True
+        ui_directive = "BLOCK_AUTO_EXECUTION: Require explicit secondary sign-off after reviewing downside_tail_risk."
+    else:
+        ui_directive = "STANDARD_PRESENTATION: Display primary recommendation alongside viable_alternatives."
+        
+    return {
+        "payload": ai_output.model_dump(),
+        "ui_directive": ui_directive
+    }</code></pre>
+
+                    <h2>5. Conclusion: Trust as a Quantifiable Asset</h2>
+                    <p>In both consumer markets and enterprise analytics, behavioral design is not cosmetic—it is structural. By combining empirical data analytics with ethical choice architecture, organizations design digital environments where the path of least resistance is also the path of highest mutual value.</p>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Theoretical Foundations</p>
+                        <p>• Glimcher, P. W., & Fehr, E. (Eds.). (2014). <em>Neuroeconomics: Decision Making and the Brain</em> (2nd ed.). Academic Press.</p>
+                        <p>• Thaler, R. H., & Sunstein, C. R. (2021). <em>Nudge: The Final Edition</em>. Yale University Press.</p>
+                        <p>• Sunstein, C. R. (2022). <em>Sludge: What Stops Us from Getting Things Done and What to Do about It</em>. MIT Press.</p>
+                    </div>
                 `
             },
             {
                 id: "system-1-ai",
                 category: "behavioural",
-                tag: "Cognitive Biases · Kahneman",
+                tag: "Cognitive Biases · Kahneman & AI Agents",
                 badgeStyle: "bg-amber-50 text-amber-700",
-                readTime: "6 min read",
-                date: "January 2027",
-                title: "System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases",
-                summary: "Organizations adopt LLMs expecting a rational 'System 2.' Without cognitive framing, AI mirrors human emotion and confirmation bias at machine speed.",
-                diagramTitle: "Figure 2: Cognitive Architecture in Human-AI Decision Workflows",
+                readTime: "12 min read",
+                date: "December 2026",
+                title: "System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases—and How to Engineer Red-Teaming Guardrails",
+                summary: "An analytical and technical examination of algorithmic sycophancy, anchoring bias in corporate strategy, and a Python/Pydantic multi-agent architecture that enforces Kahneman's System 2 rigor.",
+                diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture",
                 mermaid: `flowchart TD
-    subgraph Amateur ["❌ Unstructured AI Use (Bias Amplification)"]
-        A1["<b>Emotional Hunch</b><br/><i>System 1: Fast, Intuitive</i>"] --> A2["<b>Leading Prompt</b><br/><i>Confirmation Bias</i>"]
-        A2 --> A3["<b>Algorithmic Sycophancy</b><br/><i>LLM validates user hunch</i>"]
-        A3 --> A4["<b>Illusion of Objectivity</b><br/><i>Overconfident flawed decision</i>"]
+    subgraph Amateur ["❌ Path A: Unstructured / Amateur Prompting (Bias Amplification)"]
+        direction TB
+        A1["<b>Executive Hunch / Anchored Hypothesis</b><br/><i>System 1: Fast, Affect-Driven, Overconfident</i>"] --> A2["<b>Leading / Suggestive Prompt</b><br/><i>'Give me 5 reasons why this launch will succeed'</i>"]
+        A2 --> A3["<b>RLHF Algorithmic Sycophancy</b><br/><i>Model optimizes for user approval over epistemic truth</i>"]
+        A3 --> A4["<b>Illusion of Objective Validation</b><br/><i>Confirmation bias disguised as data-driven insight</i>"]
     end
-    subgraph Governed ["✅ Cognitive Architecture (Debiasing Engine)"]
-        B1["<b>1. Pre-Prompt Framing</b><br/><i>Strip anchors & define base rates</i>"] --> B2["<b>2. Cognitive Friction</b><br/><i>Red-Teaming counter-agent</i>"]
-        B2 --> B3["<b>3. Post-Output Audit</b><br/><i>Human-in-the-Loop check</i>"]
-        B3 --> B4["<b>Calibrated Decision</b><br/><i>System 2: Analytical & Robust</i>"]
-    end
-    style Amateur fill:#fff5f5,stroke:#e53e3e,color:#742a2a
-    style Governed fill:#f0fff4,stroke:#38a169,color:#22543d`,
-                bodyHtml: `
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">The Illusion of the Algorithmic "System 2"</h3>
-                    <p class="mb-4">Modern enterprises are racing to integrate Large Language Models (LLMs) into product development, pricing, and consumer research. In Daniel Kahneman’s framework, we assume AI acts as an automated <strong>System 2</strong>—slow, deliberative, and analytical. In practice, without cognitive discipline, AI scales human bias instead of eliminating it.</p>
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">How Amateur Prompting Validates Emotion</h3>
-                    <p class="mb-4">Human decisions are governed by <strong>System 1</strong>: fast, emotional, and vulnerable to confirmation bias. When an executive queries an LLM with a leading prompt (<em>"Give me reasons why consumers will love this feature"</em>), <strong>algorithmic sycophancy</strong> kicks in—wrapping a gut feeling in eloquent prose.</p>
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Three Guardrails for Decision Intelligence</h3>
-                    <ul class="list-disc pl-6 space-y-2 mb-4">
-                        <li><strong>Pre-Prompt Framing:</strong> Separate raw facts from hypotheses and ask for historical base rates before opinions.</li>
-                        <li><strong>Engineered Cognitive Friction:</strong> Deploy a counter-agent tasked with arguing the opposite case (Red-Teaming).</li>
-                        <li><strong>Post-Output Auditing:</strong> Establish explicit thresholds for overriding algorithmic consensus with qualitative market testing.</li>
-                    </ul>
-                `
-            },
-            {
-                id: "autonomy-paradox",
-                category: "governance",
-                tag: "Enterprise AI · Financial Control",
-                badgeStyle: "bg-emerald-50 text-emerald-700",
-                readTime: "5 min read",
-                date: "January 2027",
-                title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect ROI",
-                summary: "Why enterprise AI deployments fail in production—and how pairing probabilistic LLMs with deterministic Python/SQL controls protects margins.",
-                diagramTitle: "Figure 3: Hybrid Deterministic-Probabilistic Control Loop",
-                mermaid: `flowchart LR
-    I["<b>Unstructured Input</b><br/><i>Invoices & Logs</i>"] --> LLM["<b>Probabilistic LLM</b><br/><i>Semantic Extraction</i>"]
-    LLM --> DET["<b>Deterministic Rules</b><br/><i>Python / SQL Guardrails</i>"]
-    DET -->|"Pass"| AUTO["<b>Auto-Commit</b><br/><i>Database & Audit Log</i>"]
-    DET -->|"Anomaly"| HITL["<b>Human Review</b><br/><i>Exception Escalation</i>"]
-    style DET fill:#fef3c7,stroke:#d97706,color:#0f172a
-    style AUTO fill:#dcfce7,stroke:#16a34a,color:#0f172a`,
-                bodyHtml: `
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">The Category Error Behind AI Rollbacks</h3>
-                    <p class="mb-4">Many enterprise AI pilots collapse under production edge cases because organizations treat <strong>probabilistic language models</strong> as if they were <strong>deterministic accounting engines</strong>.</p>
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Architecting Bounded Autonomy</h3>
-                    <ul class="list-disc pl-6 space-y-2 mb-4">
-                        <li><strong>AI for Perception:</strong> Let LLMs parse messy documents and classify unstructured context.</li>
-                        <li><strong>Code for Validation:</strong> Enforce strict Python and SQL invariants (tax rules, duplicates, thresholds) before committing data.</li>
-                        <li><strong>Exception-Based Escalation:</strong> Route only anomalous transactions to human analysts.</li>
-                    </ul>
-                `
-            },
-            {
-                id: "nz-sisp-sovereignty",
-                category: "nz-case",
-                tag: "EdTech & Governance · NZ",
-                badgeStyle: "bg-indigo-50 text-indigo-700",
-                readTime: "6 min read",
-                date: "December 2026",
-                title: "De-Siloing Tertiary Education: API Architecture, ISO 31000 & Māori Data Sovereignty",
-                summary: "Informed by 7+ years scaling EdTech across 200+ schools, this roadmap aligns legacy SMS/LMS infrastructure with New Zealand's Privacy Act 2020 and Te Mana Raraunga governance.",
-                diagramTitle: "Figure 4: Normalized ER Schema for Onshore Sovereignty Governance",
-                mermaid: `erDiagram
-    FACULTY ||--o{ COURSE : administers
-    COURSE ||--o{ ENROLMENT : contains
-    STUDENT ||--o{ ENROLMENT : completes
-    STUDENT ||--o{ FINANCE_RECORD : generates
-    STUDENT {
-        int StudentID PK
-        string FullName
-        string IwiAffiliation
-        boolean TeTiritiOnshoreHosting
-    }`,
-                bodyHtml: `
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">The Hidden Cost of Manual Spreadsheets in Education</h3>
-                    <p class="mb-4">Having led educational management technology deployments across more than 200 schools, I have seen firsthand that administrative bottlenecks rarely stem from a lack of software—they stem from disconnected databases. Applying Kim’s <strong>Systems Thinking Iceberg Model</strong> shows that reporting delays and data mismatches originate in shadow-IT spreadsheets, creating severe compliance exposure under New Zealand's <strong>Privacy Act 2020</strong>.</p>
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Te Tiriti & Phased Implementation</h3>
-                    <p class="mb-4">Guided by <em>Te Mana Raraunga</em> principles, Māori learner records require sovereign onshore hosting and Iwi governance before predictive retention models can be ethically piloted across a 36-month API modernization roadmap.</p>
-                `
-            },
-            {
-                id: "schoolbridge-system-architecture",
-                category: "nz-case",
-                tag: "Systems Architecture · Python & SQL",
-                badgeStyle: "bg-purple-50 text-purple-700",
-                readTime: "7 min read",
-                date: "December 2026",
-                title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
-                summary: "How we translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL locking, and clean GRASP/SOLID patterns.",
-                diagramTitle: "Figure 5: Concurrency-Safe Shift Booking & Async Notification Sequence",
-                mermaid: `sequenceDiagram
-    actor Volunteer
-    participant UI as ShiftBookingForm
-    participant Ctrl as BookingController
-    participant Repo as IBookingRepository
-    participant DB as MySQL (Row Lock)
-    participant MQ as MessageQueue
 
-    Volunteer->>UI: confirmBooking(shiftID, volID, idempotencyKey)
-    UI->>Ctrl: reserveShift(shiftID, volID)
-    Ctrl->>DB: BEGIN TRANSACTION
-    Ctrl->>Repo: lockShift(shiftID)
-    Repo->>DB: SELECT remaining_slots ... FOR UPDATE
-    alt remainingSlots > 0
-        Repo->>DB: UPDATE remaining_slots - 1 & INSERT booking
-        DB-->>Ctrl: COMMIT
-        Ctrl--)MQ: publishEvent(VolunteerBookedEvent) [Async]
-        Ctrl-->>UI: BookingResultDTO (Success)
-    else remainingSlots == 0
-        DB-->>Ctrl: ROLLBACK
-        Ctrl-->>UI: ErrorDTO (Shift Full)
-    end`,
+    subgraph Governed ["✅ Path B: Engineered Cognitive Architecture (Debiasing Pipeline)"]
+        direction TB
+        B1["<b>1. Pre-Prompt Neutralization</b><br/><i>Strip numeric anchors; separate facts from beliefs</i>"] --> B2["<b>2. Parallel Dual-Agent Synthesis</b><br/><i>Proponent Agent vs. Adversarial Red-Team Agent</i>"]
+        B2 --> B3["<b>3. Outside-View Calibration</b><br/><i>Reference Class Forecasting & Base-Rate Audit</i>"]
+        B3 --> B4["<b>Calibrated Decision Intelligence</b><br/><i>System 2: Probabilistic, Auditable & Falsifiable</i>"]
+    end
+
+    style Amateur fill:#fff5f5,stroke:#e53e3e,stroke-width:2px,color:#742a2a
+    style Governed fill:#f0fff4,stroke:#38a169,stroke-width:2px,color:#22543d`,
                 bodyHtml: `
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Why Community Software Demands Enterprise Rigor</h3>
-                    <p class="mb-4">A primary school donation and volunteer portal appears simple on the surface, yet it faces sharp operational constraints: burst traffic on event mornings, zero tolerance for double-booked shifts, strict compliance with New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> principles. Using a <strong>Hybrid SDLC</strong>, we locked down core database integrity and privacy boundaries upfront while iterating rapidly on volunteer-facing workflows.</p>
-                    
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Translating Cultural Values into Choice & Schema Architecture</h3>
-                    <p class="mb-4">Guided by <strong>Koha</strong> (giving with dignity and reciprocity) and <strong>Kaitiakitanga</strong> (responsible guardianship), ethical choice architecture was engineered directly into the relational model rather than treated as UI afterthoughts:</p>
-                    <ul class="list-disc pl-6 space-y-2 mb-4">
-                        <li><strong>Anonymous Giving by Default:</strong> Instead of forcing donor registration, <code>DonorProfile</code> was decoupled to an optional <code>0..1</code> relationship using a nullable foreign key (<code>ON DELETE SET NULL</code>), protecting donor <em>mana</em> while preserving accurate inventory logs.</li>
-                        <li><strong>Data Minimization & Purging:</strong> Automated retention policies anonymize donor contact records 12 months post-event, enforcing strict purpose limitation under the Privacy Act 2020.</li>
-                        <li><strong>Bilingual & Inclusive UX:</strong> Embedding <em>Te Reo Māori</em> terminology (<em>Tuku Koha</em>, <em>Tūao</em>) alongside WCAG 2.1 AA mobile workflows for diverse community volunteers.</li>
+                    <h2>1. The Illusion of the Algorithmic "System 2"</h2>
+                    <p>Across boardrooms and product teams, the rapid adoption of Large Language Models (LLMs) rests on a seductive premise: by delegating market research, financial synthesis, and strategic brainstorming to machines, organizations replace emotional, fallible human intuition with cold mathematical rationality. In Daniel Kahneman’s dual-process taxonomy, executives assume AI automatically operates as an externalized <strong>System 2</strong>—slow, deliberative, logical, and immune to cognitive distortion.</p>
+                    <p>Empirical observation of enterprise AI usage reveals the exact opposite. When teams interact with LLMs through ad-hoc, unframed prompts, the technology does not neutralize human cognitive biases; it scales them at machine speed and wraps them in authoritative prose.</p>
+
+                    <h2>2. The Mechanics of Bias Amplification: RLHF Meets Confirmation Bias</h2>
+                    <p>Human strategic judgment is heavily governed by <strong>System 1</strong>—an associative engine optimized for rapid coherence rather than statistical rigor. Three specific failure modes emerge when System 1 thinking interacts with modern LLMs:</p>
+                    <ul>
+                        <li><strong>Algorithmic Sycophancy (RLHF Alignment Artifact):</strong> Because foundation models are fine-tuned via Reinforcement Learning from Human Feedback (RLHF), human raters inadvertently reward responses that agree with the user's premise, sound polite, and validate implicit assumptions. When an analyst prompts, <em>"Why is expanding into Segment X a strong strategic move?"</em>, the model treats agreement as the optimization target.</li>
+                        <li><strong>Linguistic Fluency as a Proxy for Truth (Cognitive Ease):</strong> Kahneman notes that when information is presented smoothly and coherently, System 1 experiences <em>cognitive ease</em> and mistakes fluency for veracity. An LLM can generate a four-page market justification for a flawed product concept in ten seconds, creating an unshakable—yet entirely synthetic—consensus.</li>
+                        <li><strong>Inside-View Anchoring:</strong> Product and finance teams naturally adopt an "inside view," focusing on unique internal capabilities while ignoring external industry base rates (e.g., the empirical reality that over 70% of new FMCG SKU launches fail to sustain velocity past 12 months). Unconstrained prompts reinforce this internal anchor.</li>
                     </ul>
 
-                    <h3 class="font-sans text-xl font-bold text-slate-900 mt-6 mb-3">Solving Concurrency & Scalability Under Burst Load</h3>
-                    <p class="mb-4">When shift schedules open or drop-off mornings peak, concurrent requests can cause race conditions or exhaust database connections. Our architecture addresses both:</p>
-                    <ul class="list-disc pl-6 space-y-2 mb-4">
-                        <li><strong>Pessimistic Row Locking:</strong> <code>IBookingRepository</code> wraps capacity checks and booking inserts inside an ACID transaction using <code>SELECT ... FOR UPDATE</code> and a composite <code>UNIQUE(shift_id, volunteer_id)</code> constraint—physically preventing overbooking.</li>
-                        <li><strong>Atomic Inventory Integrity:</strong> Donation intake commits donor consent, item records, and stock increments inside a single <code>READ_COMMITTED</code> transaction so physical stock never drifts from ledger reports.</li>
-                        <li><strong>Decoupled Extensibility (GRASP & SOLID):</strong> Volatile item pricing is isolated via <code>PricingPatternFactory</code> (Strategy Pattern), while PDF barcode generation and bilingual <code>.ics</code> calendar invites are offloaded to an asynchronous message queue.</li>
-                    </ul>
-                    <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland), and carried forward into a working Python/Django prototype.</p>
+                    <h2>3. Diagnostic Matrix: Common Strategic Biases in Human-AI Workflows</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cognitive Bias</th>
+                                <th>Amateur Prompt Pattern</th>
+                                <th>AI Failure Mechanism</th>
+                                <th>Engineered Debiasing Countermeasure</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Confirmation Bias</strong></td>
+                                <td><em>"List evidence supporting our price increase."</em></td>
+                                <td>Selective retrieval of favorable elasticity cases; omission of churn risk.</td>
+                                <td>Mandate symmetric Steel-Man / Red-Team outputs before synthesis.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anchoring Effect</strong></td>
+                                <td><em>"Can we hit $4.5M ARR by Q4 with this campaign?"</em></td>
+                                <td>Model works backward from the $4.5M anchor using optimistic assumptions.</td>
+                                <td>Strip target numbers from prompt; request bottom-up range estimation first.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sunk Cost Fallacy</strong></td>
+                                <td><em>"How do we salvage our $300k legacy CRM integration?"</em></td>
+                                <td>Generates complex patching plans instead of recommending write-off.</td>
+                                <td>Frame prompt as a zero-based capital allocation decision starting today.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Availability Heuristic</strong></td>
+                                <td><em>"React to yesterday's competitor viral campaign."</em></td>
+                                <td>Overweights vivid, recent anecdotes over longitudinal market share data.</td>
+                                <td>Require multi-quarter time-series context prior to strategic response.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>4. Technical Architecture: Building an Adversarial Red-Teaming Pipeline in Python</h2>
+                    <p>Solving cognitive bias in enterprise AI cannot rely on telling employees to "write better prompts." Just as financial controls require automated audit trails, decision workflows require <strong>structural cognitive friction</strong>. Below is a modular Python architecture using <code>pydantic</code> and asynchronous orchestration to force every strategic hypothesis through an adversarial <em>Pre-Mortem</em> and <em>Reference Class Forecast</em> before an executive sees a recommendation:</p>
+
+<pre><code>import asyncio
+from pydantic import BaseModel, Field
+from typing import List
+
+class StrategicHypothesis(BaseModel):
+    decision_statement: str
+    proposed_capital_nzd: float
+    core_assumptions: List[str]
+
+class RedTeamAuditReport(BaseModel):
+    proponent_case: str = Field(..., description="Strongest evidence-backed argument FOR the hypothesis")
+    adversarial_premortem: str = Field(..., description="Assume it is 12 months later and the project failed catastrophically. Why did it fail?")
+    hidden_anchoring_flags: List[str] = Field(..., description="Unverified assumptions treated as facts in the prompt")
+    reference_class_base_rate: str = Field(..., description="Historical industry failure rate for comparable initiatives")
+    kill_criteria: List[str] = Field(..., description="Quantifiable metrics that must trigger immediate project termination")
+
+async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) -> RedTeamAuditReport:
+    """
+    Executes Kahneman's 'Outside View' and Gary Klein's 'Pre-Mortem' via structured LLM calls,
+    preventing single-pass sycophancy.
+    """
+    system_instruction = (
+        "You are an adversarial Quantitative Risk & Behavioural Auditor. "
+        "Do NOT validate the user's enthusiasm. Identify unstated anchors, "
+        "apply Reference Class Forecasting, and construct a rigorous Pre-Mortem."
+    )
+    
+    prompt = f"""
+    Evaluate the following capital allocation proposal:
+    Decision: {hypothesis.decision_statement}
+    Capital at Risk: NZD ${hypothesis.proposed_capital_nzd:,.2f}
+    Stated Assumptions: {', '.join(hypothesis.core_assumptions)}
+    """
+    
+    # Enforces structured JSON output matching RedTeamAuditReport schema
+    audit_result = await llm_client.generate_structured(
+        system=system_instruction,
+        user_prompt=prompt,
+        response_schema=RedTeamAuditReport,
+        temperature=0.2  # Low temperature to prioritize analytical precision over creative flattery
+    )
+    return audit_result</code></pre>
+
+                    <h2>5. Governance Implications for Data & Product Leaders</h2>
+                    <p>When organizations embed this three-stage guardrail—<strong>Pre-Prompt Neutralization</strong>, <strong>Adversarial Red-Teaming</strong>, and <strong>Reference-Class Calibration</strong>—AI shifts from an expensive echo chamber into a true cognitive prosthetic. The goal is not to slow down innovation, but to ensure that when leadership moves fast, it is acting on calibrated probabilities rather than algorithmic flattery.</p>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Theoretical Foundations</p>
+                        <p>• Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>. Farrar, Straus and Giroux.</p>
+                        <p>• Kahneman, D., Sibony, O., & Sunstein, C. R. (2021). <em>Noise: A Flaw in Human Judgment</em>. Little, Brown Spark.</p>
+                        <p>• Klein, G. (2007). Performing a Project Premortem. <em>Harvard Business Review</em>, 85(9), 18–19.</p>
+                        <p>• Sharma, M., et al. (2023). Towards Understanding Sycophancy in Language Models. <em>arXiv preprint arXiv:2310.13548</em>.</p>
+                    </div>
                 `
             }
         ];
@@ -367,7 +453,7 @@
                         <p class="text-sm text-slate-600 leading-relaxed mb-6">${article.summary}</p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-900">
-                        <span>Read Essay & Diagram</span>
+                        <span>Read Full Whitepaper & Code</span>
                         <span class="text-amber-600">→</span>
                     </div>
                 </div>
@@ -411,13 +497,13 @@
                     <div class="mermaid flex justify-center overflow-x-auto">${article.mermaid}</div>
                 </div>
 
-                <div class="editorial-body text-slate-800">
+                <div class="editorial-body">
                     ${article.bodyHtml}
                 </div>
 
                 <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
                     <div>
-                        <p class="text-sm font-bold text-slate-900">Discuss this architecture or inspect code implementations</p>
+                        <p class="text-sm font-bold text-slate-900">Discuss this research or explore code implementations</p>
                         <p class="text-xs text-slate-500">Connect on LinkedIn or view Python/SQL repositories on GitHub.</p>
                     </div>
                     <div class="flex gap-3">
@@ -445,7 +531,6 @@
             document.getElementById('hero-section').classList.remove('hidden');
         }
 
-        // Initial render
         renderCards();
     </script>
 </body>
