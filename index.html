@@ -46,7 +46,7 @@
                 </div>
             </a>
             <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers & Essays</a>
+                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers (5)</a>
                 <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Pillars</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
                 <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
@@ -102,10 +102,10 @@
                     <p class="text-sm text-slate-500">Long-form architectural analyses with Python/SQL implementations, trade-off matrices, and Mermaid diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All</button>
-                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition</button>
+                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (5)</button>
+                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (2)</button>
                     <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">AI Governance & ROI</button>
-                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies</button>
+                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
             </div>
 
@@ -167,7 +167,7 @@
     </footer>
 
     <!-- =====================================================================
-         DEEP-DIVE CONTENT REPOSITORY
+         DEEP-DIVE CONTENT REPOSITORY (ALL 5 WHITEPAPERS)
          ===================================================================== -->
     <script>
         const ARTICLES = [
@@ -433,6 +433,345 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
                         <p>• Kahneman, D., Sibony, O., & Sunstein, C. R. (2021). <em>Noise: A Flaw in Human Judgment</em>. Little, Brown Spark.</p>
                         <p>• Klein, G. (2007). Performing a Project Premortem. <em>Harvard Business Review</em>, 85(9), 18–19.</p>
                         <p>• Sharma, M., et al. (2023). Towards Understanding Sycophancy in Language Models. <em>arXiv preprint arXiv:2310.13548</em>.</p>
+                    </div>
+                `
+            },
+            {
+                id: "autonomy-paradox",
+                category: "governance",
+                tag: "Enterprise AI · Financial Control & FinOps",
+                badgeStyle: "bg-emerald-50 text-emerald-700",
+                readTime: "10 min read",
+                date: "December 2026",
+                title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect Deterministic Financial Guardrails",
+                summary: "An architectural and financial analysis of production AI rollbacks—demonstrating how pairing probabilistic LLM extraction with deterministic Python/SQL invariants protects working capital and audit integrity.",
+                diagramTitle: "Figure 3: Bounded Autonomy Control Loop for Financial & Operational AI",
+                mermaid: `flowchart LR
+    IN["<b>Unstructured Input</b><br/><i>Multi-Currency Invoices, POs & Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM / Skill)</b><br/><i>Semantic Extraction & Line-Item Mapping</i>"]
+    LLM --> GATE{"<b>Deterministic Policy Gate</b><br/><i>Python & SQL Invariants</i>"}
+    
+    GATE -->|"Pass: Exact Match & Tolerance OK"| COMMIT["<b>ACID Ledger Commit</b><br/><i>Automated Straight-Through Processing</i>"]
+    GATE -->|"Flag: FX Variance / Duplicate / Credit Note"| AUDIT["<b>Audit Exception Queue</b><br/><i>Human-in-the-Loop Controller Review</i>"]
+
+    COMMIT --> BI["<b>Power BI / Executive Telemetry</b><br/><i>STP Rate, Exception Yield & Capital Leakage</i>"]
+    AUDIT --> BI
+
+    style IN fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    style LLM fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    style GATE fill:#fef3c7,stroke:#d97706,color:#0f172a
+    style COMMIT fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    style AUDIT fill:#fee2e2,stroke:#dc2626,color:#0f172a`,
+                bodyHtml: `
+                    <h2>1. The Anatomy of an Enterprise AI Rollback</h2>
+                    <p>Across enterprise software and corporate operations, a quiet pattern has emerged behind the headlines of generative AI adoption: high-profile autonomous agent pilots are being rolled back or heavily restricted within months of production launch. These rollbacks rarely occur because the underlying Large Language Model lacks linguistic fluency. They happen because organizations commit a fundamental systems-architecture error—treating <strong>probabilistic token generators</strong> as if they were <strong>deterministic accounting engines</strong>.</p>
+                    <p>In domains such as accounts payable reconciliation, dynamic pricing, credit underwriting, and inventory procurement, a 97% accuracy rate sounds impressive in a boardroom demo. In production financial operations, however, a 3% unflagged error rate across thousands of transactions introduces silent margin leakage, duplicate disbursements, tax compliance violations, and un-auditable ledger states.</p>
+
+                    <div class="my-6 p-5 bg-emerald-50/70 border-l-4 border-emerald-600 rounded-r-xl font-sans text-sm text-slate-800">
+                        <strong>Architectural Principle (Bounded Autonomy):</strong> Never allow a probabilistic model to write directly to a system of record. Use AI for <em>unstructured perception</em> (reading messy PDFs, normalizing vendor descriptions), and enforce <em>deterministic code</em> (Python/SQL rules) for mathematical validation, threshold gating, and ledger commits.
+                    </div>
+
+                    <h2>2. Probabilistic Reasoning vs. Deterministic Controls</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operational Layer</th>
+                                <th>Pure End-to-End LLM Agent (Fragile)</th>
+                                <th>Hybrid Bounded-Autonomy Architecture (Production-Grade)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Document Ingestion</strong></td>
+                                <td>LLM extracts fields and infers missing tax or FX values heuristically.</td>
+                                <td>LLM extracts raw fields into a strict schema; missing or ambiguous fields trigger explicit <code>NULL</code> flags.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3-Way Matching & Tax</strong></td>
+                                <td>Prompt instructions ask the model to "verify if invoice matches PO and GST rules."</td>
+                                <td>Deterministic Python/SQL engine checks exact PO tolerances, NZ GST (15% vs. 0% cross-border SaaS), and credit-note offsets.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Duplicate & Fraud Defense</strong></td>
+                                <td>Relies on conversational context window memory.</td>
+                                <td>Database-level composite unique constraints and historical hash checks block duplicate invoice IDs.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Auditability & Governance</strong></td>
+                                <td>Non-deterministic prose explanations that shift across runs.</td>
+                                <td>Immutable <code>audit_exceptions</code> SQL table logging rule codes, variance amounts, and human sign-off timestamps.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>3. Technical Implementation: Deterministic Reconciliation Gate in Python & SQL</h2>
+                    <p>In my applied reconciliation workflows combining Python Agent Skills, MySQL, and Power BI, edge cases—such as a 0% NZ GST USD SaaS invoice, a duplicate submission, or a vendor credit note—are intercepted deterministically before any financial commitment occurs:</p>
+
+<pre><code>from decimal import Decimal
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class ExtractedInvoice:
+    invoice_number: str
+    vendor_id: str
+    currency: str
+    net_amount: Decimal
+    gst_amount: Decimal
+    po_number: Optional[str]
+    is_credit_note: bool = False
+
+def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decimal, exists_in_db: bool) -> dict:
+    """
+    Deterministic financial control gate separating LLM perception from ledger state mutation.
+    """
+    exceptions = []
+
+    # 1. Idempotency & Duplicate Prevention
+    if exists_in_db:
+        exceptions.append("ERR_DUPLICATE_INVOICE: Invoice number already committed for vendor.")
+
+    # 2. Credit Note Routing
+    if inv.is_credit_note or inv.net_amount < Decimal("0.00"):
+        exceptions.append("FLAG_CREDIT_NOTE: Route to Accounts Receivable/Payable offset queue.")
+
+    # 3. Cross-Border Tax & Currency Invariant (e.g., USD SaaS vs. Domestic NZD 15% GST)
+    if inv.currency == "USD" and inv.gst_amount != Decimal("0.00"):
+        exceptions.append("ERR_TAX_JURISDICTION: Unexpected NZ GST charged on foreign-currency SaaS invoice.")
+    elif inv.currency == "NZD":
+        expected_gst = (inv.net_amount * Decimal("0.15")).quantize(Decimal("0.01"))
+        if abs(inv.gst_amount - expected_gst) > Decimal("0.05"):
+            exceptions.append(f"ERR_GST_MISMATCH: Expected {expected_gst}, extracted {inv.gst_amount}.")
+
+    # 4. Purchase Order Tolerance Check (Max 2% variance)
+    if inv.po_number and inv.net_amount > (po_balance * Decimal("1.02")):
+        exceptions.append(f"ERR_PO_EXCEEDED: Invoice ({inv.net_amount}) exceeds PO balance ({po_balance}).")
+
+    status = "AUTO_APPROVED" if not exceptions else "EXCEPTION_HOLD"
+    return {"invoice": inv.invoice_number, "status": status, "audit_flags": exceptions}</code></pre>
+
+                    <h2>4. Measuring True Capital Return (FinOps for AI)</h2>
+                    <p>From a corporate finance perspective, evaluating AI investments solely on "labor hours saved" ignores the tail-risk cost of exception remediation, vendor disputes, and audit rework. Mature organizations instrument Power BI telemetry around two balanced KPIs: <strong>Straight-Through Processing (STP) Accuracy</strong> and <strong>Exception Capture Precision</strong>—transforming AI from an unpredictable experiment into auditable financial infrastructure.</p>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Governance Frameworks</p>
+                        <p>• Lo, A. W. (2017). <em>Adaptive Markets: Financial Evolution at the Speed of Thought</em>. Princeton University Press.</p>
+                        <p>• COSO. (2023). <em>Achieving Effective Internal Control Over Sustainability & Automated Financial Reporting</em>.</p>
+                        <p>• NIST. (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>. National Institute of Standards and Technology.</p>
+                    </div>
+                `
+            },
+            {
+                id: "nz-sisp-sovereignty",
+                category: "nz-case",
+                tag: "Strategic IS & Data Sovereignty · NZ",
+                badgeStyle: "bg-indigo-50 text-indigo-700",
+                readTime: "11 min read",
+                date: "November 2026",
+                title: "De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty",
+                summary: "Informed by 7+ years scaling EdTech across 200+ schools, this strategic plan resolves legacy spreadsheet silos under New Zealand's Privacy Act 2020 and Te Mana Raraunga governance.",
+                diagramTitle: "Figure 4: Normalized Relational Schema & 36-Month API Modernization Architecture",
+                mermaid: `erDiagram
+    FACULTY ||--o{ COURSE : administers
+    COURSE ||--o{ ENROLMENT : contains
+    STUDENT ||--o{ ENROLMENT : completes
+    STUDENT ||--o{ FINANCE_RECORD : generates
+    STUDENT ||--o{ INTERVENTION_ALERT : receives
+
+    FACULTY {
+        int FacultyID PK
+        string DepartmentName
+    }
+    STUDENT {
+        int StudentID PK
+        string FullName
+        string IwiAffiliation
+        boolean TeTiritiOnshoreHosting
+    }
+    ENROLMENT {
+        int EnrolmentID PK
+        int StudentID FK
+        int CourseID FK
+        string AcademicStatus
+        date LastSubmission
+    }
+    FINANCE_RECORD {
+        int InvoiceID PK
+        int StudentID FK
+        decimal Balance
+        string PaymentStatus
+    }
+    INTERVENTION_ALERT {
+        int AlertID PK
+        int StudentID FK
+        string RiskCategory
+        date AlertDate
+        string InterventionStatus
+    }`,
+                bodyHtml: `
+                    <h2>1. Systems Thinking: Why Manual Spreadsheets Persist</h2>
+                    <p>Having led the deployment of educational management platforms across more than 200 schools, I have consistently observed that operational bottlenecks in education rarely stem from a lack of software—they stem from <strong>architectural fragmentation</strong>. When Student Management Systems (SMS), Learning Management Systems (LMS), and finance ledgers operate in disconnected silos, staff compensate by exporting unencrypted CSV spreadsheets and emailing them across departments.</p>
+                    <p>Applying Kim’s <strong>Systems Thinking Iceberg Model</strong> exposes why surface-level fixes fail:</p>
+                    <ul>
+                        <li><strong>Visible Events:</strong> Mismatched student addresses, 3-day reporting lags, and missed assessment alerts.</li>
+                        <li><strong>Recurring Patterns:</strong> Monthly manual data re-entry and shadow-IT spreadsheets circulating via email.</li>
+                        <li><strong>Underlying Structures:</strong> Zero RESTful API middleware, absence of Role-Based Access Control (RBAC), and undefined data stewardship.</li>
+                        <li><strong>Deep Mental Models:</strong> Institutional assumptions such as <em>"spreadsheets are fastest,"</em> <em>"security is IT's problem,"</em> and <em>"each faculty runs its own show."</em></li>
+                    </ul>
+
+                    <h2>2. Regulatory & Cultural Imperatives in Aotearoa New Zealand</h2>
+                    <p>In New Zealand, modernizing educational data infrastructure cannot begin with predictive AI dashboards; it must begin with statutory privacy compliance and Treaty-aligned data governance:</p>
+                    <ul>
+                        <li><strong>Privacy Act 2020 (IPP 3A, 5 & 8):</strong> Emailing unencrypted student records violates Information Privacy Principle 5 (storage and security safeguards) and IPP 8 (accuracy before use), creating acute statutory breach-notification risk.</li>
+                        <li><strong>Te Tiriti o Waitangi & Māori Data Sovereignty:</strong> Guided by <em>Te Mana Raraunga</em> principles (Rangatiratanga, Kaitiakitanga, and Kotahitanga), Māori learner data is recognized as <em>taonga</em>. Storing sensitive student records in offshore cloud regions without Iwi governance creates jurisdictional alienation and erodes community trust.</li>
+                    </ul>
+
+                    <h2>3. ISO 31000 Risk Register & Prioritization Matrix</h2>
+                    <p>Evaluating organizational, technical, and cultural risks on an <strong>ISO 31000 Likelihood × Impact</strong> matrix proves why foundational plumbing must precede predictive analytics:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Risk ID</th>
+                                <th>Vulnerability Description</th>
+                                <th>Domain</th>
+                                <th>Rating</th>
+                                <th>Architectural Mitigation Control</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>R1</strong></td>
+                                <td>Student PII exposure via unencrypted manual CSV exports across faculties.</td>
+                                <td>Privacy Act (IPP 5)</td>
+                                <td><strong>RED (High×High)</strong></td>
+                                <td>Deploy RBAC-governed central dashboards; disable bulk CSV exports.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>R2</strong></td>
+                                <td>Māori learner data hosted offshore without Iwi governance oversight.</td>
+                                <td>Te Tiriti / Cultural</td>
+                                <td><strong>RED (High×High)</strong></td>
+                                <td>Repatriate data to Aotearoa NZ cloud zones; establish Iwi Data Governance Committee.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>R3</strong></td>
+                                <td>Asynchronous SMS and finance ledgers causing enrolment/fee discrepancies.</td>
+                                <td>Technical / Ops</td>
+                                <td><strong>RED (High×Med)</strong></td>
+                                <td>Build automated RESTful API middleware bridge with real-time webhooks.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>R6</strong></td>
+                                <td>Lack of canonical data ownership generating duplicate student entities.</td>
+                                <td>Data Governance</td>
+                                <td><strong>RED (High×High)</strong></td>
+                                <td>Enforce normalized relational schema (see Figure 4) and master data stewards.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>4. Phased 36-Month Execution Roadmap & Change Management</h2>
+                    <p>To prevent "big bang" implementation failure, delivery is sequenced across three horizons paired with <strong>Lewin’s (1947) Unfreeze–Change–Refreeze</strong> model:</p>
+                    <ol>
+                        <li><strong>Horizon 1 — Stabilize & Secure (Months 1–12 | Key Operational):</strong> Deploy the RESTful API gateway connecting SMS and finance, enforce centralized IAM with Multi-Factor Authentication (MFA), repatriate records to NZ cloud regions, and permanently retire shadow-IT spreadsheets.</li>
+                        <li><strong>Horizon 2 — Integrate & Empower (Months 13–24 | Strategic Core):</strong> Launch a Te Tiriti-aligned bilingual student portal and roll out real-time retention dashboards to academic support leads.</li>
+                        <li><strong>Horizon 3 — Innovate & Scale (Months 25–36 | High Potential):</strong> Pilot ethical, AI-driven early-intervention models co-designed with Iwi representatives—strictly calibrated to empower learner completion rather than deficit-based profiling.</li>
+                    </ol>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Standards</p>
+                        <p>• International Organization for Standardization. (2018). <em>ISO 31000:2018 Risk management — Guidelines</em>.</p>
+                        <p>• Kim, D. H. (1999). <em>Introduction to Systems Thinking</em>. Pegasus Communications.</p>
+                        <p>• Peppard, J., & Ward, J. (2016). <em>The Strategic Management of Information Systems: Building a Digital Strategy</em> (4th ed.). Wiley.</p>
+                        <p>• Te Mana Raraunga. (2018). <em>Principles of Māori Data Sovereignty</em> (Brief #1).</p>
+                    </div>
+                `
+            },
+            {
+                id: "schoolbridge-system-architecture",
+                category: "nz-case",
+                tag: "Systems Architecture · Concurrency & SQL",
+                badgeStyle: "bg-purple-50 text-purple-700",
+                readTime: "12 min read",
+                date: "November 2026",
+                title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
+                summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and clean GRASP/SOLID design patterns.",
+                diagramTitle: "Figure 5: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence",
+                mermaid: `sequenceDiagram
+    actor Volunteer
+    participant UI as ShiftBookingForm
+    participant Ctrl as BookingController
+    participant Repo as IBookingRepository
+    participant DB as MySQL (Row Lock)
+    participant MQ as MessageQueue
+    participant Worker as NotificationWorker
+
+    Volunteer->>UI: confirmBooking(shiftID, volID, idempotencyKey)
+    UI->>Ctrl: reserveShift(shiftID, volID, idempotencyKey)
+    Ctrl->>DB: BEGIN TRANSACTION
+    Ctrl->>Repo: lockShift(shiftID)
+    Repo->>DB: SELECT remaining_slots FROM collection_shift WHERE shift_id = ? FOR UPDATE
+    alt remainingSlots > 0
+        Repo->>DB: UPDATE collection_shift SET remaining_slots = remaining_slots - 1
+        Repo->>DB: INSERT INTO shift_booking (CONFIRMED)
+        DB-->>Ctrl: COMMIT
+        Ctrl--)MQ: publishEvent(VolunteerBookedEvent) [Async]
+        MQ--)Worker: dispatchBilingualEmail() & .ics Invite [Background]
+        Ctrl-->>UI: BookingResultDTO (Success)
+    else remainingSlots == 0
+        DB-->>Ctrl: ROLLBACK
+        Ctrl-->>UI: ErrorDTO (Shift Full)
+    end`,
+                bodyHtml: `
+                    <h2>1. Why Community Software Demands Enterprise Engineering Rigor</h2>
+                    <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, zero tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
+                    <p>To balance regulatory certainty with usability for busy parent volunteers, we adopted a <strong>Hybrid SDLC</strong>—locking down the relational schema, ACID transaction boundaries, and privacy safeguards predictively upfront, while iterating adaptively on bilingual mobile workflows.</p>
+
+                    <h2>2. Translating Cultural Values into Relational Schema Constraints</h2>
+                    <p>Guided by <strong>Koha</strong> (giving freely with dignity and reciprocity), <strong>Manaakitanga</strong> (care and hospitality), and <strong>Kaitiakitanga</strong> (responsible guardianship of community <em>taonga</em>), cultural ethics were encoded directly into database constraints rather than left as superficial UI labels:</p>
+                    <ul>
+                        <li><strong>Anonymous Giving by Default (<em>Mana</em> Protection):</strong> Early conceptual models forced every <code>DonationItem</code> to link to a mandatory <code>DonorProfile</code> (<code>1..*</code>). Recognizing that forcing registration creates barriers for whānau who wish to contribute quietly, we refactored the cardinality to optional (<code>0..1</code>) using a nullable foreign key with <code>ON DELETE SET NULL</code>.</li>
+                        <li><strong>Data Minimization & Automated Purging:</strong> Under the Privacy Act 2020, donor contact details are collected strictly for event logistics and automatically anonymized 12 months post-collection.</li>
+                        <li><strong>Clean Extensibility (GRASP & SOLID):</strong> Applying Craig Larman’s GRASP rules, volatile item valuation logic is isolated behind <code>PricingPatternFactory</code> and <code>IPricingPattern</code> (Strategy Pattern / Open-Closed Principle), while persistence is abstracted via <code>IDonationRepository</code> and <code>IBookingRepository</code> (Dependency Inversion Principle).</li>
+                    </ul>
+
+                    <h2>3. Solving Race Conditions & Peak Concurrency in MySQL</h2>
+                    <p>When shift schedules open or drop-off mornings peak, two failure modes threaten data integrity: (1) two volunteers simultaneously booking the final available shift slot, and (2) an item save succeeding while the category inventory increment fails. Below are the exact database-level protections engineered to guarantee consistency:</p>
+
+<pre><code>-- 1. Privacy-by-Design Schema: Supporting Anonymous Koha Contributions
+ALTER TABLE donation_item
+    MODIFY COLUMN donor_id VARCHAR(36) NULL,
+    ADD CONSTRAINT fk_item_donor
+        FOREIGN KEY (donor_id) REFERENCES donor_profile(donor_id)
+        ON DELETE SET NULL;
+
+-- 2. Concurrency-Safe Shift Booking via Pessimistic Row Locking
+BEGIN TRANSACTION;
+
+SELECT remaining_slots
+FROM collection_shift
+WHERE shift_id = 'shift_sat_am'
+FOR UPDATE;
+
+-- Application layer verifies remaining_slots > 0 before executing mutation:
+UPDATE collection_shift
+SET remaining_slots = remaining_slots - 1
+WHERE shift_id = 'shift_sat_am' AND remaining_slots > 0;
+
+INSERT INTO shift_booking (booking_id, shift_id, volunteer_id, status)
+VALUES (UUID(), 'shift_sat_am', 'vol_9042', 'CONFIRMED');
+
+COMMIT;</code></pre>
+
+                    <h2>4. Scalability Architecture Under Burst Load</h2>
+                    <p>To protect database connection pools during peak drop-off windows, non-critical side effects—such as generating PDF item barcodes and dispatching bilingual <em>Te Reo Māori</em> / English confirmation emails with <code>.ics</code> calendar invites—are offloaded to an asynchronous <strong>Message Queue</strong> processed by background workers, while shift schedule reads are served from an in-memory Redis cache invalidated only when a shift state changes.</p>
+
+                    <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland), and implemented as a working Python/Django prototype.</p>
+
+                    <div class="mt-6 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                        <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Engineering Standards</p>
+                        <p>• Larman, C. (2004). <em>Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development</em> (3rd ed.). Prentice Hall.</p>
+                        <p>• Mead, H. M. (2016). <em>Tikanga Māori: Living by Māori Values</em> (Rev. ed.). Huia Publishers.</p>
+                        <p>• Satzinger, J. W., Jackson, R. B., & Burd, S. D. (2012). <em>Systems Analysis and Design in a Changing World</em> (6th ed.). Cengage Learning.</p>
                     </div>
                 `
             }
