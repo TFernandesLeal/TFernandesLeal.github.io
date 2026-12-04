@@ -730,6 +730,128 @@ COMMIT;</code></pre>
             </div>
         </div>
     </template>
+    <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA) -->
+    <template id="tpl-markowitz-quantitative-allocation">
+        <div class="mermaid-source hidden">flowchart LR
+    UNIV["<b>Asset Universe (IBrX50)</b><br/><i>50 Liquid Equities · Daily Log Returns</i>"] --> CORR["<b>Correlation Filter</b><br/><i>Select 10 Low / Negatively Correlated Assets</i>"]
+    CORR --> COV["<b>10×10 Covariance Matrix</b><br/><i>Pairwise Variance & Co-Movement Structure</i>"]
+    COV --> OPT{"<b>Non-Linear Solver (GRG)</b><br/><i>Subject to: Σwᵢ = 1, wᵢ ≥ 0</i>"}
+    
+    OPT -->|"Minimize σ²"| MINV["<b>Minimum Variance Portfolio</b><br/><i>Volatility: 1.20% vs. Index 1.84%</i>"]
+    OPT -->|"Maximize (Rₚ - Rꜰ) / σₚ"| MAXS["<b>Max Sharpe Optimal Portfolio</b><br/><i>Daily Return: 0.144% vs. Index 0.021%</i>"]
+
+    MINV --> FRONT["<b>Markowitz Efficient Frontier</b><br/><i>Interactive Risk-Return Simulator</i>"]
+    MAXS --> FRONT
+
+    style UNIV fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    style CORR fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    style COV fill:#fef3c7,stroke:#d97706,color:#0f172a
+    style MINV fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    style MAXS fill:#fae8ff,stroke:#9333ea,color:#0f172a</div>
+        <div class="article-body">
+            <h2>1. Overcoming Intuitive Forecasting and "False Diversification"</h2>
+            <p>When allocating capital under uncertainty, human intuition systematically fails. As Daniel Kahneman and Amos Tversky demonstrated in their research on <em>insensitivity to predictability</em>, decision-makers routinely forecast asset performance by relying on narrative representativeness—equating a compelling company story with future returns while ignoring statistical variance. Andrew Lo’s <em>Adaptive Markets Hypothesis</em> further explains how our evolutionary drive to detect patterns leads investors to see structure in market noise.</p>
+            <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they collapse simultaneously during systemic market stress. True risk reduction does not come from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
+
+            <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
+                <strong>Quantitative Thesis:</strong> Rather than guessing individual winners, Modern Portfolio Theory (Markowitz, 1952) treats capital allocation as a constrained quadratic optimization problem—filtering an equity universe by minimum pairwise correlation and solving for the Efficient Frontier across risk profiles.
+            </div>
+
+            <h2>2. Ten-Stage Quantitative Methodology & Empirical Backtest</h2>
+            <p>Originally developed as my USP Finance MBA thesis (graded 9.0/10), this study evaluated the 50 most liquid equities in Brazil's <strong>IBrX50 index</strong> across a four-year window (January 2018 – December 2021)—a period capturing major emerging-market volatility and the 2020 pandemic shock. Rather than ranking stocks by past winners, the selection filter screened the $50 \times 50$ correlation matrix to isolate 10 cross-sector equities exhibiting minimal or negative correlation (spanning financials, energy, mining, logistics, construction, and education).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Portfolio Strategy (2018–2021 Daily Series)</th>
+                        <th>Mean Daily Return</th>
+                        <th>Daily Volatility ($\sigma$)</th>
+                        <th>Risk-Return Structural Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>IBrX50 Benchmark Index</strong></td>
+                        <td>0.021%</td>
+                        <td>1.843%</td>
+                        <td>Market baseline (50-stock capitalization-weighted index).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Equal-Weight Base Basket (10 Stocks)</strong></td>
+                        <td>0.013%</td>
+                        <td>1.304%</td>
+                        <td>Unoptimized 100-share allocation; correlation filter alone cuts volatility by ~29%.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Minimum Variance Portfolio</strong></td>
+                        <td>-0.012%</td>
+                        <td><strong>1.200%</strong></td>
+                        <td>Capital preservation anchor; reduces daily volatility by 34.9% vs. benchmark.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Optimal Tangency Portfolio (Max Sharpe)</strong></td>
+                        <td><strong>0.144%</strong></td>
+                        <td>3.010%</td>
+                        <td>Maximizes risk-adjusted excess return over the Selic risk-free rate.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3. Automated Decision Simulator & Python Implementation</h2>
+            <p>A core deliverable of the research was eliminating manual spreadsheet friction by building a live, self-updating allocation simulator powered by real-time market feeds (<code>GOOGLEFINANCE</code>) and non-linear optimization (GRG Solver) with long-only constraints ($\sum w_i = 1, w_i \ge 0$). Below is the equivalent vectorized Python implementation using <code>numpy</code> and <code>scipy.optimize</code> to compute the Efficient Frontier programmatically:</p>
+
+<pre><code>import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
+
+def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float = 0.0002):
+    """
+    Computes Minimum Variance and Maximum Sharpe Ratio portfolios from daily asset prices
+    using log returns and constrained SLSQP optimization (long-only, fully invested).
+    """
+    # 1. Continuous logarithmic returns: ln(P_t / P_{t-1})
+    log_returns = np.log(prices_df / prices_df.shift(1)).dropna()
+    mean_returns = log_returns.mean().values
+    cov_matrix = log_returns.cov().values
+    num_assets = len(mean_returns)
+
+    constraints = ({'type': 'eq', 'fun': lambda w: np.sum(w) - 1.0})
+    bounds = tuple((0.0, 1.0) for _ in range(num_assets))
+    init_weights = np.array([1.0 / num_assets] * num_assets)
+
+    # 2. Objective A: Minimize Portfolio Volatility
+    def portfolio_volatility(weights):
+        return np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))
+
+    min_var_res = minimize(portfolio_volatility, init_weights, method='SLSQP', bounds=bounds, constraints=constraints)
+
+    # 3. Objective B: Maximize Sharpe Ratio (Minimize Negative Sharpe)
+    def neg_sharpe_ratio(weights):
+        p_ret = np.dot(weights, mean_returns)
+        p_vol = portfolio_volatility(weights)
+        return -(p_ret - risk_free_daily) / p_vol
+
+    max_sharpe_res = minimize(neg_sharpe_ratio, init_weights, method='SLSQP', bounds=bounds, constraints=constraints)
+
+    return {
+        "min_variance_weights": np.round(min_var_res.x, 4),
+        "min_variance_vol": min_var_res.fun,
+        "max_sharpe_weights": np.round(max_sharpe_res.x, 4),
+        "max_sharpe_ratio": -max_sharpe_res.fun
+    }</code></pre>
+
+            <h2>4. From Financial Portfolios to Enterprise Capital Allocation</h2>
+            <p>While developed for equity selection on the B3 exchange, the underlying mathematical architecture applies directly to corporate finance and product strategy: any multi-product company allocating capital across R&D bets, inventory SKUs, or regional markets faces a covariance matrix. Quantifying cross-asset correlation prevents organizations from over-concentrating risk in correlated initiatives.</p>
+
+            <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Quantitative Foundations</p>
+                <p>• Markowitz, H. (1952). Portfolio Selection. <em>The Journal of Finance</em>, 7(1), 77–91.</p>
+                <p>• Fabozzi, F. J., Gupta, F., & Markowitz, H. M. (2002). The Legacy of Modern Portfolio Theory. <em>The Journal of Investing</em>, 11(3), 7–22.</p>
+                <p>• Kahneman, D., & Tversky, A. (1974). Judgment under Uncertainty: Heuristics and Biases. <em>Science</em>, 185(4157), 1124–1131.</p>
+                <p>• Lo, A. W. (2017). <em>Adaptive Markets: Financial Evolution at the Speed of Thought</em>. Princeton University Press.</p>
+            </div>
+        </div>
+    </template>
 
     <!-- =====================================================================
          CLEAN METADATA INDEX & SAFE RENDERING ENGINE
@@ -790,6 +912,17 @@ COMMIT;</code></pre>
                 title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
                 summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and clean GRASP/SOLID design patterns.",
                 diagramTitle: "Figure 5: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+            },
+            {
+                id: "markowitz-quantitative-allocation",
+                category: "governance",
+                tag: "Quantitative Finance · USP MBA Thesis (9/10)",
+                badgeStyle: "bg-amber-50 text-amber-800",
+                readTime: "10 min read",
+                date: "USP MBA Finance",
+                title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
+                summary: "Adapted from my USP Finance MBA thesis (9/10), this study filters the B3 IBrX50 index by negative correlation to construct Minimum Variance and Max Sharpe portfolios via automated solver modeling.",
+                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
             }
         ];
 
