@@ -747,7 +747,7 @@ COMMIT;</code></pre>
     </template>
     <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA) -->
     <template id="tpl-markowitz-quantitative-allocation">
-        <div class="mermaid-source hidden">flowchart LR
+        <div class="mermaid-source hidden">flowchart LD
     UNIV["<b>Asset Universe (IBrX50)</b><br/><i>50 Liquid Equities · Daily Log Returns</i>"] --> CORR["<b>Correlation Filter</b><br/><i>Select 10 Low / Negatively Correlated Assets</i>"]
     CORR --> COV["<b>10×10 Covariance Matrix</b><br/><i>Pairwise Variance & Co-Movement Structure</i>"]
     COV --> OPT{"<b>Non-Linear Solver (GRG)</b><br/><i>Subject to: Σwᵢ = 1, wᵢ ≥ 0</i>"}
