@@ -419,7 +419,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
 
     <!-- TEMPLATE 3: AUTONOMY PARADOX -->
     <template id="tpl-autonomy-paradox">
-        <div class="mermaid-source hidden">flowchart LR
+        <div class="mermaid-source hidden">flowchart LD
     IN["<b>Unstructured Input</b><br/><i>Multi-Currency Invoices, POs & Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM / Skill)</b><br/><i>Semantic Extraction & Line-Item Mapping</i>"]
     LLM --> GATE{"<b>Deterministic Policy Gate</b><br/><i>Python & SQL Invariants</i>"}
     GATE -->|"Pass: Exact Match & Tolerance OK"| COMMIT["<b>ACID Ledger Commit</b><br/><i>Automated Straight-Through Processing</i>"]
