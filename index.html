@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thiago Leal | Business Transformation, Decision Architecture & Applied AI</title>
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
@@ -100,12 +100,12 @@
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
                     <h2 class="text-2xl font-extrabold text-slate-900">Technical Whitepapers & Case Studies</h2>
-                    <p class="text-sm text-slate-500">Long-form architectural analyses with Python/SQL implementations, trade-off matrices, and Mermaid diagrams.</p>
+                    <p class="text-sm text-slate-500">Long-form architectural analyses with live interactive simulators, Python/SQL code, and Mermaid diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
                     <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (6)</button>
                     <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (2)</button>
-                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">AI Governance & ROI</button>
+                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Finance & AI ROI (2)</button>
                     <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
             </div>
@@ -168,7 +168,7 @@
     </footer>
 
     <!-- =====================================================================
-         NATIVE HTML TEMPLATES FOR EACH WHITEPAPER (SAFE FROM JS SYNTAX ISSUES)
+         NATIVE HTML TEMPLATES FOR ALL 6 WHITEPAPERS
          ===================================================================== -->
 
     <!-- TEMPLATE 1: NUDGE -->
@@ -521,7 +521,8 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
 
             <h2>4. Measuring True Capital Return (FinOps for AI)</h2>
             <p>From a corporate finance perspective, evaluating AI investments solely on "labor hours saved" ignores the tail-risk cost of exception remediation, vendor disputes, and audit rework. Mature organizations instrument Power BI telemetry around two balanced KPIs: <strong>Straight-Through Processing (STP) Accuracy</strong> and <strong>Exception Capture Precision</strong>—transforming AI from an unpredictable experiment into auditable financial infrastructure.</p>
-        <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
+
+            <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <span class="inline-block px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
@@ -529,7 +530,7 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
                         </span>
                         <h4 class="text-base font-bold text-white">AP Invoice Reconciler (Agent Skills + Python + MySQL + Power BI)</h4>
                         <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                            Inspect the full <code>SKILL.md</code> agent routing specification, <code>process_invoice.py</code> deterministic validation rules, <code>ap_reconciliation</code> SQL schema, and Level 2 edge-case test suite (0% NZ GST USD SaaS, duplicate invoices, and credit notes).
+                            Inspect the full <code>SKILL.md</code> agent routing specification, <code>process_invoice.py</code> deterministic validation rules, <code>schema_ap_reconciliation.sql</code> DDL, and Level 2 edge-case test suite (0% NZ GST USD SaaS, duplicate invoices, and credit notes).
                         </p>
                     </div>
                     <a href="https://github.com/TFernandesLeal/invoice-reconciler" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-lg transition text-center">
@@ -537,6 +538,7 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
                     </a>
                 </div>
             </div>
+
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
                 <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Governance Frameworks</p>
                 <p>• Lo, A. W. (2017). <em>Adaptive Markets: Financial Evolution at the Speed of Thought</em>. Princeton University Press.</p>
@@ -746,12 +748,13 @@ COMMIT;</code></pre>
             </div>
         </div>
     </template>
-   <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
+
+    <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
     <template id="tpl-markowitz-quantitative-allocation">
         <div class="mermaid-source hidden">flowchart TD
     UNIV["<b>1. Asset Universe (IBrX50 Index)</b><br/><i>50 Liquid B3 Equities · 4-Year Daily Log Returns (2018–2021)</i>"] --> CORR["<b>2. Correlation Screening Filter</b><br/><i>Isolate 10 Cross-Sector Equities with Low / Negative Pairwise Correlation</i>"]
     CORR --> COV["<b>3. 10×10 Variance-Covariance Matrix</b><br/><i>Quantifying Pairwise Co-Movement & Systemic Risk Offsets</i>"]
-    COV --> OPT{"<b>4. Constrained Non-Linear Solver (GRG)</b><br/><i>Subject to: Σwᵢ = 1, wᵢ ≥ 0 (Long-Only)</i>"}
+    COV --> OPT{"<b>4. Constrained Non-Linear Solver (GRG)</b><br/><i>Subject to: ∑wᵢ = 1, wᵢ ≥ 0 (Long-Only)</i>"}
     
     OPT -->|"Minimize Portfolio Variance (σ²)"| MINV["<b>Minimum Variance Portfolio</b><br/><i>Daily Volatility: 1.200% (-34.9% vs. Index)</i>"]
     OPT -->|"Maximize Sharpe Ratio (Rₚ - Rꜰ) / σₚ"| MAXS["<b>Optimal Tangency Portfolio (Max Sharpe)</b><br/><i>Mean Daily Return: 0.144% vs. Index 0.021%</i>"]
@@ -818,7 +821,7 @@ COMMIT;</code></pre>
                         <canvas id="markowitzChart" height="230"></canvas>
                     </div>
                     <div class="lg:col-span-2 space-y-2.5">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Solver Weight Allocation (Σwᵢ = 100%)</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Solver Weight Allocation (∑wᵢ = 100%)</p>
                         <div id="sim-weights-list" class="space-y-2 text-xs"></div>
                     </div>
                 </div>
@@ -833,7 +836,7 @@ COMMIT;</code></pre>
                         <th>Ticker & Company</th>
                         <th>Sector</th>
                         <th>Mean Daily Return</th>
-                        <th>Daily Volatility ($\sigma$)</th>
+                        <th>Daily Volatility (σ)</th>
                         <th>Min Variance Weight</th>
                         <th>Max Sharpe Weight</th>
                     </tr>
@@ -911,7 +914,7 @@ COMMIT;</code></pre>
                     <tr>
                         <th>Portfolio Strategy (2018–2021 Daily Series)</th>
                         <th>Mean Daily Return</th>
-                        <th>Daily Volatility ($\sigma$)</th>
+                        <th>Daily Volatility (σ)</th>
                         <th>Risk-Return Structural Role</th>
                     </tr>
                 </thead>
@@ -944,7 +947,7 @@ COMMIT;</code></pre>
             </table>
 
             <h2>4. Vectorized Python Implementation (SciPy SLSQP Optimizer)</h2>
-            <p>While the original thesis automated live <code>GOOGLEFINANCE</code> ingestion and GRG Nonlinear Solver optimization inside a multi-tab spreadsheet architecture (<code>Dados</code>, <code>Correlação</code>, <code>Marko10 ATIVOS</code>, and <code>Backtest</code>), the exact quadratic optimization translates cleanly into production Python using <code>numpy</code> and <code>scipy.optimize</code>:</p>
+            <p>While the original thesis automated live <code>GOOGLEFINANCE</code> ingestion and GRG Nonlinear Solver optimization inside a multi-tab spreadsheet architecture (<code>Dados</code>, <code>Correlação</code>, <code>Marko10 ATIVOS</code>, and <code>Backtest</code>) with long-only constraints (<code>∑wᵢ = 1, wᵢ ≥ 0</code>), the exact quadratic optimization translates cleanly into production Python using <code>numpy</code> and <code>scipy.optimize</code>:</p>
 
 <pre><code>import numpy as np
 import pandas as pd
@@ -1000,7 +1003,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
     </template>
 
     <!-- =====================================================================
-         CLEAN METADATA INDEX & SAFE RENDERING ENGINE
+         CLEAN METADATA INDEX, RENDERING ENGINE & MARKOWITZ SIMULATOR
          ===================================================================== -->
     <script>
         const ARTICLES = [
@@ -1038,6 +1041,17 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 diagramTitle: "Figure 3: Bounded Autonomy Control Loop for Financial & Operational AI"
             },
             {
+                id: "markowitz-quantitative-allocation",
+                category: "governance",
+                tag: "Quantitative Finance · USP MBA Thesis (9/10)",
+                badgeStyle: "bg-amber-50 text-amber-800",
+                readTime: "10 min read",
+                date: "USP MBA Finance",
+                title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
+                summary: "Adapted from my USP Finance MBA thesis (9/10), featuring a live interactive Efficient Frontier simulator calibrated on B3 IBrX50 equities from Minimum Variance to Max Sharpe.",
+                diagramTitle: "Figure 4: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+            },
+            {
                 id: "nz-sisp-sovereignty",
                 category: "nz-case",
                 tag: "Strategic IS & Data Sovereignty · NZ",
@@ -1046,7 +1060,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 date: "November 2026",
                 title: "De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty",
                 summary: "Informed by 7+ years scaling EdTech across 200+ schools, this strategic plan resolves legacy spreadsheet silos under New Zealand's Privacy Act 2020 and Te Mana Raraunga governance.",
-                diagramTitle: "Figure 4: Normalized Relational Schema & 36-Month API Modernization Architecture"
+                diagramTitle: "Figure 5: Normalized Relational Schema & 36-Month API Modernization Architecture"
             },
             {
                 id: "schoolbridge-system-architecture",
@@ -1057,18 +1071,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 date: "November 2026",
                 title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
                 summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and clean GRASP/SOLID design patterns.",
-                diagramTitle: "Figure 5: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
-            },
-            {
-                id: "markowitz-quantitative-allocation",
-                category: "governance",
-                tag: "Quantitative Finance · USP MBA Thesis (9/10)",
-                badgeStyle: "bg-amber-50 text-amber-800",
-                readTime: "10 min read",
-                date: "USP MBA Finance",
-                title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
-                summary: "Adapted from my USP Finance MBA thesis (9/10), this study filters the B3 IBrX50 index by negative correlation to construct Minimum Variance and Max Sharpe portfolios via automated solver modeling.",
-                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+                diagramTitle: "Figure 6: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
             }
         ];
 
@@ -1161,7 +1164,10 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
 
             if (window.mermaidInstance) {
                 await window.mermaidInstance.run({ querySelector: '.mermaid' });
-                if (id === 'markowitz-quantitative-allocation') { initMarkowitzSim(); }
+            }
+
+            if (id === 'markowitz-quantitative-allocation') {
+                initMarkowitzSim();
             }
         }
 
@@ -1170,7 +1176,11 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             document.getElementById('home-view').classList.remove('hidden');
             document.getElementById('hero-section').classList.remove('hidden');
         }
-let markowitzChartInstance = null;
+
+        // =====================================================================
+        // INTERACTIVE MARKOWITZ EFFICIENT FRONTIER SIMULATOR ENGINE
+        // =====================================================================
+        let markowitzChartInstance = null;
 
         const MARKOWITZ_ASSETS = [
             { ticker: "BBSE3", minW: 0.29, maxW: 0.00, ret: -0.034, vol: 1.91 },
@@ -1184,9 +1194,12 @@ let markowitzChartInstance = null;
         ];
 
         function computeFrontierPoint(alpha) {
-            // Convex combination along the Efficient Frontier from Min Variance (alpha=0) to Max Sharpe (alpha=1)
             const ret = (-0.012 * (1 - alpha)) + (0.144 * alpha);
-            const vol = Math.sqrt(Math.pow(1.200 * (1 - alpha), 2) + Math.pow(3.010 * alpha, 2) + 2 * 0.22 * 1.200 * 3.010 * (1 - alpha) * alpha);
+            const vol = Math.sqrt(
+                Math.pow(1.200 * (1 - alpha), 2) +
+                Math.pow(3.010 * alpha, 2) +
+                2 * 0.22 * 1.200 * 3.010 * (1 - alpha) * alpha
+            );
             return { x: Number(vol.toFixed(3)), y: Number(ret.toFixed(3)) };
         }
 
@@ -1314,6 +1327,7 @@ let markowitzChartInstance = null;
                 }).join('');
             }
         }
+
         renderCards();
     </script>
 </body>
