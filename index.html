@@ -47,7 +47,7 @@
                 </div>
             </a>
             <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers (6)</a>
+                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers (7)</a>
                 <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Pillars</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
                 <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
@@ -100,11 +100,11 @@
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
                     <h2 class="text-2xl font-extrabold text-slate-900">Technical Whitepapers & Case Studies</h2>
-                    <p class="text-sm text-slate-500">Long-form architectural analyses with live interactive simulators, Python/SQL code, and Mermaid diagrams.</p>
+                    <p class="text-sm text-slate-500">Long-form architectural analyses with live simulators, prototypes, Python/SQL code, and Mermaid diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (6)</button>
-                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (2)</button>
+                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (7)</button>
+                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (3)</button>
                     <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Finance & AI ROI (2)</button>
                     <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
@@ -168,7 +168,7 @@
     </footer>
 
     <!-- =====================================================================
-         NATIVE HTML TEMPLATES FOR ALL 6 WHITEPAPERS
+         NATIVE HTML TEMPLATES FOR ALL 7 WHITEPAPERS
          ===================================================================== -->
 
     <!-- TEMPLATE 1: NUDGE -->
@@ -417,9 +417,92 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
         </div>
     </template>
 
-    <!-- TEMPLATE 3: AUTONOMY PARADOX -->
-    <template id="tpl-autonomy-paradox">
+    <!-- TEMPLATE 3: ALGORITHMIC BIAS & COGNITIVE LOAD IN AI LEARNING (MBI803) -->
+    <template id="tpl-ai-elearning-cognitive-load">
         <div class="mermaid-source hidden">flowchart TD
+    subgraph P1 ["Phase 1: Quantitative Strand (Cross-Sectional Telemetry & Psychometrics)"]
+        direction LR
+        S1["<b>Sample (N ≈ 200)</b><br/><i>Auckland Postgraduate ESL Cohort<br/>(G*Power 0.80 Power)</i>"] --> S2["<b>Validated Instruments</b><br/><i>NASA-TLX Cognitive Load +<br/>System Usability Scale (SUS)</i>"]
+        S2 --> S3["<b>LMS Behavioral Telemetry</b><br/><i>Time-on-Task, Clickstreams &<br/>Adaptive Difficulty Drops</i>"]
+    end
+    GATE{"<b>Explanatory Integration Gate</b><br/><i>Identify Statistical Outliers: High Self-Reported<br/>Comprehension vs. Penalized System Metrics</i>"}
+    subgraph P2 ["Phase 2: Qualitative Strand (Culturally Responsive Lived Experience)"]
+        direction LR
+        Q1["<b>Purposive Outliers (n ≈ 20)</b><br/><i>High-Friction Multilingual Learners</i>"] --> Q2["<b>Talanoa & Bilingual Interviews</b><br/><i>De-escalating Institutional Power<br/>& Translation Load</i>"]
+        Q2 --> Q3["<b>Inductive Thematic Coding</b><br/><i>NVivo Synthesis into Inclusive<br/>XAI & UI Guardrails</i>"]
+    end
+    P1 --> GATE --> P2
+    style P1 fill:#f0f9ff,stroke:#0284c7,color:#0f172a
+    style GATE fill:#fef3c7,stroke:#d97706,color:#0f172a
+    style P2 fill:#f0fdf4,stroke:#16a34a,color:#0f172a</div>
+        <div class="article-body">
+            <h2>1. The Hidden Linguistic Tax in Adaptive AI Systems</h2>
+            <p>AI-supported Learning Management Systems (LMS) increasingly rely on principles from cognitive neuropsychology to dynamically adjust task difficulty, pace curricula, and trigger automated feedback. Their operational premise is straightforward: behavioral telemetry—such as time-on-task, mouse hesitation, and pathway regressions—acts as an objective proxy for the learner's cognitive state.</p>
+            <p>Drawing on <strong>seven years leading EdTech deployments across 200+ schools</strong> and postgraduate research in Auckland, this premise breaks down in multilingual environments. When a learner operates in English as an Additional Language (ESL), extended response latency often reflects <strong>mental translation overhead</strong> rather than conceptual confusion. If an adaptive algorithm treats linguistic processing time as academic failure, it triggers premature difficulty downgrades and patronizing feedback—inducing anxiety and <strong>extraneous cognitive overload</strong>.</p>
+
+            <div class="my-6 p-5 bg-sky-50/80 border-l-4 border-sky-600 rounded-r-xl font-sans text-sm text-slate-800">
+                <strong>Core Research Thesis:</strong> Algorithms trained predominantly on monolingual user baselines misclassify second-language processing delays as cognitive deficits. Without Explainable AI (XAI) transparency and culturally inclusive UX design, adaptive platforms automate systemic inequity under the guise of personalization.
+            </div>
+
+            <h2>2. Cognitive Load Theory Meets Algorithmic Bias</h2>
+            <p>Sweller’s <strong>Cognitive Load Theory</strong> distinguishes between <em>germane load</em> (productive mental effort devoted to schema construction) and <em>extraneous load</em> (unnecessary cognitive friction caused by interface ambiguity or linguistic complexity). When adaptive platforms ignore linguistic context, three architectural failure modes emerge:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Behavioral Proxy</th>
+                        <th>Naive Algorithmic Assumption</th>
+                        <th>Multilingual / ESL Reality</th>
+                        <th>Inclusive XAI & UX Countermeasure</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Extended Time-on-Task</strong></td>
+                        <td>Student lacks foundational mastery; automatically downgrade module difficulty.</td>
+                        <td>Student understands domain concept but is translating dense academic English idioms.</td>
+                        <td>Decouple reading latency from conceptual accuracy; offer native-language glossary toggles.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Opaque Automated Alerts</strong></td>
+                        <td>Generic "You seem to be struggling" pop-ups nudge faster completion.</td>
+                        <td>Triggers stereotype threat and spikes extraneous anxiety during timed assessments.</td>
+                        <td>Implement <strong>Explainable AI (XAI)</strong> rationales showing exact rubric criteria and opt-in scaffolding.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Western Focus-Group UX</strong></td>
+                        <td>Assumes direct, rapid vocal critique during software usability testing.</td>
+                        <td>Māori, Pasifika, and ESL learners avoid public contradiction due to hierarchy and translation load.</td>
+                        <td>Adopt <strong>Talanoa</strong> ("talking freely") dialogue and bilingual facilitators during requirements engineering.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3. Explanatory Sequential Mixed-Methods Evaluation Architecture</h2>
+            <p>To audit adaptive AI systems before institutions commit to multi-year procurement cycles, I designed an <strong>explanatory sequential mixed-methods framework</strong> (Creswell & Creswell, 2018) combining quantitative telemetry triangulation with culturally grounded qualitative inquiry:</p>
+            <ol>
+                <li><strong>Phase 1 — Quantitative Telemetry & Psychometric Triangulation (<em>N</em> ≈ 200):</strong> Calibrated via G*Power a priori power analysis (<em>ρ</em> = 0.30, <em>α</em> = 0.05, power = 0.80), multilingual postgraduate cohorts complete back-translated <strong>NASA Task Load Index (NASA-TLX)</strong> and <strong>System Usability Scale (SUS)</strong> instruments alongside extracted LMS clickstream logs. Linear regression models isolate how language proficiency impacts recorded interaction latency.</li>
+                <li><strong>Phase 2 — Purposive Outlier Selection & Talanoa Inquiry (<em>n</em> ≈ 20):</strong> Rather than interviewing average users, purposive sampling targets statistical outliers—learners exhibiting <em>high self-reported domain comprehension</em> paired with <em>penalized system analytics</em>. Semi-structured sessions utilize the Pasifika <strong>Talanoa</strong> framework (Vaioleti, 2006) and bilingual facilitation to surface interface friction without institutional power distortion.</li>
+                <li><strong>Phase 3 — Joint Display Synthesis for Procurement Governance:</strong> Quantitative discrepancies and qualitative themes are synthesized into actionable procurement guardrails—mandating multilingual affordances, transparent feedback explanations, and multi-indicator risk scoring.</li>
+            </ol>
+
+            <h2>4. Implications for Enterprise AI & Product Procurement</h2>
+            <p>Whether deployed in universities or corporate workforce upskilling, adaptive AI tools are never culturally neutral. Organizations that pair quantitative telemetry audits with inclusive human-centered validation ensure that AI personalization expands human capability rather than penalizing linguistic diversity.</p>
+
+            <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Research Foundations</p>
+                <p>• Bali, C., Tasdelen, B., Bandi, S., & Zsidó, A. N. (2026). Understanding the cognitive cost of multimedia learning: Effects of visual load and language proficiency. <em>Cognitive Research: Principles and Implications</em>, 11(1), Article 2.</p>
+                <p>• Halkiopoulos, C., & Gkintoni, E. (2024). Leveraging AI in e-learning: Personalized learning and adaptive assessment through cognitive neuropsychology. <em>Electronics</em>, 13(18), 3762.</p>
+                <p>• Kizilcec, R. F., & Lee, H. (2022). Algorithmic fairness in education. In <em>The Ethics of Artificial Intelligence in Education</em> (pp. 174–202). Routledge.</p>
+                <p>• Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science</em>, 12(2), 257–285.</p>
+                <p>• Vaioleti, T. M. (2006). Talanoa research methodology: A developing position on Pacific research. <em>Waikato Journal of Education</em>, 12(1), 21–34.</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- TEMPLATE 4: AUTONOMY PARADOX -->
+    <template id="tpl-autonomy-paradox">
+        <div class="mermaid-source hidden">flowchart LR
     IN["<b>Unstructured Input</b><br/><i>Multi-Currency Invoices, POs & Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM / Skill)</b><br/><i>Semantic Extraction & Line-Item Mapping</i>"]
     LLM --> GATE{"<b>Deterministic Policy Gate</b><br/><i>Python & SQL Invariants</i>"}
     GATE -->|"Pass: Exact Match & Tolerance OK"| COMMIT["<b>ACID Ledger Commit</b><br/><i>Automated Straight-Through Processing</i>"]
@@ -548,208 +631,7 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
         </div>
     </template>
 
-    <!-- TEMPLATE 4: NZ SISP SOVEREIGNTY -->
-    <template id="tpl-nz-sisp-sovereignty">
-        <div class="mermaid-source hidden">erDiagram
-    FACULTY ||--o{ COURSE : administers
-    COURSE ||--o{ ENROLMENT : contains
-    STUDENT ||--o{ ENROLMENT : completes
-    STUDENT ||--o{ FINANCE_RECORD : generates
-    STUDENT ||--o{ INTERVENTION_ALERT : receives
-
-    FACULTY {
-        int FacultyID PK
-        string DepartmentName
-    }
-    STUDENT {
-        int StudentID PK
-        string FullName
-        string IwiAffiliation
-        boolean TeTiritiOnshoreHosting
-    }
-    ENROLMENT {
-        int EnrolmentID PK
-        int StudentID FK
-        int CourseID FK
-        string AcademicStatus
-        date LastSubmission
-    }
-    FINANCE_RECORD {
-        int InvoiceID PK
-        int StudentID FK
-        decimal Balance
-        string PaymentStatus
-    }
-    INTERVENTION_ALERT {
-        int AlertID PK
-        int StudentID FK
-        string RiskCategory
-        date AlertDate
-        string InterventionStatus
-    }</div>
-        <div class="article-body">
-            <h2>1. Systems Thinking: Why Manual Spreadsheets Persist</h2>
-            <p>Having led the deployment of educational management platforms across more than 200 schools, I have consistently observed that operational bottlenecks in education rarely stem from a lack of software—they stem from <strong>architectural fragmentation</strong>. When Student Management Systems (SMS), Learning Management Systems (LMS), and finance ledgers operate in disconnected silos, staff compensate by exporting unencrypted CSV spreadsheets and emailing them across departments.</p>
-            <p>Applying Kim’s <strong>Systems Thinking Iceberg Model</strong> exposes why surface-level fixes fail:</p>
-            <ul>
-                <li><strong>Visible Events:</strong> Mismatched student addresses, 3-day reporting lags, and missed assessment alerts.</li>
-                <li><strong>Recurring Patterns:</strong> Monthly manual data re-entry and shadow-IT spreadsheets circulating via email.</li>
-                <li><strong>Underlying Structures:</strong> Zero RESTful API middleware, absence of Role-Based Access Control (RBAC), and undefined data stewardship.</li>
-                <li><strong>Deep Mental Models:</strong> Institutional assumptions such as <em>"spreadsheets are fastest,"</em> <em>"security is IT's problem,"</em> and <em>"each faculty runs its own show."</em></li>
-            </ul>
-
-            <h2>2. Regulatory & Cultural Imperatives in Aotearoa New Zealand</h2>
-            <p>In New Zealand, modernizing educational data infrastructure cannot begin with predictive AI dashboards; it must begin with statutory privacy compliance and Treaty-aligned data governance:</p>
-            <ul>
-                <li><strong>Privacy Act 2020 (IPP 3A, 5 & 8):</strong> Emailing unencrypted student records violates Information Privacy Principle 5 (storage and security safeguards) and IPP 8 (accuracy before use), creating acute statutory breach-notification risk.</li>
-                <li><strong>Te Tiriti o Waitangi & Māori Data Sovereignty:</strong> Guided by <em>Te Mana Raraunga</em> principles (Rangatiratanga, Kaitiakitanga, and Kotahitanga), Māori learner data is recognized as <em>taonga</em>. Storing sensitive student records in offshore cloud regions without Iwi governance creates jurisdictional alienation and erodes community trust.</li>
-            </ul>
-
-            <h2>3. ISO 31000 Risk Register & Prioritization Matrix</h2>
-            <p>Evaluating organizational, technical, and cultural risks on an <strong>ISO 31000 Likelihood × Impact</strong> matrix proves why foundational plumbing must precede predictive analytics:</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Risk ID</th>
-                        <th>Vulnerability Description</th>
-                        <th>Domain</th>
-                        <th>Rating</th>
-                        <th>Architectural Mitigation Control</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>R1</strong></td>
-                        <td>Student PII exposure via unencrypted manual CSV exports across faculties.</td>
-                        <td>Privacy Act (IPP 5)</td>
-                        <td><strong>RED (High×High)</strong></td>
-                        <td>Deploy RBAC-governed central dashboards; disable bulk CSV exports.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>R2</strong></td>
-                        <td>Māori learner data hosted offshore without Iwi governance oversight.</td>
-                        <td>Te Tiriti / Cultural</td>
-                        <td><strong>RED (High×High)</strong></td>
-                        <td>Repatriate data to Aotearoa NZ cloud zones; establish Iwi Data Governance Committee.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>R3</strong></td>
-                        <td>Asynchronous SMS and finance ledgers causing enrolment/fee discrepancies.</td>
-                        <td>Technical / Ops</td>
-                        <td><strong>RED (High×Med)</strong></td>
-                        <td>Build automated RESTful API middleware bridge with real-time webhooks.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>R6</strong></td>
-                        <td>Lack of canonical data ownership generating duplicate student entities.</td>
-                        <td>Data Governance</td>
-                        <td><strong>RED (High×High)</strong></td>
-                        <td>Enforce normalized relational schema (see Figure 4) and master data stewards.</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h2>4. Phased 36-Month Execution Roadmap & Change Management</h2>
-            <p>To prevent "big bang" implementation failure, delivery is sequenced across three horizons paired with <strong>Lewin’s (1947) Unfreeze–Change–Refreeze</strong> model:</p>
-            <ol>
-                <li><strong>Horizon 1 — Stabilize & Secure (Months 1–12 | Key Operational):</strong> Deploy the RESTful API gateway connecting SMS and finance, enforce centralized IAM with Multi-Factor Authentication (MFA), repatriate records to NZ cloud regions, and permanently retire shadow-IT spreadsheets.</li>
-                <li><strong>Horizon 2 — Integrate & Empower (Months 13–24 | Strategic Core):</strong> Launch a Te Tiriti-aligned bilingual student portal and roll out real-time retention dashboards to academic support leads.</li>
-                <li><strong>Horizon 3 — Innovate & Scale (Months 25–36 | High Potential):</strong> Pilot ethical, AI-driven early-intervention models co-designed with Iwi representatives—strictly calibrated to empower learner completion rather than deficit-based profiling.</li>
-            </ol>
-
-            <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
-                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Standards</p>
-                <p>• International Organization for Standardization. (2018). <em>ISO 31000:2018 Risk management — Guidelines</em>.</p>
-                <p>• Kim, D. H. (1999). <em>Introduction to Systems Thinking</em>. Pegasus Communications.</p>
-                <p>• Peppard, J., & Ward, J. (2016). <em>The Strategic Management of Information Systems: Building a Digital Strategy</em> (4th ed.). Wiley.</p>
-                <p>• Te Mana Raraunga. (2018). <em>Principles of Māori Data Sovereignty</em> (Brief #1).</p>
-            </div>
-        </div>
-    </template>
-
-    <!-- TEMPLATE 5: SCHOOLBRIDGE ARCHITECTURE -->
-    <template id="tpl-schoolbridge-system-architecture">
-        <div class="mermaid-source hidden">sequenceDiagram
-    actor Volunteer
-    participant UI as ShiftBookingForm
-    participant Ctrl as BookingController
-    participant Repo as IBookingRepository
-    participant DB as MySQL (Row Lock)
-    participant MQ as MessageQueue
-    participant Worker as NotificationWorker
-
-    Volunteer->>UI: confirmBooking(shiftID, volID, idempotencyKey)
-    UI->>Ctrl: reserveShift(shiftID, volID, idempotencyKey)
-    Ctrl->>DB: BEGIN TRANSACTION
-    Ctrl->>Repo: lockShift(shiftID)
-    Repo->>DB: SELECT remaining_slots FROM collection_shift WHERE shift_id = ? FOR UPDATE
-    alt remainingSlots > 0
-        Repo->>DB: UPDATE collection_shift SET remaining_slots = remaining_slots - 1
-        Repo->>DB: INSERT INTO shift_booking (CONFIRMED)
-        DB-->>Ctrl: COMMIT
-        Ctrl--)MQ: publishEvent(VolunteerBookedEvent) [Async]
-        MQ--)Worker: dispatchBilingualEmail() & .ics Invite [Background]
-        Ctrl-->>UI: BookingResultDTO (Success)
-    else remainingSlots == 0
-        DB-->>Ctrl: ROLLBACK
-        Ctrl-->>UI: ErrorDTO (Shift Full)
-    end</div>
-        <div class="article-body">
-            <h2>1. Why Community Software Demands Enterprise Engineering Rigor</h2>
-            <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, zero tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
-            <p>To balance regulatory certainty with usability for busy parent volunteers, we adopted a <strong>Hybrid SDLC</strong>—locking down the relational schema, ACID transaction boundaries, and privacy safeguards predictively upfront, while iterating adaptively on bilingual mobile workflows.</p>
-
-            <h2>2. Translating Cultural Values into Relational Schema Constraints</h2>
-            <p>Guided by <strong>Koha</strong> (giving freely with dignity and reciprocity), <strong>Manaakitanga</strong> (care and hospitality), and <strong>Kaitiakitanga</strong> (responsible guardianship of community <em>taonga</em>), cultural ethics were encoded directly into database constraints rather than left as superficial UI labels:</p>
-            <ul>
-                <li><strong>Anonymous Giving by Default (<em>Mana</em> Protection):</strong> Early conceptual models forced every <code>DonationItem</code> to link to a mandatory <code>DonorProfile</code> (<code>1..*</code>). Recognizing that forcing registration creates barriers for whānau who wish to contribute quietly, we refactored the cardinality to optional (<code>0..1</code>) using a nullable foreign key with <code>ON DELETE SET NULL</code>.</li>
-                <li><strong>Data Minimization & Automated Purging:</strong> Under the Privacy Act 2020, donor contact details are collected strictly for event logistics and automatically anonymized 12 months post-collection.</li>
-                <li><strong>Clean Extensibility (GRASP & SOLID):</strong> Applying Craig Larman’s GRASP rules, volatile item valuation logic is isolated behind <code>PricingPatternFactory</code> and <code>IPricingPattern</code> (Strategy Pattern / Open-Closed Principle), while persistence is abstracted via <code>IDonationRepository</code> and <code>IBookingRepository</code> (Dependency Inversion Principle).</li>
-            </ul>
-
-            <h2>3. Solving Race Conditions & Peak Concurrency in MySQL</h2>
-            <p>When shift schedules open or drop-off mornings peak, two failure modes threaten data integrity: (1) two volunteers simultaneously booking the final available shift slot, and (2) an item save succeeding while the category inventory increment fails. Below are the exact database-level protections engineered to guarantee consistency:</p>
-
-<pre><code>-- 1. Privacy-by-Design Schema: Supporting Anonymous Koha Contributions
-ALTER TABLE donation_item
-    MODIFY COLUMN donor_id VARCHAR(36) NULL,
-    ADD CONSTRAINT fk_item_donor
-        FOREIGN KEY (donor_id) REFERENCES donor_profile(donor_id)
-        ON DELETE SET NULL;
-
--- 2. Concurrency-Safe Shift Booking via Pessimistic Row Locking
-BEGIN TRANSACTION;
-
-SELECT remaining_slots
-FROM collection_shift
-WHERE shift_id = 'shift_sat_am'
-FOR UPDATE;
-
--- Application layer verifies remaining_slots &gt; 0 before executing mutation:
-UPDATE collection_shift
-SET remaining_slots = remaining_slots - 1
-WHERE shift_id = 'shift_sat_am' AND remaining_slots &gt; 0;
-
-INSERT INTO shift_booking (booking_id, shift_id, volunteer_id, status)
-VALUES (UUID(), 'shift_sat_am', 'vol_9042', 'CONFIRMED');
-
-COMMIT;</code></pre>
-
-            <h2>4. Scalability Architecture Under Burst Load</h2>
-            <p>To protect database connection pools during peak drop-off windows, non-critical side effects—such as generating PDF item barcodes and dispatching bilingual <em>Te Reo Māori</em> / English confirmation emails with <code>.ics</code> calendar invites—are offloaded to an asynchronous <strong>Message Queue</strong> processed by background workers, while shift schedule reads are served from an in-memory Redis cache invalidated only when a shift state changes.</p>
-
-            <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland), and implemented as a working Python/Django prototype.</p>
-
-            <div class="mt-6 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
-                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Engineering Standards</p>
-                <p>• Larman, C. (2004). <em>Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development</em> (3rd ed.). Prentice Hall.</p>
-                <p>• Mead, H. M. (2016). <em>Tikanga Māori: Living by Māori Values</em> (Rev. ed.). Huia Publishers.</p>
-                <p>• Satzinger, J. W., Jackson, R. B., & Burd, S. D. (2012). <em>Systems Analysis and Design in a Changing World</em> (6th ed.). Cengage Learning.</p>
-            </div>
-        </div>
-    </template>
-
-    <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
+    <!-- TEMPLATE 5: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
     <template id="tpl-markowitz-quantitative-allocation">
         <div class="mermaid-source hidden">flowchart TD
     UNIV["<b>1. Asset Universe (IBrX50 Index)</b><br/><i>50 Liquid B3 Equities · 4-Year Daily Log Returns (2018–2021)</i>"] --> CORR["<b>2. Correlation Screening Filter</b><br/><i>Isolate 10 Cross-Sector Equities with Low / Negative Pairwise Correlation</i>"]
@@ -1002,6 +884,223 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
         </div>
     </template>
 
+    <!-- TEMPLATE 6: NZ SISP SOVEREIGNTY + MYPATH CASE STUDY (MBI800) -->
+    <template id="tpl-nz-sisp-sovereignty">
+        <div class="mermaid-source hidden">erDiagram
+    FACULTY ||--o{ COURSE : administers
+    COURSE ||--o{ ENROLMENT : contains
+    STUDENT ||--o{ ENROLMENT : completes
+    STUDENT ||--o{ FINANCE_RECORD : generates
+    STUDENT ||--o{ INTERVENTION_ALERT : receives
+
+    FACULTY {
+        int FacultyID PK
+        string DepartmentName
+    }
+    STUDENT {
+        int StudentID PK
+        string FullName
+        string IwiAffiliation
+        boolean TeTiritiOnshoreHosting
+    }
+    ENROLMENT {
+        int EnrolmentID PK
+        int StudentID FK
+        int CourseID FK
+        string AcademicStatus
+        date LastSubmission
+    }
+    FINANCE_RECORD {
+        int InvoiceID PK
+        int StudentID FK
+        decimal Balance
+        string PaymentStatus
+    }
+    INTERVENTION_ALERT {
+        int AlertID PK
+        int StudentID FK
+        string RiskCategory
+        date AlertDate
+        string InterventionStatus
+    }</div>
+        <div class="article-body">
+            <h2>1. Systems Thinking: Why Manual Spreadsheets Persist</h2>
+            <p>Having led the deployment of educational management platforms across more than 200 schools, I have consistently observed that operational bottlenecks in education rarely stem from a lack of software—they stem from <strong>architectural fragmentation</strong>. When Student Management Systems (SMS), Learning Management Systems (LMS), and finance ledgers operate in disconnected silos, staff compensate by exporting unencrypted CSV spreadsheets and emailing them across departments.</p>
+            <p>Applying Kim’s <strong>Systems Thinking Iceberg Model</strong> exposes why surface-level fixes fail:</p>
+            <ul>
+                <li><strong>Visible Events:</strong> Mismatched student addresses, 3-day reporting lags, and missed assessment alerts.</li>
+                <li><strong>Recurring Patterns:</strong> Monthly manual data re-entry and shadow-IT spreadsheets circulating via email.</li>
+                <li><strong>Underlying Structures:</strong> Zero RESTful API middleware, absence of Role-Based Access Control (RBAC), and undefined data stewardship.</li>
+                <li><strong>Deep Mental Models:</strong> Institutional assumptions such as <em>"spreadsheets are fastest,"</em> <em>"security is IT's problem,"</em> and <em>"each faculty runs its own show."</em></li>
+            </ul>
+
+            <h2>2. Regulatory & Cultural Imperatives in Aotearoa New Zealand</h2>
+            <p>In New Zealand, modernizing educational data infrastructure cannot begin with predictive AI dashboards; it must begin with statutory privacy compliance and Treaty-aligned data governance:</p>
+            <ul>
+                <li><strong>Privacy Act 2020 (IPP 1, 3A, 5 & 11):</strong> Collecting sensitive student wellbeing indicators without defined necessity breaches IPP 1 (purpose limitation), while emailing unencrypted student records or projecting unfiltered dashboards breaches IPP 5 (storage and security safeguards) and IPP 11 (disclosure limits).</li>
+                <li><strong>Te Tiriti o Waitangi & Māori Data Sovereignty:</strong> Guided by <em>Te Mana Raraunga</em> principles (Rangatiratanga, Kaitiakitanga, and Kotahitanga) and WAI 2575 principles, Māori learner data is recognized as <em>taonga</em>. Storing sensitive student records in offshore cloud regions without Iwi governance creates jurisdictional alienation and erodes community trust.</li>
+            </ul>
+
+            <h2>3. Applied Case Audit: Redesigning the "MyPath" Student Support Platform</h2>
+            <p>A critical failure mode in tertiary analytics occurs when institutions deploy student-support platforms without consulting Indigenous stakeholders (Mendelow high-legitimacy groups) or grounding metrics in holistic wellbeing models. Auditing the <strong>"MyPath" Student Support Platform</strong> scenario exposes four systemic design flaws—and illustrates how Privacy-by-Design (Cavoukian, 2009) and Treaty-aligned governance resolve them:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Architectural Dimension</th>
+                        <th>Flawed "MyPath" Baseline</th>
+                        <th>Statutory & Cultural Breach</th>
+                        <th>Culturally & Legally Aligned Redesign</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data Residency & Authority</strong></td>
+                        <td>Offshore cloud storage with zero Iwi or Pasifika governance veto.</td>
+                        <td>Breaches Te Tiriti Article 2 (<em>tino rangatiratanga</em>) and <em>Te Mana Raraunga</em>.</td>
+                        <td>Repatriate to onshore Aotearoa cloud regions under an <strong>Iwi & Pasifika Governance Council</strong> with purpose veto rights.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consent & Enrolment</strong></td>
+                        <td>Forced auto-enrolment capturing sensitive wellbeing indicators without choice.</td>
+                        <td>Violates Privacy Act IPP 1 (necessity) and IPP 3 (notification); echoes 2017 MSD Inquiry precedent.</td>
+                        <td>Replace auto-enrolment with granular, informed <strong>opt-in consent</strong> and transparent purpose notices.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wellbeing Metrics & AI Nudges</strong></td>
+                        <td>Reduces wellbeing to raw attendance/clicks; treats family duties as disengagement.</td>
+                        <td>Bypasses <strong>Te Whare Tapa Whā</strong> (<em>wairua</em>, <em>whānau</em>) and <strong>Fonofale</strong>; omits <em>talanoa</em>.</td>
+                        <td>Co-design holistic wellbeing indicators via <em>talanoa</em> dialogue and audit automated nudges for deficit framing.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dashboard Access Control</strong></td>
+                        <td>Projecting unmasked student risk dashboards in open staff meetings.</td>
+                        <td>Breaches IPP 5 (security safeguards) and causes unauthorized disclosure (IPP 11).</td>
+                        <td>Enforce least-privilege <strong>Role-Based Access Control (RBAC)</strong> and masked aggregate views for general meetings.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>4. ISO 31000 Risk Register & Phased 36-Month Roadmap</h2>
+            <p>Evaluating organizational, technical, and cultural risks on an <strong>ISO 31000 Likelihood × Impact</strong> matrix proves why foundational plumbing must precede predictive analytics. Paired with <strong>Lewin’s (1947) Unfreeze–Change–Refreeze</strong> change model, delivery is sequenced across three horizons:</p>
+            <ol>
+                <li><strong>Horizon 1 — Stabilize & Secure (Months 1–12 | Key Operational):</strong> Deploy the RESTful API gateway connecting SMS and finance, enforce centralized IAM with Multi-Factor Authentication (MFA), repatriate records to NZ cloud regions, and permanently retire shadow-IT spreadsheets.</li>
+                <li><strong>Horizon 2 — Integrate & Empower (Months 13–24 | Strategic Core):</strong> Launch a Te Tiriti-aligned bilingual student portal with opt-in consent controls and roll out RBAC-governed retention dashboards to pastoral support leads.</li>
+                <li><strong>Horizon 3 — Innovate & Scale (Months 25–36 | High Potential):</strong> Pilot ethical, AI-driven early-intervention models co-designed with Iwi and Pasifika representatives—strictly calibrated to empower learner completion rather than deficit-based profiling.</li>
+            </ol>
+
+            <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Governance Standards</p>
+                <p>• Cavoukian, A. (2009). <em>Privacy by Design: The 7 Foundational Principles</em>. Information and Privacy Commissioner of Ontario.</p>
+                <p>• Durie, M. (1998). <em>Whaiora: Māori Health Development</em> (2nd ed.). Oxford University Press.</p>
+                <p>• International Organization for Standardization. (2018). <em>ISO 31000:2018 Risk management — Guidelines</em>.</p>
+                <p>• Peppard, J., & Ward, J. (2016). <em>The Strategic Management of Information Systems: Building a Digital Strategy</em> (4th ed.). Wiley.</p>
+                <p>• Pulotu-Endemann, F. K. (2001). <em>Fonofale Model of Health</em>. Health Promotion Forum of New Zealand.</p>
+                <p>• Te Mana Raraunga. (2018). <em>Principles of Māori Data Sovereignty</em> (Brief #1).</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- TEMPLATE 7: SCHOOLBRIDGE ARCHITECTURE + 3NF + LIVE PROTOTYPE (MBI801 & MBI802) -->
+    <template id="tpl-schoolbridge-system-architecture">
+        <div class="mermaid-source hidden">sequenceDiagram
+    actor Volunteer
+    participant UI as ShiftBookingForm
+    participant Ctrl as BookingController
+    participant Repo as IBookingRepository
+    participant DB as MySQL (Row Lock)
+    participant MQ as MessageQueue
+    participant Worker as NotificationWorker
+
+    Volunteer->>UI: confirmBooking(shiftID, volID, idempotencyKey)
+    UI->>Ctrl: reserveShift(shiftID, volID, idempotencyKey)
+    Ctrl->>DB: BEGIN TRANSACTION
+    Ctrl->>Repo: lockShift(shiftID)
+    Repo->>DB: SELECT remaining_slots FROM collection_shift WHERE shift_id = ? FOR UPDATE
+    alt remainingSlots > 0
+        Repo->>DB: UPDATE collection_shift SET remaining_slots = remaining_slots - 1
+        Repo->>DB: INSERT INTO shift_booking (CONFIRMED)
+        DB-->>Ctrl: COMMIT
+        Ctrl--)MQ: publishEvent(VolunteerBookedEvent) [Async]
+        MQ--)Worker: dispatchBilingualEmail() & .ics Invite [Background]
+        Ctrl-->>UI: BookingResultDTO (Success)
+    else remainingSlots == 0
+        DB-->>Ctrl: ROLLBACK
+        Ctrl-->>UI: ErrorDTO (Shift Full)
+    end</div>
+        <div class="article-body">
+            <h2>1. Why Community Software Demands Enterprise Engineering Rigor</h2>
+            <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, zero tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
+            <p>To balance regulatory certainty with usability for busy parent volunteers, we adopted a <strong>Hybrid SDLC</strong>—locking down the 3NF relational schema, ACID transaction boundaries, and privacy safeguards predictively upfront, while iterating adaptively on bilingual mobile workflows (<em>Tuku Koha</em> for Donate, <em>Tūao</em> for Volunteer, and <em>Kōkiri</em> for Confirm).</p>
+
+            <h2>2. Translating Cultural Values & 3NF Normalization into Schema Constraints</h2>
+            <p>Guided by <strong>Koha</strong> (giving freely with dignity and reciprocity), <strong>Manaakitanga</strong> (care and hospitality), and <strong>Kaitiakitanga</strong> (responsible guardianship of community <em>taonga</em>), cultural ethics and relational database theory were encoded directly into database constraints:</p>
+            <ul>
+                <li><strong>Anonymous Giving by Default (<em>Mana</em> Protection):</strong> Early conceptual models forced every <code>DonationItem</code> to link to a mandatory <code>DonorProfile</code> (<code>1..*</code>). Recognizing that forcing registration creates barriers for whānau who wish to contribute quietly, we refactored the cardinality to optional (<code>0..1</code>) using a nullable foreign key with <code>ON DELETE SET NULL</code>.</li>
+                <li><strong>3NF Normalization as Privacy Architecture (IPP 7 & 8):</strong> Enforcing Third Normal Form ("one fact, one place") eliminates update, insertion, and deletion anomalies while isolating personal records in a single canonical entity. When a community member updates or deletes their contact details, changes propagate cleanly without orphaned duplicates—fulfilling Privacy Act IPP 7 (correction) and IPP 8 (accuracy) alongside automated 12-month data purging.</li>
+                <li><strong>Clean Extensibility (GRASP & SOLID):</strong> Applying Craig Larman’s GRASP rules, volatile item valuation logic is isolated behind <code>PricingPatternFactory</code> and <code>IPricingPattern</code> (Strategy Pattern / Open-Closed Principle), while persistence is abstracted via <code>IDonationRepository</code> and <code>IBookingRepository</code> (Dependency Inversion Principle).</li>
+            </ul>
+
+            <h2>3. Solving Race Conditions & Peak Concurrency in MySQL</h2>
+            <p>When shift schedules open or drop-off mornings peak, two failure modes threaten data integrity: (1) two volunteers simultaneously booking the final available shift slot, and (2) an item save succeeding while the category inventory increment fails. Below are the exact database-level protections engineered to guarantee consistency:</p>
+
+<pre><code>-- 1. Privacy-by-Design Schema: Supporting Anonymous Koha Contributions
+ALTER TABLE donation_item
+    MODIFY COLUMN donor_id VARCHAR(36) NULL,
+    ADD CONSTRAINT fk_item_donor
+        FOREIGN KEY (donor_id) REFERENCES donor_profile(donor_id)
+        ON DELETE SET NULL;
+
+-- 2. Concurrency-Safe Shift Booking via Pessimistic Row Locking & Composite Uniqueness
+BEGIN TRANSACTION;
+
+SELECT remaining_slots
+FROM collection_shift
+WHERE shift_id = 'shift_sat_am'
+FOR UPDATE;
+
+-- Application layer verifies remaining_slots &gt; 0 before executing mutation:
+UPDATE collection_shift
+SET remaining_slots = remaining_slots - 1
+WHERE shift_id = 'shift_sat_am' AND remaining_slots &gt; 0;
+
+INSERT INTO shift_booking (booking_id, shift_id, volunteer_id, status)
+VALUES (UUID(), 'shift_sat_am', 'vol_9042', 'CONFIRMED');
+
+COMMIT;</code></pre>
+
+            <h2>4. Scalability Architecture Under Burst Load</h2>
+            <p>To protect database connection pools during peak drop-off windows, non-critical side effects—such as generating PDF item barcodes and dispatching bilingual <em>Te Reo Māori</em> / English confirmation emails with <code>.ics</code> calendar invites—are offloaded to an asynchronous <strong>Message Queue</strong> processed by background workers, while shift schedule reads are served from an in-memory Redis cache invalidated only when a shift state changes.</p>
+
+            <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-purple-400/20 text-purple-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                            Live Interactive Prototype
+                        </span>
+                        <h4 class="text-base font-bold text-white">SchoolBridge Give — Kōwhai Primary Donation & Shift Portal</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Experience the live bilingual interface implementing anonymous <em>Tuku Koha</em> intake, two-tap volunteer shift scheduling, and transparent committee inventory ledger tracking.
+                        </p>
+                    </div>
+                    <a href="https://school-bridge-give.base44.app/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-lg transition text-center">
+                        Launch Live App ↗
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland).</p>
+
+            <div class="mt-6 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Engineering Standards</p>
+                <p>• Elmasri, R., & Navathe, S. B. (2015). <em>Fundamentals of Database Systems</em> (7th ed.). Pearson.</p>
+                <p>• Larman, C. (2004). <em>Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development</em> (3rd ed.). Prentice Hall.</p>
+                <p>• Mead, H. M. (2016). <em>Tikanga Māori: Living by Māori Values</em> (Rev. ed.). Huia Publishers.</p>
+                <p>• Satzinger, J. W., Jackson, R. B., & Burd, S. D. (2012). <em>Systems Analysis and Design in a Changing World</em> (6th ed.). Cengage Learning.</p>
+            </div>
+        </div>
+    </template>
+
     <!-- =====================================================================
          CLEAN METADATA INDEX, RENDERING ENGINE & MARKOWITZ SIMULATOR
          ===================================================================== -->
@@ -1030,6 +1129,17 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
             },
             {
+                id: "ai-elearning-cognitive-load",
+                category: "behavioural",
+                tag: "Algorithmic Bias & Cognitive Load · XAI",
+                badgeStyle: "bg-rose-50 text-rose-700",
+                readTime: "10 min read",
+                date: "December 2026",
+                title: "Algorithmic Bias and Extraneous Cognitive Load: Evaluating AI-Driven Adaptive Learning Platforms for Multilingual Learners",
+                summary: "An explanatory sequential mixed-methods framework (NASA-TLX, SUS, and Talanoa inquiry) exposing how adaptive algorithms misclassify ESL translation overhead as academic failure.",
+                diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
+            },
+            {
                 id: "autonomy-paradox",
                 category: "governance",
                 tag: "Enterprise AI · Financial Control & FinOps",
@@ -1038,7 +1148,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 date: "December 2026",
                 title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect Deterministic Financial Guardrails",
                 summary: "An architectural and financial analysis of production AI rollbacks—demonstrating how pairing probabilistic LLM extraction with deterministic Python/SQL invariants protects working capital and audit integrity.",
-                diagramTitle: "Figure 3: Bounded Autonomy Control Loop for Financial & Operational AI"
+                diagramTitle: "Figure 4: Bounded Autonomy Control Loop for Financial & Operational AI"
             },
             {
                 id: "markowitz-quantitative-allocation",
@@ -1049,29 +1159,29 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 date: "USP MBA Finance",
                 title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
                 summary: "Adapted from my USP Finance MBA thesis (9/10), featuring a live interactive Efficient Frontier simulator calibrated on B3 IBrX50 equities from Minimum Variance to Max Sharpe.",
-                diagramTitle: "Figure 4: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+                diagramTitle: "Figure 5: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
             },
             {
                 id: "nz-sisp-sovereignty",
                 category: "nz-case",
                 tag: "Strategic IS & Data Sovereignty · NZ",
                 badgeStyle: "bg-indigo-50 text-indigo-700",
-                readTime: "11 min read",
+                readTime: "12 min read",
                 date: "November 2026",
                 title: "De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty",
-                summary: "Informed by 7+ years scaling EdTech across 200+ schools, this strategic plan resolves legacy spreadsheet silos under New Zealand's Privacy Act 2020 and Te Mana Raraunga governance.",
-                diagramTitle: "Figure 5: Normalized Relational Schema & 36-Month API Modernization Architecture"
+                summary: "Informed by 7+ years scaling EdTech across 200+ schools and auditing the 'MyPath' student support case under Privacy Act 2020, Te Whare Tapa Whā, Fonofale, and Te Mana Raraunga governance.",
+                diagramTitle: "Figure 6: Normalized Relational Schema & 36-Month API Modernization Architecture"
             },
             {
                 id: "schoolbridge-system-architecture",
                 category: "nz-case",
-                tag: "Systems Architecture · Concurrency & SQL",
+                tag: "Systems Architecture · Concurrency & 3NF SQL",
                 badgeStyle: "bg-purple-50 text-purple-700",
                 readTime: "12 min read",
                 date: "November 2026",
-                title: "Architecting Community Trust: Concurrency Control, Privacy-by-Design, and Māori Values in a Donation Portal",
-                summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and clean GRASP/SOLID design patterns.",
-                diagramTitle: "Figure 6: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+                title: "Architecting Community Trust: Concurrency Control, 3NF Privacy-by-Design, and Māori Values in a Donation Portal",
+                summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into 3NF schemas, ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and a live interactive prototype.",
+                diagramTitle: "Figure 7: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
             }
         ];
 
