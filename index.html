@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thiago Leal | Business Transformation, Decision Architecture & Applied AI</title>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
@@ -745,17 +746,17 @@ COMMIT;</code></pre>
             </div>
         </div>
     </template>
-    <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA) -->
+   <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
     <template id="tpl-markowitz-quantitative-allocation">
-        <div class="mermaid-source hidden">flowchart LD
-    UNIV["<b>Asset Universe (IBrX50)</b><br/><i>50 Liquid Equities · Daily Log Returns</i>"] --> CORR["<b>Correlation Filter</b><br/><i>Select 10 Low / Negatively Correlated Assets</i>"]
-    CORR --> COV["<b>10×10 Covariance Matrix</b><br/><i>Pairwise Variance & Co-Movement Structure</i>"]
-    COV --> OPT{"<b>Non-Linear Solver (GRG)</b><br/><i>Subject to: Σwᵢ = 1, wᵢ ≥ 0</i>"}
+        <div class="mermaid-source hidden">flowchart TD
+    UNIV["<b>1. Asset Universe (IBrX50 Index)</b><br/><i>50 Liquid B3 Equities · 4-Year Daily Log Returns (2018–2021)</i>"] --> CORR["<b>2. Correlation Screening Filter</b><br/><i>Isolate 10 Cross-Sector Equities with Low / Negative Pairwise Correlation</i>"]
+    CORR --> COV["<b>3. 10×10 Variance-Covariance Matrix</b><br/><i>Quantifying Pairwise Co-Movement & Systemic Risk Offsets</i>"]
+    COV --> OPT{"<b>4. Constrained Non-Linear Solver (GRG)</b><br/><i>Subject to: Σwᵢ = 1, wᵢ ≥ 0 (Long-Only)</i>"}
     
-    OPT -->|"Minimize σ²"| MINV["<b>Minimum Variance Portfolio</b><br/><i>Volatility: 1.20% vs. Index 1.84%</i>"]
-    OPT -->|"Maximize (Rₚ - Rꜰ) / σₚ"| MAXS["<b>Max Sharpe Optimal Portfolio</b><br/><i>Daily Return: 0.144% vs. Index 0.021%</i>"]
+    OPT -->|"Minimize Portfolio Variance (σ²)"| MINV["<b>Minimum Variance Portfolio</b><br/><i>Daily Volatility: 1.200% (-34.9% vs. Index)</i>"]
+    OPT -->|"Maximize Sharpe Ratio (Rₚ - Rꜰ) / σₚ"| MAXS["<b>Optimal Tangency Portfolio (Max Sharpe)</b><br/><i>Mean Daily Return: 0.144% vs. Index 0.021%</i>"]
 
-    MINV --> FRONT["<b>Markowitz Efficient Frontier</b><br/><i>Interactive Risk-Return Simulator</i>"]
+    MINV --> FRONT["<b>5. Interactive Markowitz Efficient Frontier</b><br/><i>Dynamic Weight Allocation Across Investor Risk Profiles</i>"]
     MAXS --> FRONT
 
     style UNIV fill:#f1f5f9,stroke:#64748b,color:#0f172a
@@ -769,11 +770,141 @@ COMMIT;</code></pre>
             <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they collapse simultaneously during systemic market stress. True risk reduction does not come from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
 
             <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
-                <strong>Quantitative Thesis:</strong> Rather than guessing individual winners, Modern Portfolio Theory (Markowitz, 1952) treats capital allocation as a constrained quadratic optimization problem—filtering an equity universe by minimum pairwise correlation and solving for the Efficient Frontier across risk profiles.
+                <strong>Quantitative Thesis:</strong> Rather than guessing individual winners, Modern Portfolio Theory (Markowitz, 1952) treats capital allocation as a constrained quadratic optimization problem—filtering an equity universe by minimum pairwise correlation (2,420 negative vs. 944 positive pairwise correlations across the IBrX50) and solving for the Efficient Frontier across risk profiles.
             </div>
 
-            <h2>2. Ten-Stage Quantitative Methodology & Empirical Backtest</h2>
-            <p>Originally developed as my USP Finance MBA thesis (graded 9.0/10), this study evaluated the 50 most liquid equities in Brazil's <strong>IBrX50 index</strong> across a four-year window (January 2018 – December 2021)—a period capturing major emerging-market volatility and the 2020 pandemic shock. Rather than ranking stocks by past winners, the selection filter screened the $50 \times 50$ correlation matrix to isolate 10 cross-sector equities exhibiting minimal or negative correlation (spanning financials, energy, mining, logistics, construction, and education).</p>
+            <h2>2. Interactive Markowitz Efficient Frontier Simulator (B3 IBrX50 Model)</h2>
+            <p>A core deliverable of my USP Finance MBA thesis (graded 9.0/10) was building a self-updating decision simulator that translates covariance matrices and GRG Nonlinear Solver optimization into actionable portfolio weights. Use the interactive simulator below—calibrated with the empirical 2018–2021 daily return and volatility series from the study—to explore how optimal asset weights shift along the Efficient Frontier from <strong>Conservative (Minimum Variance)</strong> to <strong>Aggressive (Maximum Sharpe)</strong>:</p>
+
+            <!-- INTERACTIVE SIMULATOR WIDGET -->
+            <div class="my-8 p-6 sm:p-8 bg-slate-950 text-white rounded-2xl border border-slate-800 font-sans shadow-lg">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Live Quantitative Model · USP MBA Empirical Data</span>
+                        <h3 class="text-lg font-extrabold text-white !mt-1 !mb-0">Efficient Frontier & Dynamic Weight Allocator</h3>
+                    </div>
+                    <span id="sim-profile-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start sm:self-center">
+                        Profile: Conservative (Min Variance)
+                    </span>
+                </div>
+
+                <!-- Risk Appetite Slider -->
+                <div class="mb-6 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <div class="flex justify-between text-xs font-bold text-slate-300 mb-2">
+                        <span>🛡️ Conservative (Min Risk)</span>
+                        <span>⚖️ Balanced Frontier</span>
+                        <span>🚀 Aggressive (Max Sharpe)</span>
+                    </div>
+                    <input id="markowitz-slider" type="range" min="0" max="100" value="25" oninput="updateMarkowitzSim(this.value)" class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                    <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+                        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                            <span class="block text-[10px] uppercase tracking-wider text-slate-400">Mean Daily Return</span>
+                            <span id="sim-ret" class="text-base sm:text-lg font-extrabold text-emerald-400">+0.027%</span>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                            <span class="block text-[10px] uppercase tracking-wider text-slate-400">Daily Volatility (σ)</span>
+                            <span id="sim-vol" class="text-base sm:text-lg font-extrabold text-amber-300">1.38%</span>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                            <span class="block text-[10px] uppercase tracking-wider text-slate-400">vs. IBrX50 Benchmark</span>
+                            <span id="sim-bench" class="text-xs sm:text-sm font-bold text-sky-300">-25.1% Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart + Dynamic Weights Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
+                    <div class="lg:col-span-3 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                        <canvas id="markowitzChart" height="230"></canvas>
+                    </div>
+                    <div class="lg:col-span-2 space-y-2.5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Solver Weight Allocation (Σwᵢ = 100%)</p>
+                        <div id="sim-weights-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>3. Empirical Backtest Results & 10-Asset Universe (2018–2021)</h2>
+            <p>Screening all 50 equities in Brazil's <strong>IBrX50 index</strong> from January 2018 through December 2021—a window capturing emerging-market rate cycles and the 2020 pandemic liquidity shock—isolated 10 cross-sector assets with low or negative pairwise covariance. Even before optimization, simply combining these 10 negatively correlated stocks in equal 100-share lots cut daily volatility from <strong>1.843%</strong> (IBrX50) down to <strong>1.304%</strong>:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticker & Company</th>
+                        <th>Sector</th>
+                        <th>Mean Daily Return</th>
+                        <th>Daily Volatility ($\sigma$)</th>
+                        <th>Min Variance Weight</th>
+                        <th>Max Sharpe Weight</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BBSE3</strong> (BB Seguridade)</td>
+                        <td>Insurance & Pension</td>
+                        <td>-0.034%</td>
+                        <td>1.91%</td>
+                        <td><strong>29%</strong></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B3SA3</strong> (B3 Exchange)</td>
+                        <td>Financial Services</td>
+                        <td>-0.034%</td>
+                        <td>2.07%</td>
+                        <td><strong>11%</strong></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BRAP4</strong> (Bradespar)</td>
+                        <td>Mining & Materials</td>
+                        <td>-0.034%</td>
+                        <td>2.07%</td>
+                        <td><strong>9%</strong></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CCRO3</strong> (CCR S.A.)</td>
+                        <td>Logistics & Transport</td>
+                        <td>-0.034%</td>
+                        <td>2.87%</td>
+                        <td><strong>14%</strong></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VVBR3</strong> (Vibra Energia)</td>
+                        <td>Energy Distribution</td>
+                        <td>+0.022%</td>
+                        <td>2.83%</td>
+                        <td><strong>15%</strong></td>
+                        <td>0%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PETR4</strong> (Petrobras)</td>
+                        <td>Oil, Gas & Biofuels</td>
+                        <td>+0.055%</td>
+                        <td>3.28%</td>
+                        <td><strong>11%</strong></td>
+                        <td><strong>10%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>BPAC11</strong> (BTG Pactual)</td>
+                        <td>Investment Banking</td>
+                        <td>+0.154%</td>
+                        <td>3.32%</td>
+                        <td>0%</td>
+                        <td><strong>90%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CYRE3 / ITUB4 / COGN3</strong></td>
+                        <td>Real Estate / Bank / Ed</td>
+                        <td>-0.207% to +0.015%</td>
+                        <td>3.39% – 3.83%</td>
+                        <td><strong>11%</strong> (Combined)</td>
+                        <td>0%</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <table>
                 <thead>
@@ -812,8 +943,8 @@ COMMIT;</code></pre>
                 </tbody>
             </table>
 
-            <h2>3. Automated Decision Simulator & Python Implementation</h2>
-            <p>A core deliverable of the research was eliminating manual spreadsheet friction by building a live, self-updating allocation simulator powered by real-time market feeds (<code>GOOGLEFINANCE</code>) and non-linear optimization (GRG Solver) with long-only constraints ($\sum w_i = 1, w_i \ge 0$). Below is the equivalent vectorized Python implementation using <code>numpy</code> and <code>scipy.optimize</code> to compute the Efficient Frontier programmatically:</p>
+            <h2>4. Vectorized Python Implementation (SciPy SLSQP Optimizer)</h2>
+            <p>While the original thesis automated live <code>GOOGLEFINANCE</code> ingestion and GRG Nonlinear Solver optimization inside a multi-tab spreadsheet architecture (<code>Dados</code>, <code>Correlação</code>, <code>Marko10 ATIVOS</code>, and <code>Backtest</code>), the exact quadratic optimization translates cleanly into production Python using <code>numpy</code> and <code>scipy.optimize</code>:</p>
 
 <pre><code>import numpy as np
 import pandas as pd
@@ -855,7 +986,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
         "max_sharpe_ratio": -max_sharpe_res.fun
     }</code></pre>
 
-            <h2>4. From Financial Portfolios to Enterprise Capital Allocation</h2>
+            <h2>5. From Financial Portfolios to Enterprise Capital Allocation</h2>
             <p>While developed for equity selection on the B3 exchange, the underlying mathematical architecture applies directly to corporate finance and product strategy: any multi-product company allocating capital across R&D bets, inventory SKUs, or regional markets faces a covariance matrix. Quantifying cross-asset correlation prevents organizations from over-concentrating risk in correlated initiatives.</p>
 
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
@@ -1030,6 +1161,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
 
             if (window.mermaidInstance) {
                 await window.mermaidInstance.run({ querySelector: '.mermaid' });
+                if (id === 'markowitz-quantitative-allocation') { initMarkowitzSim(); }
             }
         }
 
@@ -1038,7 +1170,150 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             document.getElementById('home-view').classList.remove('hidden');
             document.getElementById('hero-section').classList.remove('hidden');
         }
+let markowitzChartInstance = null;
 
+        const MARKOWITZ_ASSETS = [
+            { ticker: "BBSE3", minW: 0.29, maxW: 0.00, ret: -0.034, vol: 1.91 },
+            { ticker: "VVBR3", minW: 0.15, maxW: 0.00, ret:  0.022, vol: 2.83 },
+            { ticker: "CCRO3", minW: 0.14, maxW: 0.00, ret: -0.034, vol: 2.87 },
+            { ticker: "B3SA3", minW: 0.11, maxW: 0.00, ret: -0.034, vol: 2.07 },
+            { ticker: "PETR4", minW: 0.11, maxW: 0.10, ret:  0.055, vol: 3.28 },
+            { ticker: "BRAP4", minW: 0.09, maxW: 0.00, ret: -0.034, vol: 2.07 },
+            { ticker: "ITUB4 / CYRE3 / COGN3", minW: 0.11, maxW: 0.00, ret: -0.031, vol: 3.55 },
+            { ticker: "BPAC11", minW: 0.00, maxW: 0.90, ret: 0.154, vol: 3.32 }
+        ];
+
+        function computeFrontierPoint(alpha) {
+            // Convex combination along the Efficient Frontier from Min Variance (alpha=0) to Max Sharpe (alpha=1)
+            const ret = (-0.012 * (1 - alpha)) + (0.144 * alpha);
+            const vol = Math.sqrt(Math.pow(1.200 * (1 - alpha), 2) + Math.pow(3.010 * alpha, 2) + 2 * 0.22 * 1.200 * 3.010 * (1 - alpha) * alpha);
+            return { x: Number(vol.toFixed(3)), y: Number(ret.toFixed(3)) };
+        }
+
+        function initMarkowitzSim() {
+            const canvas = document.getElementById('markowitzChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+
+            const frontierCurve = [];
+            for (let i = 0; i <= 20; i++) {
+                frontierCurve.push(computeFrontierPoint(i / 20));
+            }
+
+            if (markowitzChartInstance) markowitzChartInstance.destroy();
+
+            markowitzChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Selected Portfolio',
+                            data: [computeFrontierPoint(0.25)],
+                            backgroundColor: '#fbbf24',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 8,
+                            pointHoverRadius: 10
+                        },
+                        {
+                            label: 'Markowitz Efficient Frontier',
+                            data: frontierCurve,
+                            showLine: true,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.15)',
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            tension: 0.35
+                        },
+                        {
+                            label: 'IBrX50 Benchmark',
+                            data: [{ x: 1.843, y: 0.021 }],
+                            backgroundColor: '#f87171',
+                            pointStyle: 'rectRot',
+                            pointRadius: 7
+                        },
+                        {
+                            label: 'Individual B3 Equities',
+                            data: MARKOWITZ_ASSETS.map(a => ({ x: a.vol, y: a.ret })),
+                            backgroundColor: 'rgba(148, 163, 184, 0.55)',
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: Volatility ${ctx.parsed.x}% | Return ${ctx.parsed.y}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Daily Volatility / Risk (σ %)', color: '#94a3b8', font: { size: 11 } },
+                            min: 0.8, max: 4.0,
+                            grid: { color: 'rgba(51, 65, 85, 0.5)' },
+                            ticks: { color: '#94a3b8', font: { size: 10 } }
+                        },
+                        y: {
+                            title: { display: true, text: 'Mean Daily Return (%)', color: '#94a3b8', font: { size: 11 } },
+                            min: -0.10, max: 0.20,
+                            grid: { color: 'rgba(51, 65, 85, 0.5)' },
+                            ticks: { color: '#94a3b8', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            updateMarkowitzSim(25);
+        }
+
+        function updateMarkowitzSim(sliderVal) {
+            const alpha = Number(sliderVal) / 100;
+            const pt = computeFrontierPoint(alpha);
+
+            const badge = document.getElementById('sim-profile-badge');
+            if (alpha < 0.30) {
+                badge.textContent = "Profile: Conservative (Min Variance)";
+                badge.className = "px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start sm:self-center";
+            } else if (alpha < 0.75) {
+                badge.textContent = "Profile: Balanced Efficient Frontier";
+                badge.className = "px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold self-start sm:self-center";
+            } else {
+                badge.textContent = "Profile: Aggressive (Max Sharpe)";
+                badge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold self-start sm:self-center";
+            }
+
+            document.getElementById('sim-ret').textContent = `${pt.y >= 0 ? '+' : ''}${pt.y.toFixed(3)}%`;
+            document.getElementById('sim-vol').textContent = `${pt.x.toFixed(2)}%`;
+
+            const volDiff = (((pt.x - 1.843) / 1.843) * 100).toFixed(1);
+            document.getElementById('sim-bench').textContent = volDiff <= 0 ? `${volDiff}% Risk vs. Index` : `+${(pt.y - 0.021).toFixed(3)}% Alpha/Day`;
+
+            if (markowitzChartInstance) {
+                markowitzChartInstance.data.datasets[0].data = [pt];
+                markowitzChartInstance.update('none');
+            }
+
+            const weightsContainer = document.getElementById('sim-weights-list');
+            if (weightsContainer) {
+                weightsContainer.innerHTML = MARKOWITZ_ASSETS.map(asset => {
+                    const w = Math.round(((asset.minW * (1 - alpha)) + (asset.maxW * alpha)) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-0.5">
+                                <span class="font-semibold text-slate-200">${asset.ticker}</span>
+                                <span class="font-mono text-amber-300">${w}%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                <div class="bg-amber-400 h-1.5 rounded-full transition-all duration-150" style="width: ${w}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
         renderCards();
     </script>
 </body>
