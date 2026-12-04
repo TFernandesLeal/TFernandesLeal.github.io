@@ -520,7 +520,22 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
 
             <h2>4. Measuring True Capital Return (FinOps for AI)</h2>
             <p>From a corporate finance perspective, evaluating AI investments solely on "labor hours saved" ignores the tail-risk cost of exception remediation, vendor disputes, and audit rework. Mature organizations instrument Power BI telemetry around two balanced KPIs: <strong>Straight-Through Processing (STP) Accuracy</strong> and <strong>Exception Capture Precision</strong>—transforming AI from an unpredictable experiment into auditable financial infrastructure.</p>
-
+        <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                            Live Reference Implementation
+                        </span>
+                        <h4 class="text-base font-bold text-white">AP Invoice Reconciler (Agent Skills + Python + MySQL + Power BI)</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Inspect the full <code>SKILL.md</code> agent routing specification, <code>process_invoice.py</code> deterministic validation rules, <code>ap_reconciliation</code> SQL schema, and Level 2 edge-case test suite (0% NZ GST USD SaaS, duplicate invoices, and credit notes).
+                        </p>
+                    </div>
+                    <a href="https://github.com/TFernandesLeal/invoice-reconciler" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-lg transition text-center">
+                        Explore Repo on GitHub ↗
+                    </a>
+                </div>
+            </div>
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
                 <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Governance Frameworks</p>
                 <p>• Lo, A. W. (2017). <em>Adaptive Markets: Financial Evolution at the Speed of Thought</em>. Princeton University Press.</p>
