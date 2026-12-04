@@ -1072,23 +1072,23 @@ COMMIT;</code></pre>
             <h2>4. Scalability Architecture Under Burst Load</h2>
             <p>To protect database connection pools during peak drop-off windows, non-critical side effects—such as generating PDF item barcodes and dispatching bilingual <em>Te Reo Māori</em> / English confirmation emails with <code>.ics</code> calendar invites—are offloaded to an asynchronous <strong>Message Queue</strong> processed by background workers, while shift schedule reads are served from an in-memory Redis cache invalidated only when a shift state changes.</p>
 
-            <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded bg-purple-400/20 text-purple-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-                            Live Interactive Prototype
-                        </span>
-                        <h4 class="text-base font-bold text-white">SchoolBridge Give — Kōwhai Primary Donation & Shift Portal</h4>
-                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                            Experience the live bilingual interface implementing anonymous <em>Tuku Koha</em> intake, two-tap volunteer shift scheduling, and transparent committee inventory ledger tracking.
-                        </p>
-                    </div>
-                    <a href="https://school-bridge-give.base44.app/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-lg transition text-center">
-                        Launch Live App ↗
-                    </a>
-                </div>
-            </div>
-
+          <div class="my-8 p-6 bg-slate-900 text-white rounded-xl font-sans border border-slate-800 shadow-sm">
+             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                 <div>
+                     <span class="inline-block px-2.5 py-0.5 rounded bg-purple-400/20 text-purple-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                         Adaptive UI Prototype (Hybrid SDLC Validation)
+                     </span>
+                     <h4 class="text-base font-bold text-white">SchoolBridge Give — Kōwhai Primary Donation & Shift Portal</h4>
+                     <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                         Rapid functional prototype built on Base44 to validate the adaptive front-end layer (bilingual <em>Tuku Koha</em> intake and two-tap volunteer shift UX) alongside the predictive 3NF MySQL &amp; FastAPI/Python backend architecture.
+                     </p>
+                 </div>
+                 <a href="https://school-bridge-give.base44.app/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-lg transition text-center">
+                     Launch UI Prototype ↗
+                 </a>
+             </div>
+         </div>
+            
             <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture collaboratively designed with Alan L. Rodrigues, Hyun Kim, and Magda A. B. Oblitas (MBI801, Auckland).</p>
 
             <div class="mt-6 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
