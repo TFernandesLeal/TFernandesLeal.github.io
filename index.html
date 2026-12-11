@@ -71,8 +71,11 @@
                     Hi, I'm <strong>Thiago Leal</strong>. With <strong>20+ years of executive experience</strong>—including scaling an EdTech company as CEO across 200+ schools—I integrate <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>Neuroeconomics</strong>, <strong>Financial Governance</strong>, and <strong>Applied AI</strong> into auditable, data-driven architectures.
                 </p>
 
-                <!-- Interactive Credentials & Toolkit Buttons -->
+                <!-- Interactive Credentials & Compound Subjects Buttons -->
                 <div class="mb-8">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5">
+                        Click any credential or toolkit to inspect its core disciplines & subjects:
+                    </p>
                     <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300" id="credential-buttons">
                         <button type="button" onclick="toggleCredential('mbi', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
                             <span>MBI Business Analytics (Yoobee, NZ)</span>
@@ -96,15 +99,26 @@
                         </button>
                     </div>
 
-                    <!-- Expandable Explanation Panel -->
-                    <div id="credential-drawer" class="hidden mt-3 p-4 rounded-xl bg-slate-900/95 border border-amber-400/30 text-xs text-slate-200 leading-relaxed shadow-lg transition-all">
-                        <div class="flex justify-between items-start gap-4">
+                    <!-- Expandable Curriculum & Disciplines Drawer -->
+                    <div id="credential-drawer" class="hidden mt-3 p-5 rounded-xl bg-slate-900/95 border border-amber-400/35 text-xs text-slate-200 leading-relaxed shadow-xl transition-all">
+                        <div class="flex justify-between items-start gap-4 mb-2">
                             <div>
-                                <span id="cred-title" class="font-bold text-amber-300 block mb-1"></span>
-                                <p id="cred-desc" class="text-slate-300 mb-2.5"></p>
-                                <button type="button" id="cred-action-btn" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"></button>
+                                <span id="cred-subtitle" class="text-[10px] font-bold uppercase tracking-wider text-amber-400/90 block"></span>
+                                <h3 id="cred-title" class="text-sm font-extrabold text-white mt-0.5"></h3>
                             </div>
                             <button type="button" onclick="closeCredential()" class="text-slate-400 hover:text-white font-bold text-sm px-1.5 cursor-pointer" aria-label="Close explanation">✕</button>
+                        </div>
+                        <p id="cred-desc" class="text-slate-300 mb-3"></p>
+                        
+                        <!-- Compound Subjects / Core Pillars Pills -->
+                        <div class="mb-3.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Compounded By Core Subjects & Pillars:</span>
+                            <div id="cred-compounds" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" id="cred-action-btn" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"></button>
+                            <a id="cred-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[11px] text-slate-400 hover:text-white transition"></a>
                         </div>
                     </div>
                 </div>
@@ -546,10 +560,10 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
         <div class="article-body">
             <h2>1. The Anatomy of an Enterprise AI Rollback</h2>
             <p>Across enterprise software and corporate operations, a quiet pattern has emerged behind the headlines of generative AI adoption: high-profile autonomous agent pilots are being rolled back or heavily restricted within months of production launch. These rollbacks rarely occur because the underlying Large Language Model lacks linguistic fluency. They happen because organizations commit a fundamental systems-architecture error—treating <strong>probabilistic token generators</strong> as if they were <strong>deterministic accounting engines</strong>.</p>
-            <p>In domains such as accounts payable reconciliation, dynamic pricing, credit underwriting, and inventory procurement, a 97% accuracy rate sounds impressive in a boardroom demo. In production financial operations, however, a 3% unflagged error rate across thousands of transactions introduces silent margin leakage, duplicate disbursements, tax compliance violations, and un-auditable ledger states.</p>
+            <p>In domains such as accounts payable reconciliation, dynamic pricing, credit underwriting, and inventory procurement, a ~97% accuracy rate sounds impressive in a boardroom demo. In production financial operations, however, an unflagged ~3% error rate across thousands of transactions introduces silent margin leakage, duplicate disbursements, tax compliance violations, and un-auditable ledger states.</p>
 
             <div class="my-6 p-5 bg-emerald-50/70 border-l-4 border-emerald-600 rounded-r-xl font-sans text-sm text-slate-800">
-                <strong>Architectural Principle (Bounded Autonomy):</strong> Never allow a probabilistic model to write directly to a system of record. Use AI for <em>unstructured perception</em> (reading messy PDFs, normalizing vendor descriptions), and enforce <em>deterministic code</em> (Python/SQL rules) for mathematical validation, threshold gating, and ledger commits.
+                <strong>Architectural Principle (Bounded Autonomy):</strong> Avoid allowing a probabilistic model to write directly to a system of record. Use AI for <em>unstructured perception</em> (reading messy PDFs, normalizing vendor descriptions), and enforce <em>deterministic code</em> (Python/SQL rules) for mathematical validation, threshold gating, and ledger commits.
             </div>
 
             <h2>2. Probabilistic Reasoning vs. Deterministic Controls</h2>
@@ -1059,7 +1073,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
     end</div>
         <div class="article-body">
             <h2>1. Why Community Software Demands Enterprise Engineering Rigor</h2>
-            <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, zero tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
+            <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, minimal tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
             <p>To balance regulatory certainty with usability for busy parent volunteers, we adopted a <strong>Hybrid SDLC</strong>—locking down the 3NF relational schema, ACID transaction boundaries, and privacy safeguards predictively upfront, while iterating adaptively on bilingual mobile workflows (<em>Tuku Koha</em> for Donate, <em>Tūao</em> for Volunteer, and <em>Kōkiri</em> for Confirm).</p>
 
             <h2>2. Translating Cultural Values & 3NF Normalization into Schema Constraints</h2>
@@ -1131,7 +1145,7 @@ COMMIT;</code></pre>
     </template>
 
     <!-- =====================================================================
-         CLEAN METADATA INDEX, CREDENTIAL DRAWER, RENDERER & SIMULATOR
+         CLEAN METADATA INDEX, CREDENTIAL COMPOUNDS, RENDERER & SIMULATOR
          ===================================================================== -->
     <script>
         const ARTICLES = [
@@ -1215,36 +1229,82 @@ COMMIT;</code></pre>
         ];
 
         // =====================================================================
-        // INTERACTIVE CREDENTIAL EXPLANATION DRAWER
+        // INTERACTIVE CREDENTIAL OVERVIEW & COMPOUND DISCIPLINES
         // =====================================================================
         const CREDENTIALS_INFO = {
             mbi: {
-                title: "Master of Business Informatics (MBI) — Yoobee Colleges, Auckland NZ",
-                desc: "Applied enterprise systems architecture, database normalization (3NF), Strategic IS Roadmaps (SISP), and NZ Privacy Act 2020 / Māori Data Sovereignty governance.",
+                subtitle: "Postgraduate Specialization · Yoobee Colleges, Auckland NZ",
+                title: "Master of Business Informatics (MBI) — Business Analytics",
+                desc: "Integrates technical data engineering with enterprise strategy and Aotearoa regulatory governance to turn raw institutional data into strategic advantage.",
+                compounds: [
+                    "Data Analytics & Predictive Modeling",
+                    "Business Intelligence (BI)",
+                    "Business Strategy & Transformation",
+                    "Strategic IS Planning (SISP)",
+                    "Systems Analysis & 3NF Databases",
+                    "NZ Privacy Act 2020 & Māori Data Sovereignty",
+                    "Applied Research Methodology"
+                ],
                 articleId: "nz-sisp-sovereignty",
-                actionLabel: "Read NZ Strategic IS & Data Sovereignty Whitepaper →"
+                actionLabel: "Read NZ Strategic IS & Data Sovereignty Whitepaper →",
+                extUrl: "https://www.yoobee.ac.nz/courses/technology/business-analytics",
+                extLabel: "Programme Overview (Yoobee NZ) ↗"
             },
             mba: {
-                title: "MBA in Finance & Management — University of São Paulo (USP)",
-                desc: "Quantitative capital allocation, Markowitz covariance portfolio optimization (thesis graded 9.0/10), margin protection, and corporate financial oversight.",
+                subtitle: "Completed Master's Degree · University of São Paulo (USP)",
+                title: "MBA in Finance & Management",
+                desc: "Rigorous quantitative finance and executive management program focused on capital allocation, risk-adjusted returns, and corporate value creation (thesis graded 9.0/10).",
+                compounds: [
+                    "Corporate Finance & Valuation",
+                    "Capital Markets & Portfolio Optimization",
+                    "Managerial Accounting & Margin Control",
+                    "Financial Risk & Derivatives",
+                    "Macroeconomics & Fixed Income",
+                    "Strategic Management & Capital Budgeting"
+                ],
                 articleId: "markowitz-quantitative-allocation",
                 actionLabel: "Open Live Markowitz Efficient Frontier Simulator →"
             },
             neuro: {
-                title: "Neuroeconomics & NLP Practitioner",
-                desc: "Applying Kahneman's dual-system cognition, Thaler & Sunstein's Choice Architecture (Nudge), and precision framing to debias AI workflows and user interfaces.",
+                subtitle: "Behavioral Science & Master Practitioner Certification",
+                title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
+                desc: "Bridges empirical decision neuroscience with precision communication frameworks to eliminate cognitive blind spots in user interfaces, leadership, and AI prompting.",
+                compounds: [
+                    "Dual-Process Cognition (System 1 / System 2)",
+                    "Choice Architecture & Nudges",
+                    "Cognitive Biases & Heuristics",
+                    "Precision Linguistic Framing (Meta-Model)",
+                    "Perceptual Positions & Stakeholder Alignment",
+                    "Human-AI Epistemic Calibration"
+                ],
                 articleId: "system-1-ai",
                 actionLabel: "Read System 1 vs. AI Red-Teaming Whitepaper →"
             },
             gov: {
-                title: "Executive Governance — George Washington University (GWU) & FGV",
-                desc: "Board-level risk oversight, ISO 31000 control frameworks, regulatory compliance, and auditable decision-making across scaling organizations.",
+                subtitle: "Executive Governance Training · GWU & FGV",
+                title: "Corporate Governance & Enterprise Risk Oversight",
+                desc: "Executive frameworks from George Washington University (GWU) and Fundação Getulio Vargas (FGV) covering board accountability, internal controls, and resilient scaling.",
+                compounds: [
+                    "Board & Corporate Governance",
+                    "Enterprise Risk Management (ISO 31000)",
+                    "Internal Controls & Auditability (COSO)",
+                    "Regulatory & Statutory Compliance",
+                    "Cross-Border Institutional Strategy"
+                ],
                 articleId: "autonomy-paradox",
                 actionLabel: "Read Enterprise AI Financial Guardrails Whitepaper →"
             },
             stack: {
-                title: "Technical & Econometric Analytics Stack",
-                desc: "Python (Pydantic, SciPy, Pandas) for AI guardrails & optimization; SQL/MySQL for ACID ledger integrity; Power BI for executive telemetry; STATA for econometric modeling.",
+                subtitle: "Applied Data Engineering, BI & Econometrics",
+                title: "Technical Analytics & Statistical Stack",
+                desc: "End-to-end production toolkit connecting econometric modeling, relational database integrity, deterministic Python guardrails, and executive Power BI telemetry.",
+                compounds: [
+                    "Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)",
+                    "SQL & MySQL (3NF Schema, ACID, Row Locking)",
+                    "Power BI (DAX, Star Schema, Executive KPIs)",
+                    "STATA (Econometrics & Panel Regression)",
+                    "Mermaid.js & UML Architecture"
+                ],
                 articleId: "schoolbridge-system-architecture",
                 actionLabel: "Inspect 3NF SQL & Concurrency Architecture →"
             }
@@ -1269,8 +1329,18 @@ COMMIT;</code></pre>
 
             activeCredKey = key;
             btnEl.classList.add('ring-2', 'ring-amber-400', 'bg-white/20');
+
+            document.getElementById('cred-subtitle').textContent = info.subtitle;
             document.getElementById('cred-title').textContent = info.title;
             document.getElementById('cred-desc').textContent = info.desc;
+
+            // Render compound subjects/pillars badges
+            const compoundsEl = document.getElementById('cred-compounds');
+            compoundsEl.innerHTML = info.compounds.map(item => `
+                <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-[11px] font-medium text-slate-100">
+                    ${item}
+                </span>
+            `).join('');
 
             const actionBtn = document.getElementById('cred-action-btn');
             actionBtn.textContent = info.actionLabel;
@@ -1278,6 +1348,15 @@ COMMIT;</code></pre>
                 closeCredential();
                 openArticle(info.articleId);
             };
+
+            const extLink = document.getElementById('cred-ext-link');
+            if (info.extUrl) {
+                extLink.href = info.extUrl;
+                extLink.textContent = info.extLabel;
+                extLink.classList.remove('hidden');
+            } else {
+                extLink.classList.add('hidden');
+            }
 
             drawer.classList.remove('hidden');
         }
