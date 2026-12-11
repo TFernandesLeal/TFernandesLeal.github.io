@@ -71,14 +71,42 @@
                     Hi, I'm <strong>Thiago Leal</strong>. With <strong>20+ years of executive experience</strong>—including scaling an EdTech company as CEO across 200+ schools—I integrate <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>Neuroeconomics</strong>, <strong>Financial Governance</strong>, and <strong>Applied AI</strong> into auditable, data-driven architectures.
                 </p>
 
-                <!-- Credentials & Toolkit Strip -->
-                <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300 mb-8">
-                    <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">MBI Business Analytics (Yoobee, NZ)</span>
-                    <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">MBA Finance & Management (USP)</span>
-                    <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">Neuroeconomics & NLP Practitioner</span>
-                    <span class="px-3 py-1.5 rounded-md bg-white/10 border border-white/10">GWU / FGV Governance</span>
-                    <span class="px-3 py-1.5 rounded-md bg-amber-400/15 border border-amber-400/30 text-amber-200">Python · SQL · Power BI · STATA</span>
-                </div>
+       <!-- Interactive Credentials & Toolkit Buttons -->
+<div class="mb-8">
+  <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300" id="credential-buttons">
+    <button type="button" onclick="toggleCredential('mbi', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
+      <span>MBI Business Analytics (Yoobee, NZ)</span>
+      <span class="text-amber-400 text-[10px]">ⓘ</span>
+    </button>
+    <button type="button" onclick="toggleCredential('mba', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
+      <span>MBA Finance & Management (USP)</span>
+      <span class="text-amber-400 text-[10px]">ⓘ</span>
+    </button>
+    <button type="button" onclick="toggleCredential('neuro', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
+      <span>Neuroeconomics & NLP Practitioner</span>
+      <span class="text-amber-400 text-[10px]">ⓘ</span>
+    </button>
+    <button type="button" onclick="toggleCredential('gov', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
+      <span>GWU / FGV Governance</span>
+      <span class="text-amber-400 text-[10px]">ⓘ</span>
+    </button>
+    <button type="button" onclick="toggleCredential('stack', this)" class="cred-btn px-3 py-1.5 rounded-md bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition flex items-center gap-1.5 cursor-pointer">
+      <span>Python · SQL · Power BI · STATA</span>
+      <span class="text-amber-300 text-[10px]">ⓘ</span>
+    </button>
+  </div>
+
+  <!-- Expandable Explanation Panel -->
+  <div id="credential-drawer" class="hidden mt-3 p-4 rounded-xl bg-slate-900/90 border border-amber-400/30 text-xs text-slate-200 leading-relaxed shadow-lg transition-all">
+    <div class="flex justify-between items-start gap-4">
+      <div>
+        <span id="cred-title" class="font-bold text-amber-300 block mb-1"></span>
+        <p id="cred-desc" class="text-slate-300"></p>
+      </div>
+      <button type="button" onclick="closeCredential()" class="text-slate-400 hover:text-white font-bold text-sm px-1.5" aria-label="Close explanation">✕</button>
+    </div>
+  </div>
+</div>
 
                 <div class="flex flex-wrap gap-3">
                     <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition shadow-lg shadow-amber-500/20">
