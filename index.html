@@ -47,7 +47,7 @@
                 </div>
             </a>
             <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers (7)</a>
+                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Whitepapers (8)</a>
                 <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Pillars</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
                 <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
@@ -146,9 +146,9 @@
                     <p class="text-sm text-slate-500">Long-form architectural analyses with live simulators, prototypes, Python/SQL code, and Mermaid diagrams.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (7)</button>
+                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (8)</button>
                     <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (3)</button>
-                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Finance & AI ROI (2)</button>
+                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Governance & Finance (3)</button>
                     <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
             </div>
@@ -173,8 +173,8 @@
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="text-lg mb-2">📈</div>
-                        <h4 class="font-bold text-slate-900 mb-1">Financial Oversight & ROI</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Pairing MBA finance rigor with deterministic Python/SQL controls to protect margins and prevent enterprise AI rollbacks.</p>
+                        <h4 class="font-bold text-slate-900 mb-1">Governance & Financial ROI</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Pairing Three Lines of Defense governance and MBA finance rigor with deterministic Python/SQL controls to protect margins.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="text-lg mb-2">🇳🇿</div>
@@ -211,7 +211,7 @@
     </footer>
 
     <!-- =====================================================================
-         NATIVE HTML TEMPLATES FOR ALL 7 WHITEPAPERS
+         NATIVE HTML TEMPLATES FOR ALL 8 WHITEPAPERS
          ===================================================================== -->
 
     <!-- TEMPLATE 1: NUDGE -->
@@ -231,14 +231,14 @@
         <div class="article-body">
             <h2>1. The Myth of the Neutral User Interface</h2>
             <p>In classical microeconomics, agents are modeled as <em>Homo economicus</em>—possessing stable preferences, infinite computational bandwidth, and immunity to how choices are framed. Decades of empirical research in <strong>neuroeconomics</strong> and <strong>behavioural decision science</strong> demonstrate the exact opposite: human preferences are frequently constructed on the spot, heavily anchored by the immediate environment in which a decision occurs.</p>
-            <p>Richard Thaler and Cass Sunstein formalized this insight through the concept of <strong>Choice Architecture</strong>. Just as a school cafeteria director influences dietary outcomes simply by placing fruit at eye level and desserts further back—without banning any food—every digital product manager, data scientist, and AI engineer is a choice architect. The sequence in which search results appear, the pre-selected tier on a SaaS pricing table, and the confidence tone of an LLM copilot are never neutral. They systematically steer human behavior.</p>
+            <p>Richard Thaler and Cass Sunstein formalized this insight through the concept of <strong>Choice Architecture</strong>. Just as a school cafeteria director influences dietary outcomes simply by placing fruit at eye level and desserts further back—without banning any food—every digital product manager, data scientist, and AI engineer is a choice architect. The sequence in which search results appear, the pre-selected tier on a SaaS pricing table, and the confidence tone of an LLM copilot are rarely neutral; they systematically steer human behavior.</p>
 
             <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
-                <strong>Core Strategic Thesis:</strong> Organizations cannot opt out of influencing user decisions. The only strategic choice is whether influence is architected transparently as a welfare-enhancing <strong>Nudge</strong>—which builds customer lifetime value (LTV)—or weaponized as friction-heavy <strong>Sludge</strong>, which trades short-term conversion spikes for regulatory liability and long-term churn.
+                <strong>Core Strategic Thesis:</strong> Organizations cannot opt out of influencing user decisions. The primary strategic choice is whether influence is architected transparently as a welfare-enhancing <strong>Nudge</strong>—which builds customer lifetime value (LTV)—or weaponized as friction-heavy <strong>Sludge</strong>, which trades short-term conversion spikes for regulatory liability and long-term churn.
             </div>
 
             <h2>2. Nudge vs. Sludge: Economic & Architectural Trade-Offs</h2>
-            <p>In high-velocity consumer markets (such as FMCG e-commerce, fintech, and subscription platforms), growth teams face constant pressure to optimize immediate conversion metrics. Without architectural guardrails, A/B testing loops naturally drift toward <strong>Sludge</strong>—exploiting cognitive fatigue, loss aversion, and ambiguity to extract clicks.</p>
+            <p>In high-velocity consumer markets (such as FMCG e-commerce, fintech, and subscription platforms), growth teams face constant pressure to optimize immediate conversion metrics. Without architectural guardrails, A/B testing loops typically drift toward <strong>Sludge</strong>—exploiting cognitive fatigue, loss aversion, and ambiguity to extract clicks.</p>
 
             <table>
                 <thead>
@@ -266,13 +266,13 @@
                         <td><strong>Decision Friction</strong><br/><em>(Impulse vs. Deliberation)</em></td>
                         <td>One-click simplicity for routine low-risk tasks; intentional "cooling-off" prompts for high-stakes actions.</td>
                         <td>Frictionless 1-click sign-up paired with a 7-step phone-cancellation maze ("roach motel").</td>
-                        <td>Constructive friction prevents costly human errors; asymmetric exit friction triggers regulatory action.</td>
+                        <td>Constructive friction reduces costly human errors; asymmetric exit friction triggers regulatory action.</td>
                     </tr>
                     <tr>
                         <td><strong>AI Copilot Framing</strong><br/><em>(Epistemic Calibration)</em></td>
                         <td>Surfaces confidence intervals, alternative options, and historical base rates alongside recommendations.</td>
                         <td>Presents a single sponsored or margin-heavy recommendation with unwarranted authoritative certainty.</td>
-                        <td>Calibrated AI sustains executive and consumer reliance; overconfident AI collapses after first major failure.</td>
+                        <td>Calibrated AI sustains executive and consumer reliance; overconfident AI erodes trust after major failures.</td>
                     </tr>
                 </tbody>
             </table>
@@ -359,7 +359,7 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
             <p>Human strategic judgment is heavily governed by <strong>System 1</strong>—an associative engine optimized for rapid coherence rather than statistical rigor. Three specific failure modes emerge when System 1 thinking interacts with modern LLMs:</p>
             <ul>
                 <li><strong>Algorithmic Sycophancy (RLHF Alignment Artifact):</strong> Because foundation models are fine-tuned via Reinforcement Learning from Human Feedback (RLHF), human raters inadvertently reward responses that agree with the user's premise, sound polite, and validate implicit assumptions. When an analyst prompts, <em>"Why is expanding into Segment X a strong strategic move?"</em>, the model treats agreement as the optimization target.</li>
-                <li><strong>Linguistic Fluency as a Proxy for Truth (Cognitive Ease):</strong> Kahneman notes that when information is presented smoothly and coherently, System 1 experiences <em>cognitive ease</em> and mistakes fluency for veracity. An LLM can generate a four-page market justification for a flawed product concept in ten seconds, creating an unshakable—yet entirely synthetic—consensus.</li>
+                <li><strong>Linguistic Fluency as a Proxy for Truth (Cognitive Ease):</strong> Kahneman notes that when information is presented smoothly and coherently, System 1 experiences <em>cognitive ease</em> and mistakes fluency for veracity. An LLM can generate a four-page market justification for a flawed product concept in ten seconds, creating a compelling—yet entirely synthetic—consensus.</li>
                 <li><strong>Inside-View Anchoring:</strong> Product and finance teams naturally adopt an "inside view," focusing on unique internal capabilities while ignoring external industry base rates (e.g., the empirical reality that over 70% of new FMCG SKU launches fail to sustain velocity past 12 months). Unconstrained prompts reinforce this internal anchor.</li>
             </ul>
 
@@ -402,7 +402,7 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
             </table>
 
             <h2>4. Technical Architecture: Building an Adversarial Red-Teaming Pipeline in Python</h2>
-            <p>Solving cognitive bias in enterprise AI cannot rely on telling employees to "write better prompts." Just as financial controls require automated audit trails, decision workflows require <strong>structural cognitive friction</strong>. Below is a modular Python architecture using <code>pydantic</code> and asynchronous orchestration to force every strategic hypothesis through an adversarial <em>Pre-Mortem</em> and <em>Reference Class Forecast</em> before an executive sees a recommendation:</p>
+            <p>Solving cognitive bias in enterprise AI cannot rely solely on telling employees to "write better prompts." Just as financial controls require automated audit trails, decision workflows require <strong>structural cognitive friction</strong>. Below is a modular Python architecture using <code>pydantic</code> and asynchronous orchestration to route every strategic hypothesis through an adversarial <em>Pre-Mortem</em> and <em>Reference Class Forecast</em> before an executive sees a recommendation:</p>
 
 <pre><code>import asyncio
 from pydantic import BaseModel, Field
@@ -530,7 +530,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
             </ol>
 
             <h2>4. Implications for Enterprise AI & Product Procurement</h2>
-            <p>Whether deployed in universities or corporate workforce upskilling, adaptive AI tools are never culturally neutral. Organizations that pair quantitative telemetry audits with inclusive human-centered validation ensure that AI personalization expands human capability rather than penalizing linguistic diversity.</p>
+            <p>Whether deployed in universities or corporate workforce upskilling, adaptive AI tools are rarely culturally neutral. Organizations that pair quantitative telemetry audits with inclusive human-centered validation help ensure AI personalization expands human capability rather than penalizing linguistic diversity.</p>
 
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
                 <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Research Foundations</p>
@@ -543,7 +543,101 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
         </div>
     </template>
 
-    <!-- TEMPLATE 4: AUTONOMY PARADOX -->
+    <!-- TEMPLATE 4: GWU / CAF / FGV PUBLIC-SECTOR INTERNAL CONTROL & GOVERNANCE (NEW #4) -->
+    <template id="tpl-gwu-internal-control-governance">
+        <div class="mermaid-source hidden">flowchart TD
+    LEG["<b>Statutory & Governance Mandate</b><br/><i>Fiscal Responsibility Law · Lei 4.320/64 · CGU IN 01/2016</i>"] --> 3LOD["<b>Three Lines of Defense Architecture</b><br/><i>1st: Operational · 2nd: Risk/Compliance · 3rd: Independent Audit</i>"]
+    3LOD --> SAV{"<b>Savage et al. Stakeholder Matrix</b><br/><i>Diagnosing Potential to Threaten vs. Cooperate</i>"}
+    SAV -->|"Ambiguous Actors (High Threat + High Cooperation)"| ENG["<b>Four-Pillar Change & Governance Solution</b><br/>1. Behavioral Engagement (NLP & Coaching)<br/>2. Targeted Upskilling (Low-Cost Moodle LMS)<br/>3. Transparent Execution (3-Tier OKRs)<br/>4. Process Automation (Integrated ERP)"]
+    SAV -->|"Supportive Actors (Citizens & Audit Courts)"| PUB["<b>Principle of Publicity & Open Accountability</b><br/><i>Public Scorecards & External Audit Alignment</i>"]
+    ENG --> OUT["<b>Auditable Institutional Governance</b><br/><i>Reduced Fiscal Risk, Higher Compliance & Citizen Trust</i>"]
+    PUB --> OUT
+    style LEG fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    style 3LOD fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    style SAV fill:#fef3c7,stroke:#d97706,color:#0f172a
+    style ENG fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    style PUB fill:#fae8ff,stroke:#9333ea,color:#0f172a
+    style OUT fill:#ecfdf5,stroke:#059669,color:#065f46</div>
+        <div class="article-body">
+            <h2>1. The Governance Implementation Gap: Why Laws Alone Do Not Create Control</h2>
+            <p>Across public administration and regulated enterprises, governance failures rarely stem from an absence of legislation. In Brazil, for example, internal control requirements span decades of statutory evolution—from <strong>Law 4.320/64</strong> and <strong>Decree-Law 200/67</strong> to <strong>Articles 70 and 74 of the 1988 Federal Constitution</strong> (establishing joint liability for control officers), the <strong>Fiscal Responsibility Law (LC 101/2000)</strong>, the <strong>Access to Information Law (Law 12.527/2011)</strong>, the <strong>Anti-Corruption Law (Law 12.846/2013)</strong>, and <strong>CGU/MPOG Joint Normative Instruction 01/2016</strong>[cite: 8, 10, 11, 13, 15].</p>
+            <p>Yet empirical audit data from São Paulo municipalities (IEGM-SP) analyzed in our <strong>GWU / CAF / FGV</strong> executive capstone revealed a stark execution gap: roughly <strong>30% of municipalities</strong> lacked a dedicated internal control unit or officer, and among those that had one, <strong>51% failed to use fiscal monitoring reports</strong> (AUDESP) in daily control routines[cite: 1, 5]. Governance breaks down when institutions treat internal control as a punitive bureaucratic formality rather than a decision-support architecture[cite: 5, 18].</p>
+
+            <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
+                <strong>Core Governance Thesis:</strong> Passing stricter compliance rules without addressing human incentives and operational tooling produces paper compliance. Durable internal control requires pairing the <strong>Three Lines of Defense</strong> model with <strong>stakeholder behavioral diagnostics</strong>, <strong>OKR goal transparency</strong>, and <strong>integrated ERP/LMS workflows</strong>[cite: 15, 20, 21].
+            </div>
+
+            <h2>2. Institutionalizing the Three Lines of Defense</h2>
+            <p>Aligned with international corporate governance standards and CGU IN 01/2016, effective public and enterprise governance distributes risk ownership across three distinct layers rather than concentrating verification in a single bottleneck[cite: 15, 18]:</p>
+            <ul>
+                <li><strong>First Line of Defense (Operational Management):</strong> Frontline managers own operational risks directly—executing standardized controls, validating transactions at the source, and remediating process defects in real time[cite: 15].</li>
+                <li><strong>Second Line of Defense (Risk & Compliance Oversight):</strong> Specialized compliance, financial control, and risk functions establish policies, monitor key risk indicators, and ensure the First Line executes its mandate consistently[cite: 15, 16].</li>
+                <li><strong>Third Line of Defense (Independent Internal Audit):</strong> Independent auditors evaluate the effectiveness of both the First and Second Lines, providing objective assurance to executive leadership, External Audit Courts (<em>Tribunais de Contas</em>), and citizens[cite: 16, 19].</li>
+            </ul>
+
+            <h2>3. Stakeholder Diagnostics: Navigating "Ambiguous Actors" (Savage et al.)</h2>
+            <p>Applying the stakeholder diagnostic framework of <strong>Savage et al. (1991)</strong>—which classifies actors across two dimensions: <em>potential to threaten</em> and <em>potential to cooperate</em>—exposes why technical control rollouts stall[cite: 20]:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stakeholder Group</th>
+                        <th>Savage et al. Classification</th>
+                        <th>Threat vs. Cooperation Dynamics</th>
+                        <th>Recommended Governance Strategy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Civil Servants & Managers</strong><br/><em>(Technical, Managerial & Control)</em></td>
+                        <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
+                        <td>Fear punitive blame for errors or lack technical training, leading to passive resistance; yet hold operational knowledge needed to make controls work.</td>
+                        <td><strong>Collaborate:</strong> Combine behavioral engagement (NLP/coaching), targeted LMS upskilling, and intuitive ERP tools[cite: 18, 20, 21].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Elected Officials & Executives</strong></td>
+                        <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
+                        <td>Hold decisive sponsorship power; may deprioritize controls for short-term political agendas or champion them to protect legal accountability.</td>
+                        <td><strong>Collaborate:</strong> Align internal controls with executive mandate protection and fiscal compliance[cite: 5, 19, 20].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Citizens & Audit Courts</strong><br/><em>(Tribunais de Contas)</em></td>
+                        <td><strong>Type 1: Supportive Actors</strong><br/><em>(Low Threat · High Cooperation)</em></td>
+                        <td>Demand transparency, fiscal integrity, and reliable audit trails; amplify accountability through external oversight.</td>
+                        <td><strong>Involve:</strong> Enforce the Principle of Publicity via open scorecards and transparent reporting[cite: 6, 19, 20].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Suppliers & Institutional Entity</strong></td>
+                        <td><strong>Type 2: Marginal Actors</strong><br/><em>(Low Threat · Low Cooperation)</em></td>
+                        <td>Low direct influence over internal design, though impacted by procurement compliance rules and institutional reputation.</td>
+                        <td><strong>Monitor:</strong> Standardize vendor compliance onboarding and automated ERP checks[cite: 19, 20].</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>4. Four-Pillar Transformation Architecture (12-Month Implementation Roadmap)</h2>
+            <p>To convert Ambiguous Actors into active champions, our capstone designed a four-pillar operational blueprint sequenced across a 12-month delivery cycle[cite: 21, 32]:</p>
+            <ol>
+                <li><strong>Behavioral Engagement & Conscious Decision-Making (NLP & Coaching):</strong> Drawing on neuroscientist António Damásio’s work on emotion and reason, UNESCO’s four learning pillars (<em>Conhecer, Ser, Fazer, Conviver</em>), and the WHO’s 10 life-skills framework, structured coaching and Neuro-Linguistic Programming (NLP) shift staff from reactive compliance to conscious, interdependent accountability[cite: 21, 22, 23, 24].</li>
+                <li><strong>Competency-Based Upskilling via Low-Cost LMS (Moodle):</strong> Rather than generic lectures, diagnostic skill assessments feed tailored learning paths in Moodle—equipping technical and managerial staff to interpret fiscal indicators and execute control routines[cite: 21, 27].</li>
+                <li><strong>Transparent Execution via Three-Tier OKRs:</strong> Cascading <em>Objectives and Key Results (OKRs)</em> across institutional, departmental, and individual levels—paired with public visibility scorecards—replaces opaque bureaucracy with measurable quarterly accountability[cite: 21, 28, 29, 30].</li>
+                <li><strong>Process Integration via Enterprise Resource Planning (ERP):</strong> Modular ERP workflows automate repetitive bureaucratic checks, enforce real-time data consistency across finance and procurement, and expose auditable trails to internal and external controllers[cite: 21, 31, 32].</li>
+            </ol>
+
+            <h2>5. Relevance to Modern AI & Enterprise Data Governance</h2>
+            <p>Although developed for public-sector fiscal governance at GWU / FGV, the underlying lesson applies directly to modern AI and data transformation: <strong>automated controls fail when treated solely as an IT or audit policing exercise</strong>. Whether deploying municipal internal controls or enterprise AI guardrails, sustainable governance requires aligning human incentives, transparent OKRs, and deterministic system workflows[cite: 21, 31].</p>
+
+            <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
+                <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">Capstone Citation & Theoretical Foundations</p>
+                <p>• Leal, T., & Hardt de Souza, E. (2016). <em>Fatores críticos de sucesso para implementação de uma estrutura de controle interno na Administração Pública</em> [Final Capstone Project, Advisor: Prof. Dr. Joaquim Rubens]. The George Washington University (GWU) · CAF · FGV[cite: 1].</p>
+                <p>• Savage, G. T., Nix, T. W., Whitehead, C. J., & Blair, J. D. (1991). Strategies for assessing and managing organizational stakeholders. <em>Academy of Management Executive</em>, 5(2), 61–75[cite: 34].</p>
+                <p>• Damásio, A. R. (1994). <em>Descartes' Error: Emotion, Reason, and the Human Brain</em>. Putnam[cite: 22, 25].</p>
+                <p>• Controladoria-Geral da União (CGU) & MPOG. (2016). <em>Instrução Normativa Conjunta nº 01, de 10 de maio de 2016</em> (Three Lines of Defense & Public Governance)[cite: 15, 34].</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- TEMPLATE 5: AUTONOMY PARADOX -->
     <template id="tpl-autonomy-paradox">
         <div class="mermaid-source hidden">flowchart TD
     IN["<b>Unstructured Input</b><br/><i>Multi-Currency Invoices, POs & Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM / Skill)</b><br/><i>Semantic Extraction & Line-Item Mapping</i>"]
@@ -674,7 +768,7 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
         </div>
     </template>
 
-    <!-- TEMPLATE 5: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
+    <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
     <template id="tpl-markowitz-quantitative-allocation">
         <div class="mermaid-source hidden">flowchart TD
     UNIV["<b>1. Asset Universe (IBrX50 Index)</b><br/><i>50 Liquid B3 Equities · 4-Year Daily Log Returns (2018–2021)</i>"] --> CORR["<b>2. Correlation Screening Filter</b><br/><i>Isolate 10 Cross-Sector Equities with Low / Negative Pairwise Correlation</i>"]
@@ -695,7 +789,7 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
         <div class="article-body">
             <h2>1. Overcoming Intuitive Forecasting and "False Diversification"</h2>
             <p>When allocating capital under uncertainty, human intuition systematically fails. As Daniel Kahneman and Amos Tversky demonstrated in their research on <em>insensitivity to predictability</em>, decision-makers routinely forecast asset performance by relying on narrative representativeness—equating a compelling company story with future returns while ignoring statistical variance. Andrew Lo’s <em>Adaptive Markets Hypothesis</em> further explains how our evolutionary drive to detect patterns leads investors to see structure in market noise.</p>
-            <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they collapse simultaneously during systemic market stress. True risk reduction does not come from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
+            <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they collapse simultaneously during systemic market stress. Risk reduction comes not from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
 
             <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
                 <strong>Quantitative Thesis:</strong> Rather than guessing individual winners, Modern Portfolio Theory (Markowitz, 1952) treats capital allocation as a constrained quadratic optimization problem—filtering an equity universe by minimum pairwise correlation (2,420 negative vs. 944 positive pairwise correlations across the IBrX50) and solving for the Efficient Frontier across risk profiles.
@@ -927,7 +1021,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
         </div>
     </template>
 
-    <!-- TEMPLATE 6: NZ SISP SOVEREIGNTY + MYPATH CASE STUDY (MBI800) -->
+    <!-- TEMPLATE 7: NZ SISP SOVEREIGNTY + MYPATH CASE STUDY (MBI800) -->
     <template id="tpl-nz-sisp-sovereignty">
         <div class="mermaid-source hidden">erDiagram
     FACULTY ||--o{ COURSE : administers
@@ -973,7 +1067,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             <ul>
                 <li><strong>Visible Events:</strong> Mismatched student addresses, 3-day reporting lags, and missed assessment alerts.</li>
                 <li><strong>Recurring Patterns:</strong> Monthly manual data re-entry and shadow-IT spreadsheets circulating via email.</li>
-                <li><strong>Underlying Structures:</strong> Zero RESTful API middleware, absence of Role-Based Access Control (RBAC), and undefined data stewardship.</li>
+                <li><strong>Underlying Structures:</strong> No RESTful API middleware, absence of Role-Based Access Control (RBAC), and undefined data stewardship.</li>
                 <li><strong>Deep Mental Models:</strong> Institutional assumptions such as <em>"spreadsheets are fastest,"</em> <em>"security is IT's problem,"</em> and <em>"each faculty runs its own show."</em></li>
             </ul>
 
@@ -999,7 +1093,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
                 <tbody>
                     <tr>
                         <td><strong>Data Residency & Authority</strong></td>
-                        <td>Offshore cloud storage with zero Iwi or Pasifika governance veto.</td>
+                        <td>Offshore cloud storage with no Iwi or Pasifika governance veto.</td>
                         <td>Breaches Te Tiriti Article 2 (<em>tino rangatiratanga</em>) and <em>Te Mana Raraunga</em>.</td>
                         <td>Repatriate to onshore Aotearoa cloud regions under an <strong>Iwi & Pasifika Governance Council</strong> with purpose veto rights.</td>
                     </tr>
@@ -1027,7 +1121,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             <h2>4. ISO 31000 Risk Register & Phased 36-Month Roadmap</h2>
             <p>Evaluating organizational, technical, and cultural risks on an <strong>ISO 31000 Likelihood × Impact</strong> matrix proves why foundational plumbing must precede predictive analytics. Paired with <strong>Lewin’s (1947) Unfreeze–Change–Refreeze</strong> change model, delivery is sequenced across three horizons:</p>
             <ol>
-                <li><strong>Horizon 1 — Stabilize & Secure (Months 1–12 | Key Operational):</strong> Deploy the RESTful API gateway connecting SMS and finance, enforce centralized IAM with Multi-Factor Authentication (MFA), repatriate records to NZ cloud regions, and permanently retire shadow-IT spreadsheets.</li>
+                <li><strong>Horizon 1 — Stabilize & Secure (Months 1–12 | Key Operational):</strong> Deploy the RESTful API gateway connecting SMS and finance, enforce centralized IAM with Multi-Factor Authentication (MFA), repatriate records to NZ cloud regions, and retire shadow-IT spreadsheets.</li>
                 <li><strong>Horizon 2 — Integrate & Empower (Months 13–24 | Strategic Core):</strong> Launch a Te Tiriti-aligned bilingual student portal with opt-in consent controls and roll out RBAC-governed retention dashboards to pastoral support leads.</li>
                 <li><strong>Horizon 3 — Innovate & Scale (Months 25–36 | High Potential):</strong> Pilot ethical, AI-driven early-intervention models co-designed with Iwi and Pasifika representatives—strictly calibrated to empower learner completion rather than deficit-based profiling.</li>
             </ol>
@@ -1044,7 +1138,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
         </div>
     </template>
 
-    <!-- TEMPLATE 7: SCHOOLBRIDGE ARCHITECTURE + 3NF + LIVE PROTOTYPE (MBI801 & MBI802) -->
+    <!-- TEMPLATE 8: SCHOOLBRIDGE ARCHITECTURE + 3NF + LIVE PROTOTYPE (MBI801 & MBI802) -->
     <template id="tpl-schoolbridge-system-architecture">
         <div class="mermaid-source hidden">sequenceDiagram
     actor Volunteer
@@ -1080,12 +1174,12 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             <p>Guided by <strong>Koha</strong> (giving freely with dignity and reciprocity), <strong>Manaakitanga</strong> (care and hospitality), and <strong>Kaitiakitanga</strong> (responsible guardianship of community <em>taonga</em>), cultural ethics and relational database theory were encoded directly into database constraints:</p>
             <ul>
                 <li><strong>Anonymous Giving by Default (<em>Mana</em> Protection):</strong> Early conceptual models forced every <code>DonationItem</code> to link to a mandatory <code>DonorProfile</code> (<code>1..*</code>). Recognizing that forcing registration creates barriers for whānau who wish to contribute quietly, we refactored the cardinality to optional (<code>0..1</code>) using a nullable foreign key with <code>ON DELETE SET NULL</code>.</li>
-                <li><strong>3NF Normalization as Privacy Architecture (IPP 7 & 8):</strong> Enforcing Third Normal Form ("one fact, one place") eliminates update, insertion, and deletion anomalies while isolating personal records in a single canonical entity. When a community member updates or deletes their contact details, changes propagate cleanly without orphaned duplicates—fulfilling Privacy Act IPP 7 (correction) and IPP 8 (accuracy) alongside automated 12-month data purging.</li>
+                <li><strong>3NF Normalization as Privacy Architecture (IPP 7 & 8):</strong> Enforcing Third Normal Form ("one fact, one place") prevents update, insertion, and deletion anomalies while isolating personal records in a single canonical entity. When a community member updates or deletes their contact details, changes propagate cleanly without orphaned duplicates—fulfilling Privacy Act IPP 7 (correction) and IPP 8 (accuracy) alongside automated 12-month data purging.</li>
                 <li><strong>Clean Extensibility (GRASP & SOLID):</strong> Applying Craig Larman’s GRASP rules, volatile item valuation logic is isolated behind <code>PricingPatternFactory</code> and <code>IPricingPattern</code> (Strategy Pattern / Open-Closed Principle), while persistence is abstracted via <code>IDonationRepository</code> and <code>IBookingRepository</code> (Dependency Inversion Principle).</li>
             </ul>
 
             <h2>3. Solving Race Conditions & Peak Concurrency in MySQL</h2>
-            <p>When shift schedules open or drop-off mornings peak, two failure modes threaten data integrity: (1) two volunteers simultaneously booking the final available shift slot, and (2) an item save succeeding while the category inventory increment fails. Below are the exact database-level protections engineered to guarantee consistency:</p>
+            <p>When shift schedules open or drop-off mornings peak, two failure modes threaten data integrity: (1) two volunteers simultaneously booking the final available shift slot, and (2) an item save succeeding while the category inventory increment fails. Below are the exact database-level protections engineered to support consistency:</p>
 
 <pre><code>-- 1. Privacy-by-Design Schema: Supporting Anonymous Koha Contributions
 ALTER TABLE donation_item
@@ -1183,6 +1277,17 @@ COMMIT;</code></pre>
                 diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
             },
             {
+                id: "gwu-internal-control-governance",
+                category: "governance",
+                tag: "Governance & Internal Control · GWU / CAF / FGV",
+                badgeStyle: "bg-teal-50 text-teal-800",
+                readTime: "11 min read",
+                date: "GWU / CAF / FGV Capstone",
+                title: "Architecting Institutional Governance: Three Lines of Defense, Stakeholder Diagnostics, and Behavioral Controls in Public Administration",
+                summary: "Adapted from my GWU/CAF/FGV capstone—diagnosing why compliance laws stall without stakeholder alignment (Savage et al. Ambiguous Actors), NLP engagement, OKR transparency, and ERP integration.",
+                diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
+            },
+            {
                 id: "autonomy-paradox",
                 category: "governance",
                 tag: "Enterprise AI · Financial Control & FinOps",
@@ -1191,7 +1296,7 @@ COMMIT;</code></pre>
                 date: "December 2026",
                 title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect Deterministic Financial Guardrails",
                 summary: "An architectural and financial analysis of production AI rollbacks—demonstrating how pairing probabilistic LLM extraction with deterministic Python/SQL invariants protects working capital and audit integrity.",
-                diagramTitle: "Figure 4: Bounded Autonomy Control Loop for Financial & Operational AI"
+                diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
             },
             {
                 id: "markowitz-quantitative-allocation",
@@ -1202,7 +1307,7 @@ COMMIT;</code></pre>
                 date: "USP MBA Finance",
                 title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
                 summary: "Adapted from my USP Finance MBA thesis (9/10), featuring a live interactive Efficient Frontier simulator calibrated on B3 IBrX50 equities from Minimum Variance to Max Sharpe.",
-                diagramTitle: "Figure 5: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
             },
             {
                 id: "nz-sisp-sovereignty",
@@ -1213,7 +1318,7 @@ COMMIT;</code></pre>
                 date: "November 2026",
                 title: "De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty",
                 summary: "Informed by 7+ years scaling EdTech across 200+ schools and auditing the 'MyPath' student support case under Privacy Act 2020, Te Whare Tapa Whā, Fonofale, and Te Mana Raraunga governance.",
-                diagramTitle: "Figure 6: Normalized Relational Schema & 36-Month API Modernization Architecture"
+                diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
             },
             {
                 id: "schoolbridge-system-architecture",
@@ -1224,7 +1329,7 @@ COMMIT;</code></pre>
                 date: "November 2026",
                 title: "Architecting Community Trust: Concurrency Control, 3NF Privacy-by-Design, and Māori Values in a Donation Portal",
                 summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into 3NF schemas, ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and a live interactive prototype.",
-                diagramTitle: "Figure 7: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+                diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
             }
         ];
 
@@ -1268,7 +1373,7 @@ COMMIT;</code></pre>
             neuro: {
                 subtitle: "Behavioral Science & Master Practitioner Certification",
                 title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
-                desc: "Bridges empirical decision neuroscience with precision communication frameworks to eliminate cognitive blind spots in user interfaces, leadership, and AI prompting.",
+                desc: "Bridges empirical decision neuroscience with precision communication frameworks to reduce cognitive blind spots in user interfaces, leadership, and AI prompting.",
                 compounds: [
                     "Dual-Process Cognition (System 1 / System 2)",
                     "Choice Architecture & Nudges",
@@ -1292,8 +1397,8 @@ COMMIT;</code></pre>
                     "OKR Goal Transparency & ERP / LMS Integration",
                     "Public Accountability & Openness Principles"
                 ],
-                articleId: "autonomy-paradox",
-                actionLabel: "Read Enterprise AI Financial Guardrails Whitepaper →"
+                articleId: "gwu-internal-control-governance",
+                actionLabel: "Read GWU / CAF / FGV Governance Whitepaper →"
             },
             stack: {
                 subtitle: "Applied Data Engineering, BI & Econometrics",
