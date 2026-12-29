@@ -43,20 +43,14 @@
                 </div>
                 <div>
                     <span class="font-bold tracking-tight text-base block leading-none">Thiago Leal</span>
-                    <span class="text-[11px] text-slate-400" data-i18n="nav_location">Auckland, New Zealand</span>
+                    <span class="text-[11px] text-slate-400">Auckland, New Zealand</span>
                 </div>
             </a>
-            <div class="flex items-center gap-3 sm:gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="hidden md:inline text-slate-300 hover:text-white transition" data-i18n="nav_projects">Projects (8)</a>
-                <a href="#focus" onclick="closeArticle()" class="hidden md:inline text-slate-300 hover:text-white transition" data-i18n="nav_pillars">How I Work</a>
+            <div class="flex items-center gap-4 sm:gap-5 text-sm font-medium">
+                <a href="#essays" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">Projects (8)</a>
+                <a href="#focus" onclick="closeArticle()" class="hidden md:inline text-slate-300 hover:text-white transition">How I Work</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
-                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="hidden sm:inline bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-white transition">GitHub</a>
-
-                <!-- Language Switcher (English Default) -->
-                <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5 text-xs font-bold shrink-0" role="group" aria-label="Language switcher">
-                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer">EN</button>
-                    <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer">PT</button>
-                </div>
+                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
             </div>
         </div>
     </nav>
@@ -65,36 +59,36 @@
     <header id="hero-section" class="bg-slate-900 text-white border-b border-slate-800">
         <div class="max-w-5xl mx-auto px-6 py-16 sm:py-20">
             <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4" data-i18n="hero_kicker">
+                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">
                     Business Transformation · Applied Analytics · Auckland, NZ
                 </p>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-6" data-i18n="hero_title">
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-6">
                     I turn messy operational problems into simple, data-driven systems.
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8" data-i18n="hero_bio">
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
                     Hi, I'm <strong class="text-white">Thiago Leal</strong>. Over the past 20 years, I've led businesses and transformation projects in Brazil, including scaling an EdTech company into <strong class="text-white">200+ public schools</strong>. Today I'm in Auckland finishing my Master's in Business Analytics, using Python, SQL, Power BI, and practical AI to help companies make faster, clearer decisions.
                 </p>
 
                 <!-- Interactive Credentials & Compound Subjects Buttons -->
                 <div class="mb-8">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5" data-i18n="cred_prompt">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5">
                         Background & toolkit (click any item to see details):
                     </p>
                     <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300" id="credential-buttons">
                         <button type="button" onclick="toggleCredential('mbi', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span data-i18n="cred_btn_mbi">MBI Business Analytics (Yoobee, NZ)</span>
+                            <span>MBI Business Analytics (Yoobee, NZ)</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('mba', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span data-i18n="cred_btn_mba">MBA Finance & Management (USP)</span>
+                            <span>MBA Finance & Management (USP)</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('neuro', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span data-i18n="cred_btn_neuro">Neuroeconomics & NLP Practitioner</span>
+                            <span>Neuroeconomics & NLP Practitioner</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('gov', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span data-i18n="cred_btn_gov">GWU / FGV Governance</span>
+                            <span>GWU / FGV Governance</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('stack', this)" class="cred-btn px-3 py-1.5 rounded-md bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition flex items-center gap-1.5 cursor-pointer">
@@ -115,7 +109,7 @@
                         <p id="cred-desc" class="text-slate-300 mb-3"></p>
 
                         <div class="mb-3.5">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5" data-i18n="cred_subjects_label">Core Subjects & Focus Areas:</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Core Subjects & Focus Areas:</span>
                             <div id="cred-compounds" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
@@ -127,10 +121,10 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition" data-i18n="hero_cta_primary">
+                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition">
                         Explore Projects & Case Studies ↓
                     </a>
-                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition" data-i18n="hero_cta_secondary">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
                         Connect on LinkedIn
                     </a>
                 </div>
@@ -145,14 +139,14 @@
         <div id="home-view">
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="projects_title">Projects, Case Studies & Writing</h2>
-                    <p class="text-sm text-slate-500" data-i18n="projects_subtitle">Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Projects, Case Studies & Writing</h2>
+                    <p class="text-sm text-slate-500">Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button type="button" onclick="filterArticles('all', this)" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition cursor-pointer" data-i18n="filter_all">All (8)</button>
-                    <button type="button" onclick="filterArticles('behavioural', this)" data-filter="behavioural" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_behavioural">Decision Science (3)</button>
-                    <button type="button" onclick="filterArticles('governance', this)" data-filter="governance" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_governance">Finance & Controls (3)</button>
-                    <button type="button" onclick="filterArticles('nz-case', this)" data-filter="nz-case" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_nz">NZ Case Studies (2)</button>
+                    <button type="button" onclick="filterArticles('all', this)" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition cursor-pointer">All (8)</button>
+                    <button type="button" onclick="filterArticles('behavioural', this)" data-filter="behavioural" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer">Decision Science (3)</button>
+                    <button type="button" onclick="filterArticles('governance', this)" data-filter="governance" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer">Finance & Controls (3)</button>
+                    <button type="button" onclick="filterArticles('nz-case', this)" data-filter="nz-case" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer">NZ Case Studies (2)</button>
                 </div>
             </div>
 
@@ -161,24 +155,24 @@
 
             <!-- Pillars -->
             <section id="focus" class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2" data-i18n="pillars_kicker">How I Work</h3>
-                <h2 class="text-xl font-bold text-slate-900 mb-6" data-i18n="pillars_title">Connecting Business Reality with Data & Tech</h2>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">How I Work</h3>
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Connecting Business Reality with Data & Tech</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p1_title">Practical Choice Design</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p1_desc">Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Practical Choice Design</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p2_title">Human & AI Decisions</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p2_desc">Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Human & AI Decisions</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p3_title">Finance & Guardrails</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p3_desc">Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Finance & Guardrails</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p4_title">NZ Systems & Privacy</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p4_desc">Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">NZ Systems & Privacy</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.</p>
                     </div>
                 </div>
             </section>
@@ -186,7 +180,7 @@
 
         <!-- FOCUSED READER VIEW -->
         <div id="reader-view" class="hidden">
-            <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition cursor-pointer" data-i18n="reader_back">
+            <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition cursor-pointer">
                 ← Back to All Projects
             </button>
             <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-14 shadow-sm max-w-4xl mx-auto">
@@ -200,7 +194,7 @@
     <footer class="bg-slate-950 text-slate-400 py-10 mt-12">
         <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <div>
-                <span class="text-white font-bold">Thiago Fernandes Leal</span> · <span data-i18n="footer_role">Business Transformation & Applied Analytics · Auckland, NZ</span>
+                <span class="text-white font-bold">Thiago Fernandes Leal</span> · Business Transformation & Applied Analytics · Auckland, NZ
             </div>
             <div class="flex gap-6">
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">LinkedIn</a>
@@ -1285,108 +1279,11 @@ COMMIT;</code></pre>
     </template>
 
     <!-- =====================================================================
-         BILINGUAL ENGINE (EN DEFAULT / PT), METADATA, RENDERER & SIMULATOR
+         METADATA INDEX, CREDENTIAL DRAWER, RENDERER & MARKOWITZ SIMULATOR
          ===================================================================== -->
     <script>
-        let currentLang = 'en';
         let currentFilter = 'all';
         let activeCredKey = null;
-        let currentOpenArticleId = null;
-
-        const UI_TEXT = {
-            en: {
-                page_title: "Thiago Leal | Business Transformation & Applied Analytics",
-                nav_location: "Auckland, New Zealand",
-                nav_projects: "Projects (8)",
-                nav_pillars: "How I Work",
-                hero_kicker: "Business Transformation · Applied Analytics · Auckland, NZ",
-                hero_title: "I turn messy operational problems into simple, data-driven systems.",
-                hero_bio: `Hi, I'm <strong class="text-white">Thiago Leal</strong>. Over the past 20 years, I've led businesses and transformation projects in Brazil, including scaling an EdTech company into <strong class="text-white">200+ public schools</strong>. Today I'm in Auckland finishing my Master's in Business Analytics, using Python, SQL, Power BI, and practical AI to help companies make faster, clearer decisions.`,
-                cred_prompt: "Background & toolkit (click any item to see details):",
-                cred_btn_mbi: "MBI Business Analytics (Yoobee, NZ)",
-                cred_btn_mba: "MBA Finance & Management (USP)",
-                cred_btn_neuro: "Neuroeconomics & NLP Practitioner",
-                cred_btn_gov: "GWU / FGV Governance",
-                cred_subjects_label: "Core Subjects & Focus Areas:",
-                hero_cta_primary: "Explore Projects & Case Studies ↓",
-                hero_cta_secondary: "Connect on LinkedIn",
-                projects_title: "Projects, Case Studies & Writing",
-                projects_subtitle: "Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.",
-                filter_all: "All (8)",
-                filter_behavioural: "Decision Science (3)",
-                filter_governance: "Finance & Controls (3)",
-                filter_nz: "NZ Case Studies (2)",
-                featured_badge: "Featured",
-                pillars_kicker: "How I Work",
-                pillars_title: "Connecting Business Reality with Data & Tech",
-                p1_title: "Practical Choice Design",
-                p1_desc: "Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.",
-                p2_title: "Human & AI Decisions",
-                p2_desc: "Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.",
-                p3_title: "Finance & Guardrails",
-                p3_desc: "Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.",
-                p4_title: "NZ Systems & Privacy",
-                p4_desc: "Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.",
-                reader_back: "← Back to All Projects",
-                reader_footer_title: "Discuss this project or explore code implementations",
-                reader_footer_sub: "Connect on LinkedIn or view Python/SQL repositories on GitHub.",
-                reader_btn_linkedin: "Connect on LinkedIn",
-                reader_btn_github: "View GitHub",
-                reader_pt_notice: "",
-                footer_role: "Business Transformation & Applied Analytics · Auckland, NZ",
-                sim_conservative: "Profile: Conservative (Min Variance)",
-                sim_balanced: "Profile: Balanced Efficient Frontier",
-                sim_aggressive: "Profile: Aggressive (Max Sharpe)",
-                sim_risk_vs_index: "Risk vs. Index",
-                sim_alpha_day: "Alpha/Day"
-            },
-            pt: {
-                page_title: "Thiago Leal | Transformação de Negócios & Analytics Aplicado",
-                nav_location: "Auckland, Nova Zelândia",
-                nav_projects: "Projetos (8)",
-                nav_pillars: "Como Trabalho",
-                hero_kicker: "Transformação de Negócios · Analytics Aplicado · Auckland, NZ",
-                hero_title: "Transformo problemas operacionais complexos em sistemas simples e orientados a dados.",
-                hero_bio: `Olá, sou <strong class="text-white">Thiago Leal</strong>. Nos últimos 20 anos, liderei empresas e projetos de transformação no Brasil, incluindo a expansão de uma EdTech para <strong class="text-white">mais de 200 escolas públicas</strong>. Hoje estou em Auckland concluindo meu Mestrado em Business Analytics, usando Python, SQL, Power BI e IA prática para ajudar empresas a tomarem decisões mais rápidas e claras.`,
-                cred_prompt: "Formação e ferramentas (clique em qualquer item para ver detalhes):",
-                cred_btn_mbi: "Mestrado Business Analytics (Yoobee, NZ)",
-                cred_btn_mba: "MBA Finanças e Gestão (USP)",
-                cred_btn_neuro: "Neuroeconomia & Master em PNL",
-                cred_btn_gov: "Governança GWU / FGV",
-                cred_subjects_label: "Principais Disciplinas e Áreas de Foco:",
-                hero_cta_primary: "Explorar Projetos e Estudos ↓",
-                hero_cta_secondary: "Conectar no LinkedIn",
-                projects_title: "Projetos, Estudos de Caso e Artigos",
-                projects_subtitle: "Análises práticas, simuladores interativos, protótipos e códigos em Python/SQL da minha atuação e pesquisa de pós-graduação.",
-                filter_all: "Todos (8)",
-                filter_behavioural: "Ciência da Decisão (3)",
-                filter_governance: "Finanças e Controles (3)",
-                filter_nz: "Casos da NZ (2)",
-                featured_badge: "Destaque",
-                pillars_kicker: "Como Trabalho",
-                pillars_title: "Conectando Realidade de Negócios com Dados e Tecnologia",
-                p1_title: "Design Prático de Escolhas",
-                p1_desc: "Configurando padrões, interfaces e fluxos para que a opção mais fácil para o usuário seja também a mais correta.",
-                p2_title: "Decisões Humanas e IA",
-                p2_desc: "Usando economia comportamental e PNL para identificar pontos cegos cognitivos e evitar que ferramentas de IA apenas confirmem nossos vieses.",
-                p3_title: "Finanças e Controles",
-                p3_desc: "Combinando disciplina financeira com validações simples em Python e SQL para que processos automatizados não gerem perdas ou falhas de auditoria.",
-                p4_title: "Sistemas e Privacidade na NZ",
-                p4_desc: "Aplicando lições da escala em mais de 200 escolas para estruturar bancos de dados limpos e alinhados ao Privacy Act 2020 da Nova Zelândia.",
-                reader_back: "← Voltar para Todos os Projetos",
-                reader_footer_title: "Discuta este projeto ou explore o código",
-                reader_footer_sub: "Conecte-se no LinkedIn ou veja os repositórios Python/SQL no GitHub.",
-                reader_btn_linkedin: "Conectar no LinkedIn",
-                reader_btn_github: "Ver GitHub",
-                reader_pt_notice: "Nota: O conteúdo técnico completo deste estudo de caso, códigos e referências estão publicados originalmente em inglês para o mercado internacional.",
-                footer_role: "Transformação de Negócios & Analytics Aplicado · Auckland, NZ",
-                sim_conservative: "Perfil: Conservador (Mínima Variância)",
-                sim_balanced: "Perfil: Fronteira Eficiente Balanceada",
-                sim_aggressive: "Perfil: Agressivo (Máximo Sharpe)",
-                sim_risk_vs_index: "Risco vs. Índice",
-                sim_alpha_day: "Alfa/Dia"
-            }
-        };
 
         const ARTICLES = [
             {
@@ -1394,317 +1291,198 @@ COMMIT;</code></pre>
                 category: "governance",
                 featured: true,
                 badgeStyle: "bg-amber-50 text-amber-800",
-                en: {
-                    tag: "Quantitative Finance · USP MBA Thesis",
-                    readTime: "Live Simulator",
-                    date: "USP MBA Finance",
-                    title: "My USP Finance Thesis: Building a Live Portfolio Risk Simulator (B3 IBrX50)",
-                    summary: "An interactive Markowitz Efficient Frontier tool built from my MBA thesis (graded 9/10), testing how correlation filtering reduces daily equity volatility compared to the market index.",
-                    ctaLabel: "Open Live Simulator",
-                    diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
-                },
-                pt: {
-                    tag: "Finanças Quantitativas · Tese MBA USP",
-                    readTime: "Simulador ao Vivo",
-                    date: "MBA Finanças USP",
-                    title: "Minha Tese na USP: Construindo um Simulador Interativo de Risco de Portfólio (IBrX50)",
-                    summary: "Ferramenta interativa da Fronteira Eficiente de Markowitz baseada na minha tese de MBA (nota 9/10), testando como o filtro de correlação reduz a volatilidade diária frente ao índice.",
-                    ctaLabel: "Abrir Simulador Interativo",
-                    diagramTitle: "Figura 6: Pipeline de Filtro de Correlação e Fronteira Eficiente de Markowitz"
-                }
+                tag: "Quantitative Finance · USP MBA Thesis",
+                readTime: "Live Simulator",
+                date: "USP MBA Finance",
+                title: "My USP Finance Thesis: Building a Live Portfolio Risk Simulator (B3 IBrX50)",
+                summary: "An interactive Markowitz Efficient Frontier tool built from my MBA thesis (graded 9/10), testing how correlation filtering reduces daily equity volatility compared to the market index.",
+                ctaLabel: "Open Live Simulator",
+                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
             },
             {
                 id: "schoolbridge-system-architecture",
                 category: "nz-case",
                 featured: true,
                 badgeStyle: "bg-purple-50 text-purple-700",
-                en: {
-                    tag: "Systems & SQL · NZ Case Study",
-                    readTime: "Live Prototype",
-                    date: "November 2026",
-                    title: "Building a Privacy-First School Donation Portal with SQL Row Locking",
-                    summary: "How I translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 rules into a 3NF MySQL schema, concurrency-safe shift bookings, and a working bilingual prototype.",
-                    ctaLabel: "View Prototype & Architecture",
-                    diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
-                },
-                pt: {
-                    tag: "Sistemas e SQL · Caso na NZ",
-                    readTime: "Protótipo ao Vivo",
-                    date: "Novembro 2026",
-                    title: "Portal Escolar de Doações com Foco em Privacidade e Controle de Concorrência SQL",
-                    summary: "Como traduzi valores Māori (Koha e Kaitiakitanga) e o NZ Privacy Act 2020 em um esquema MySQL 3FN, reserva segura contra concorrência e um protótipo bilíngue funcional.",
-                    ctaLabel: "Ver Protótipo e Arquitetura",
-                    diagramTitle: "Figura 8: Sequência de Reserva Segura contra Concorrência e Notificação Assíncrona"
-                }
+                tag: "Systems & SQL · NZ Case Study",
+                readTime: "Live Prototype",
+                date: "November 2026",
+                title: "Building a Privacy-First School Donation Portal with SQL Row Locking",
+                summary: "How I translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 rules into a 3NF MySQL schema, concurrency-safe shift bookings, and a working bilingual prototype.",
+                ctaLabel: "View Prototype & Architecture",
+                diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
             },
             {
                 id: "autonomy-paradox",
                 category: "governance",
                 badgeStyle: "bg-emerald-50 text-emerald-700",
-                en: {
-                    tag: "Enterprise AI · Financial Controls",
-                    readTime: "Code & Write-up",
-                    date: "December 2026",
-                    title: "Why Enterprise AI Projects Get Rolled Back (and How Simple Python/SQL Checks Prevent It)",
-                    summary: "A practical look at why 97% LLM accuracy isn't enough for accounts payable, paired with a deterministic Python/MySQL validation gate that catches GST errors and duplicate invoices.",
-                    ctaLabel: "Read Write-up & Code",
-                    diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
-                },
-                pt: {
-                    tag: "IA Corporativa · Controles Financeiros",
-                    readTime: "Código e Análise",
-                    date: "Dezembro 2026",
-                    title: "Por que Projetos de IA Corporativa São Cancelados (e Como Checagens em Python/SQL Evitam Isso)",
-                    summary: "Uma visão prática de por que 97% de precisão em LLMs não basta para contas a pagar, com uma camada determinística em Python/MySQL que bloqueia duplicidades e erros fiscais.",
-                    ctaLabel: "Ler Análise e Código",
-                    diagramTitle: "Figura 5: Fluxo de Autonomia Controlada para IA Financeira e Operacional"
-                }
+                tag: "Enterprise AI · Financial Controls",
+                readTime: "Code & Write-up",
+                date: "December 2026",
+                title: "Why Enterprise AI Projects Get Rolled Back (and How Simple Python/SQL Checks Prevent It)",
+                summary: "A practical look at why 97% LLM accuracy isn't enough for accounts payable, paired with a deterministic Python/MySQL validation gate that catches GST errors and duplicate invoices.",
+                ctaLabel: "Read Write-up & Code",
+                diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
             },
             {
                 id: "nz-sisp-sovereignty",
                 category: "nz-case",
                 badgeStyle: "bg-indigo-50 text-indigo-700",
-                en: {
-                    tag: "Strategic IS · New Zealand",
-                    readTime: "Case Study",
-                    date: "November 2026",
-                    title: "Connecting Siloed Student Data in NZ Tertiary Education",
-                    summary: "Drawing on 7+ years scaling EdTech across 200+ schools to audit the 'MyPath' student support case under NZ Privacy Act 2020, ISO 31000 risk, and Māori Data Sovereignty.",
-                    ctaLabel: "Read Case Study",
-                    diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
-                },
-                pt: {
-                    tag: "SI Estratégico · Nova Zelândia",
-                    readTime: "Estudo de Caso",
-                    date: "Novembro 2026",
-                    title: "Integrando Dados Fragmentados de Alunos no Ensino Superior da Nova Zelândia",
-                    summary: "Aplicando 7+ anos escalando EdTech em 200+ escolas para auditar o caso 'MyPath' sob o Privacy Act 2020, gestão de riscos ISO 31000 e Soberania de Dados Māori.",
-                    ctaLabel: "Ler Estudo de Caso",
-                    diagramTitle: "Figura 7: Esquema Relacional Normalizado e Arquitetura de Modernização via API"
-                }
+                tag: "Strategic IS · New Zealand",
+                readTime: "Case Study",
+                date: "November 2026",
+                title: "Connecting Siloed Student Data in NZ Tertiary Education",
+                summary: "Drawing on 7+ years scaling EdTech across 200+ schools to audit the 'MyPath' student support case under NZ Privacy Act 2020, ISO 31000 risk, and Māori Data Sovereignty.",
+                ctaLabel: "Read Case Study",
+                diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
             },
             {
                 id: "system-1-ai",
                 category: "behavioural",
                 badgeStyle: "bg-amber-50 text-amber-700",
-                en: {
-                    tag: "Decision Science · AI Workflows",
-                    readTime: "8 min read",
-                    date: "December 2026",
-                    title: "Why Most AI Prompts Give Biased Answers (and How to Stress-Test Them)",
-                    summary: "How casual prompting triggers confirmation bias and AI sycophancy in business strategy, plus a Python/Pydantic setup that forces an adversarial red-team review.",
-                    ctaLabel: "Read Write-up & Code",
-                    diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
-                },
-                pt: {
-                    tag: "Ciência da Decisão · Fluxos de IA",
-                    readTime: "8 min de leitura",
-                    date: "Dezembro 2026",
-                    title: "Por que a Maioria dos Prompts de IA Gera Respostas Enviesadas (e Como Testá-los)",
-                    summary: "Como prompts informais amplificam o viés de confirmação e a bajulação algorítmica na estratégia, mais uma arquitetura em Python/Pydantic para revisão crítica automatizada.",
-                    ctaLabel: "Ler Análise e Código",
-                    diagramTitle: "Figura 2: Enquadramento Cognitivo e Arquitetura Multiagente de Red-Teaming"
-                }
+                tag: "Decision Science · AI Workflows",
+                readTime: "8 min read",
+                date: "December 2026",
+                title: "Why Most AI Prompts Give Biased Answers (and How to Stress-Test Them)",
+                summary: "How casual prompting triggers confirmation bias and AI sycophancy in business strategy, plus a Python/Pydantic setup that forces an adversarial red-team review.",
+                ctaLabel: "Read Write-up & Code",
+                diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
             },
             {
                 id: "digital-choice-architecture-nudge",
                 category: "behavioural",
                 badgeStyle: "bg-sky-50 text-sky-700",
-                en: {
-                    tag: "Behavioural Design · Nudge",
-                    readTime: "9 min read",
-                    date: "December 2026",
-                    title: "Nudges vs. Sludge: How to Design Fairer Defaults in Apps and AI",
-                    summary: "Translating Thaler and Sunstein's NUDGES framework into practical UI defaults, transparent pricing, and Python guardrails for high-stakes AI recommendations.",
-                    ctaLabel: "Read Write-up & Code",
-                    diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
-                },
-                pt: {
-                    tag: "Design Comportamental · Nudge",
-                    readTime: "9 min de leitura",
-                    date: "Dezembro 2026",
-                    title: "Nudges vs. Sludge: Como Projetar Padrões Mais Justos em Aplicativos e IA",
-                    summary: "Traduzindo o framework NUDGES de Thaler e Sunstein em padrões práticos de interface, precificação transparente e guardrails em Python para recomendações de IA.",
-                    ctaLabel: "Ler Análise e Código",
-                    diagramTitle: "Figura 1: Governança de Arquitetura de Escolhas em Produtos Digitais"
-                }
+                tag: "Behavioural Design · Nudge",
+                readTime: "9 min read",
+                date: "December 2026",
+                title: "Nudges vs. Sludge: How to Design Fairer Defaults in Apps and AI",
+                summary: "Translating Thaler and Sunstein's NUDGES framework into practical UI defaults, transparent pricing, and Python guardrails for high-stakes AI recommendations.",
+                ctaLabel: "Read Write-up & Code",
+                diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
             },
             {
                 id: "ai-elearning-cognitive-load",
                 category: "behavioural",
                 badgeStyle: "bg-rose-50 text-rose-700",
-                en: {
-                    tag: "EdTech & XAI · Research",
-                    readTime: "Research Framework",
-                    date: "December 2026",
-                    title: "When Adaptive Learning AI Penalises Multilingual Students",
-                    summary: "A mixed-methods evaluation (NASA-TLX, SUS, and Talanoa interviews) showing how adaptive platforms mistake second-language translation time for poor comprehension.",
-                    ctaLabel: "Read Research Framework",
-                    diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
-                },
-                pt: {
-                    tag: "EdTech & XAI · Pesquisa",
-                    readTime: "Modelo de Pesquisa",
-                    date: "Dezembro 2026",
-                    title: "Quando a IA de Ensino Adaptativo Penaliza Estudantes Multilíngues",
-                    summary: "Uma avaliação de métodos mistos (NASA-TLX, SUS e entrevistas Talanoa) mostrando como plataformas adaptativas confundem tempo de tradução com falta de compreensão.",
-                    ctaLabel: "Ler Modelo de Pesquisa",
-                    diagramTitle: "Figura 3: Arquitetura de Avaliação Sequencial Explicativa de Métodos Mistos"
-                }
+                tag: "EdTech & XAI · Research",
+                readTime: "Research Framework",
+                date: "December 2026",
+                title: "When Adaptive Learning AI Penalises Multilingual Students",
+                summary: "A mixed-methods evaluation (NASA-TLX, SUS, and Talanoa interviews) showing how adaptive platforms mistake second-language translation time for poor comprehension.",
+                ctaLabel: "Read Research Framework",
+                diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
             },
             {
                 id: "gwu-internal-control-governance",
                 category: "governance",
                 badgeStyle: "bg-teal-50 text-teal-800",
-                en: {
-                    tag: "Governance · GWU / FGV Capstone",
-                    readTime: "Capstone Summary",
-                    date: "GWU / CAF / FGV Capstone",
-                    title: "Why Compliance Laws Fail Without Stakeholder Buy-In",
-                    summary: "Adapted from my GWU/CAF/FGV capstone on public-sector internal controls—pairing Three Lines of Defense with stakeholder diagnostics, OKRs, and ERP workflows.",
-                    ctaLabel: "Read Capstone Summary",
-                    diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
-                },
-                pt: {
-                    tag: "Governança · Capstone GWU / FGV",
-                    readTime: "Resumo do Capstone",
-                    date: "Capstone GWU / CAF / FGV",
-                    title: "Por que Leis de Compliance Falham Sem Engajamento dos Stakeholders",
-                    summary: "Adaptado do meu capstone na GWU/CAF/FGV sobre controles internos no setor público, unindo Três Linhas de Defesa, diagnóstico de stakeholders, OKRs e fluxos de ERP.",
-                    ctaLabel: "Ler Resumo do Capstone",
-                    diagramTitle: "Figura 4: Três Linhas de Defesa e Arquitetura de Governança Alinhada"
-                }
+                tag: "Governance · GWU / FGV Capstone",
+                readTime: "Capstone Summary",
+                date: "GWU / CAF / FGV Capstone",
+                title: "Why Compliance Laws Fail Without Stakeholder Buy-In",
+                summary: "Adapted from my GWU/CAF/FGV capstone on public-sector internal controls—pairing Three Lines of Defense with stakeholder diagnostics, OKRs, and ERP workflows.",
+                ctaLabel: "Read Capstone Summary",
+                diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
             }
         ];
 
         const CREDENTIALS_INFO = {
             mbi: {
+                subtitle: "Postgraduate Specialization · Yoobee Colleges, Auckland NZ",
+                title: "Master of Business Informatics (MBI) — Business Analytics",
+                desc: "Integrates technical data engineering with enterprise strategy and Aotearoa regulatory governance to turn raw institutional data into strategic advantage.",
+                compounds: [
+                    "Data Analytics & Predictive Modeling",
+                    "Business Intelligence (BI)",
+                    "Business Strategy & Transformation",
+                    "Strategic IS Planning (SISP)",
+                    "Systems Analysis & 3NF Databases",
+                    "NZ Privacy Act 2020 & Māori Data Sovereignty",
+                    "Applied Research Methodology"
+                ],
                 articleId: "nz-sisp-sovereignty",
+                actionLabel: "Read NZ Strategic IS & Data Sovereignty Case Study →",
                 extUrl: "https://www.yoobee.ac.nz/courses/technology/business-analytics",
-                en: {
-                    subtitle: "Postgraduate Specialization · Yoobee Colleges, Auckland NZ",
-                    title: "Master of Business Informatics (MBI) — Business Analytics",
-                    desc: "Integrates technical data engineering with enterprise strategy and Aotearoa regulatory governance to turn raw institutional data into strategic advantage.",
-                    compounds: ["Data Analytics & Predictive Modeling", "Business Intelligence (BI)", "Business Strategy & Transformation", "Strategic IS Planning (SISP)", "Systems Analysis & 3NF Databases", "NZ Privacy Act 2020 & Māori Data Sovereignty", "Applied Research Methodology"],
-                    actionLabel: "Read NZ Strategic IS & Data Sovereignty Case Study →",
-                    extLabel: "Programme Overview (Yoobee NZ) ↗"
-                },
-                pt: {
-                    subtitle: "Especialização de Pós-Graduação · Yoobee Colleges, Auckland NZ",
-                    title: "Master of Business Informatics (MBI) — Business Analytics",
-                    desc: "Integra engenharia de dados com estratégia corporativa e governança regulatória da Nova Zelândia para transformar dados brutos em vantagem estratégica.",
-                    compounds: ["Análise de Dados e Modelagem Preditiva", "Business Intelligence (BI)", "Estratégia e Transformação de Negócios", "Planejamento Estratégico de SI", "Análise de Sistemas e Bancos 3FN", "NZ Privacy Act 2020 e Soberania de Dados", "Metodologia de Pesquisa Aplicada"],
-                    actionLabel: "Ler Estudo de Caso de SI na Nova Zelândia →",
-                    extLabel: "Detalhes do Programa (Yoobee NZ) ↗"
-                }
+                extLabel: "Programme Overview (Yoobee NZ) ↗"
             },
             mba: {
+                subtitle: "Completed Master's Degree · University of São Paulo (USP)",
+                title: "MBA in Finance & Management",
+                desc: "Rigorous quantitative finance and executive management program focused on capital allocation, risk-adjusted returns, and corporate value creation (thesis graded 9.0/10).",
+                compounds: [
+                    "Corporate Finance & Valuation",
+                    "Capital Markets & Portfolio Optimization",
+                    "Managerial Accounting & Margin Control",
+                    "Financial Risk & Derivatives",
+                    "Macroeconomics & Fixed Income",
+                    "Strategic Management & Capital Budgeting"
+                ],
                 articleId: "markowitz-quantitative-allocation",
-                en: {
-                    subtitle: "Completed Master's Degree · University of São Paulo (USP)",
-                    title: "MBA in Finance & Management",
-                    desc: "Rigorous quantitative finance and executive management program focused on capital allocation, risk-adjusted returns, and corporate value creation (thesis graded 9.0/10).",
-                    compounds: ["Corporate Finance & Valuation", "Capital Markets & Portfolio Optimization", "Managerial Accounting & Margin Control", "Financial Risk & Derivatives", "Macroeconomics & Fixed Income", "Strategic Management & Capital Budgeting"],
-                    actionLabel: "Open Live Markowitz Efficient Frontier Simulator →"
-                },
-                pt: {
-                    subtitle: "Pós-Graduação Concluída · Universidade de São Paulo (USP)",
-                    title: "MBA em Finanças e Gestão",
-                    desc: "Programa rigoroso de finanças quantitativas e gestão executiva focado em alocação de capital, retorno ajustado ao risco e geração de valor (tese nota 9,0/10).",
-                    compounds: ["Finanças Corporativas e Valuation", "Mercado de Capitais e Otimização de Carteiras", "Contabilidade Gerencial e Margens", "Risco Financeiro e Derivativos", "Macroeconomia e Renda Fixa", "Gestão Estratégica e Orçamento de Capital"],
-                    actionLabel: "Abrir Simulador da Fronteira Eficiente de Markowitz →"
-                }
+                actionLabel: "Open Live Markowitz Efficient Frontier Simulator →"
             },
             neuro: {
+                subtitle: "Behavioral Science & Master Practitioner Certification",
+                title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
+                desc: "Bridges empirical decision neuroscience with precision communication frameworks to reduce cognitive blind spots in user interfaces, leadership, and AI prompting.",
+                compounds: [
+                    "Dual-Process Cognition (System 1 / System 2)",
+                    "Choice Architecture & Nudges",
+                    "Cognitive Biases & Heuristics",
+                    "Precision Linguistic Framing (Meta-Model)",
+                    "Perceptual Positions & Stakeholder Alignment",
+                    "Human-AI Epistemic Calibration"
+                ],
                 articleId: "system-1-ai",
-                en: {
-                    subtitle: "Behavioral Science & Master Practitioner Certification",
-                    title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
-                    desc: "Bridges empirical decision neuroscience with precision communication frameworks to reduce cognitive blind spots in user interfaces, leadership, and AI prompting.",
-                    compounds: ["Dual-Process Cognition (System 1 / System 2)", "Choice Architecture & Nudges", "Cognitive Biases & Heuristics", "Precision Linguistic Framing (Meta-Model)", "Perceptual Positions & Stakeholder Alignment", "Human-AI Epistemic Calibration"],
-                    actionLabel: "Read AI Prompting & Red-Teaming Write-up →"
-                },
-                pt: {
-                    subtitle: "Ciência Comportamental e Certificação Master Practitioner",
-                    title: "Neuroeconomia & Programação Neurolinguística (PNL)",
-                    desc: "Conecta neurociência da decisão com comunicação de precisão para reduzir pontos cegos cognitivos em interfaces, liderança e uso estratégico de IA.",
-                    compounds: ["Cognição Dual (Sistema 1 / Sistema 2)", "Arquitetura de Escolhas e Nudges", "Vieses Cognitivos e Heurísticas", "Enquadramento Linguístico (Metamodelo)", "Alinhamento de Stakeholders", "Calibração Humano-IA"],
-                    actionLabel: "Ler Análise sobre Vieses e Red-Teaming em IA →"
-                }
+                actionLabel: "Read AI Prompting & Red-Teaming Write-up →"
             },
             gov: {
+                subtitle: "GWU · CAF · FGV Executive Capstone (2016)",
+                title: "Governance, Internal Controls & Public-Sector Compliance",
+                desc: "Capstone research on Critical Success Factors for implementing Internal Control systems in Public Administration—bridging statutory compliance with stakeholder diagnostics and human-centered change management (thesis graded A).",
+                compounds: [
+                    "Three Lines of Defense & Internal Control",
+                    "Stakeholder Power/Threat Matrix",
+                    "Fiscal Responsibility & Anti-Corruption",
+                    "NLP & Coaching for Change Adoption",
+                    "OKR Goal Transparency & ERP / LMS",
+                    "Public Accountability & Openness"
+                ],
                 articleId: "gwu-internal-control-governance",
-                en: {
-                    subtitle: "GWU · CAF · FGV Executive Capstone (2016)",
-                    title: "Governance, Internal Controls & Public-Sector Compliance",
-                    desc: "Capstone research on Critical Success Factors for implementing Internal Control systems in Public Administration—bridging statutory compliance with stakeholder diagnostics and human-centered change management (thesis graded A).",
-                    compounds: ["Three Lines of Defense & Internal Control", "Stakeholder Power/Threat Matrix", "Fiscal Responsibility & Anti-Corruption", "NLP & Coaching for Change Adoption", "OKR Goal Transparency & ERP / LMS", "Public Accountability & Openness"],
-                    actionLabel: "Read GWU / CAF / FGV Governance Summary →"
-                },
-                pt: {
-                    subtitle: "Capstone Executivo GWU · CAF · FGV (2016)",
-                    title: "Governança, Controles Internos e Compliance Público",
-                    desc: "Pesquisa sobre Fatores Críticos de Sucesso na implementação de Controle Interno na Administração Pública, integrando compliance legal, diagnóstico de stakeholders e gestão de mudanças (nota A).",
-                    compounds: ["Três Linhas de Defesa e Controle Interno", "Matriz de Stakeholders (Atores Ambíguos)", "Responsabilidade Fiscal e Anticorrupção", "PNL e Coaching para Adoção de Mudanças", "Transparência via OKRs e ERP / LMS", "Accountability e Publicidade"],
-                    actionLabel: "Ler Resumo de Governança GWU / CAF / FGV →"
-                }
+                actionLabel: "Read GWU / CAF / FGV Governance Summary →"
             },
             stack: {
+                subtitle: "Applied Data Engineering, BI & Econometrics",
+                title: "Technical Analytics & Statistical Stack",
+                desc: "End-to-end production toolkit connecting econometric modeling, relational database integrity, deterministic Python guardrails, and executive Power BI telemetry.",
+                compounds: [
+                    "Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)",
+                    "SQL & MySQL (3NF Schema, ACID, Row Locking)",
+                    "Power BI (DAX, Star Schema, Executive KPIs)",
+                    "STATA (Econometrics & Panel Regression)",
+                    "Mermaid.js & UML Architecture"
+                ],
                 articleId: "schoolbridge-system-architecture",
-                en: {
-                    subtitle: "Applied Data Engineering, BI & Econometrics",
-                    title: "Technical Analytics & Statistical Stack",
-                    desc: "End-to-end production toolkit connecting econometric modeling, relational database integrity, deterministic Python guardrails, and executive Power BI telemetry.",
-                    compounds: ["Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)", "SQL & MySQL (3NF Schema, ACID, Row Locking)", "Power BI (DAX, Star Schema, Executive KPIs)", "STATA (Econometrics & Panel Regression)", "Mermaid.js & UML Architecture"],
-                    actionLabel: "Inspect 3NF SQL & Concurrency Architecture →"
-                },
-                pt: {
-                    subtitle: "Engenharia de Dados Aplicada, BI e Econometria",
-                    title: "Stack Técnico de Analytics e Estatística",
-                    desc: "Conjunto prático de ferramentas conectando modelagem econométrica, integridade de bancos relacionais, validações em Python e dashboards executivos em Power BI.",
-                    compounds: ["Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)", "SQL e MySQL (Esquema 3FN, ACID, Row Locking)", "Power BI (DAX, Star Schema, KPIs Executivos)", "STATA (Econometria e Regressão em Painel)", "Mermaid.js e Arquitetura UML"],
-                    actionLabel: "Ver Arquitetura SQL 3FN e Concorrência →"
-                }
+                actionLabel: "Inspect 3NF SQL & Concurrency Architecture →"
             }
         };
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-            document.title = UI_TEXT[lang].page_title;
+        function toggleCredential(key, btnEl) {
+            const drawer = document.getElementById('credential-drawer');
+            const info = CREDENTIALS_INFO[key];
+            if (!drawer || !info) return;
 
-            const btnEn = document.getElementById('lang-btn-en');
-            const btnPt = document.getElementById('lang-btn-pt');
-            if (lang === 'en') {
-                btnEn.className = "px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer";
-                btnPt.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer";
-            } else {
-                btnPt.className = "px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer";
-                btnEn.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer";
-            }
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (UI_TEXT[lang][key] !== undefined) {
-                    el.innerHTML = UI_TEXT[lang][key];
-                }
+            document.querySelectorAll('.cred-btn').forEach(b => {
+                b.classList.remove('ring-2', 'ring-amber-400', 'bg-white/20');
             });
 
-            renderCards(currentFilter);
-
-            if (activeCredKey) {
-                populateCredentialDrawer(activeCredKey);
+            if (activeCredKey === key) {
+                drawer.classList.add('hidden');
+                activeCredKey = null;
+                return;
             }
 
-            if (currentOpenArticleId) {
-                openArticle(currentOpenArticleId, false);
-            }
-        }
-
-        function populateCredentialDrawer(key) {
-            const base = CREDENTIALS_INFO[key];
-            if (!base) return;
-            const info = base[currentLang];
+            activeCredKey = key;
+            btnEl.classList.add('ring-2', 'ring-amber-400', 'bg-white/20');
 
             document.getElementById('cred-subtitle').textContent = info.subtitle;
             document.getElementById('cred-title').textContent = info.title;
@@ -1721,36 +1499,18 @@ COMMIT;</code></pre>
             actionBtn.textContent = info.actionLabel;
             actionBtn.onclick = () => {
                 closeCredential();
-                openArticle(base.articleId);
+                openArticle(info.articleId);
             };
 
             const extLink = document.getElementById('cred-ext-link');
-            if (base.extUrl) {
-                extLink.href = base.extUrl;
+            if (info.extUrl) {
+                extLink.href = info.extUrl;
                 extLink.textContent = info.extLabel;
                 extLink.classList.remove('hidden');
             } else {
                 extLink.classList.add('hidden');
             }
-        }
 
-        function toggleCredential(key, btnEl) {
-            const drawer = document.getElementById('credential-drawer');
-            if (!drawer || !CREDENTIALS_INFO[key]) return;
-
-            document.querySelectorAll('.cred-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-amber-400', 'bg-white/20');
-            });
-
-            if (activeCredKey === key) {
-                drawer.classList.add('hidden');
-                activeCredKey = null;
-                return;
-            }
-
-            activeCredKey = key;
-            btnEl.classList.add('ring-2', 'ring-amber-400', 'bg-white/20');
-            populateCredentialDrawer(key);
             drawer.classList.remove('hidden');
         }
 
@@ -1768,30 +1528,26 @@ COMMIT;</code></pre>
             const grid = document.getElementById('articles-grid');
             if (!grid) return;
             const filtered = filter === 'all' ? ARTICLES : ARTICLES.filter(a => a.category === filter);
-            const featuredLabel = UI_TEXT[currentLang].featured_badge;
 
-            grid.innerHTML = filtered.map(article => {
-                const t = article[currentLang];
-                return `
+            grid.innerHTML = filtered.map(article => `
                 <div onclick="openArticle('${article.id}')" class="bg-white rounded-2xl border ${article.featured ? 'border-amber-300/80 ring-1 ring-amber-200/60' : 'border-slate-200/90'} p-6 flex flex-col justify-between cursor-pointer card-hover">
                     <div>
                         <div class="flex items-center justify-between gap-2 text-xs font-bold mb-3">
                             <div class="flex items-center gap-2 flex-wrap">
-                                ${article.featured ? `<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] uppercase tracking-wider">${featuredLabel}</span>` : ''}
-                                <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${t.tag}</span>
+                                ${article.featured ? '<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] uppercase tracking-wider">Featured</span>' : ''}
+                                <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${article.tag}</span>
                             </div>
-                            <span class="text-slate-400 font-medium shrink-0">${t.readTime}</span>
+                            <span class="text-slate-400 font-medium shrink-0">${article.readTime}</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${t.title}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-6">${t.summary}</p>
+                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${article.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">${article.summary}</p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-900">
-                        <span>${t.ctaLabel}</span>
+                        <span>${article.ctaLabel}</span>
                         <span class="text-amber-600">→</span>
                     </div>
                 </div>
-                `;
-            }).join('');
+            `).join('');
         }
 
         function filterArticles(category, clickedBtn) {
@@ -1806,17 +1562,10 @@ COMMIT;</code></pre>
             renderCards(category);
         }
 
-        async function openArticle(id, shouldScroll = true) {
+        async function openArticle(id) {
             const article = ARTICLES.find(a => a.id === id);
             const tpl = document.getElementById(`tpl-${id}`);
             if (!article || !tpl) return;
-
-            const prevSliderEl = document.getElementById('markowitz-slider');
-            const prevSliderVal = prevSliderEl ? Number(prevSliderEl.value) : 25;
-
-            currentOpenArticleId = id;
-            const t = article[currentLang];
-            const ui = UI_TEXT[currentLang];
 
             const clone = tpl.content.cloneNode(true);
             const mermaidEl = clone.querySelector('.mermaid-source');
@@ -1829,26 +1578,19 @@ COMMIT;</code></pre>
             const readerView = document.getElementById('reader-view');
             const readerContent = document.getElementById('reader-content');
 
-            const ptNoticeHtml = currentLang === 'pt' ? `
-                <div class="mb-6 px-4 py-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 font-sans">
-                    ${ui.reader_pt_notice}
-                </div>
-            ` : '';
-
             readerContent.innerHTML = `
-                ${ptNoticeHtml}
                 <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-amber-600 mb-3">
-                    <span>${t.tag}</span>
+                    <span>${article.tag}</span>
                     <span>•</span>
-                    <span class="text-slate-400">${t.date}</span>
+                    <span class="text-slate-400">${article.date}</span>
                     <span>•</span>
-                    <span class="text-slate-400">${t.readTime}</span>
+                    <span class="text-slate-400">${article.readTime}</span>
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">${t.title}</h1>
-                <p class="text-lg text-slate-500 leading-relaxed pb-8 mb-8 border-b border-slate-100">${t.summary}</p>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">${article.title}</h1>
+                <p class="text-lg text-slate-500 leading-relaxed pb-8 mb-8 border-b border-slate-100">${article.summary}</p>
 
                 <div class="my-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">${t.diagramTitle}</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">${article.diagramTitle}</p>
                     <div class="mermaid flex justify-center overflow-x-auto">${mermaidCode}</div>
                 </div>
 
@@ -1858,27 +1600,25 @@ COMMIT;</code></pre>
 
                 <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
                     <div>
-                        <p class="text-sm font-bold text-slate-900">${ui.reader_footer_title}</p>
-                        <p class="text-xs text-slate-500">${ui.reader_footer_sub}</p>
+                        <p class="text-sm font-bold text-slate-900">Discuss this project or explore code implementations</p>
+                        <p class="text-xs text-slate-500">Connect on LinkedIn or view Python/SQL repositories on GitHub.</p>
                     </div>
                     <div class="flex gap-3">
                         <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-700 transition">
-                            ${ui.reader_btn_linkedin}
+                            Connect on LinkedIn
                         </a>
                         <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-semibold rounded-lg hover:bg-slate-50 transition">
-                            ${ui.reader_btn_github}
+                            View GitHub
                         </a>
                     </div>
                 </div>
             `;
 
             readerView.classList.remove('hidden');
-            if (shouldScroll) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (id === 'markowitz-quantitative-allocation') {
-                initMarkowitzSim(shouldScroll ? 25 : prevSliderVal);
+                initMarkowitzSim(25);
             }
 
             if (window.mermaidInstance && mermaidCode) {
@@ -1891,7 +1631,6 @@ COMMIT;</code></pre>
         }
 
         function closeArticle() {
-            currentOpenArticleId = null;
             document.getElementById('reader-view').classList.add('hidden');
             document.getElementById('home-view').classList.remove('hidden');
             document.getElementById('hero-section').classList.remove('hidden');
@@ -2007,18 +1746,17 @@ COMMIT;</code></pre>
         function updateMarkowitzSim(sliderVal) {
             const alpha = Number(sliderVal) / 100;
             const pt = computeFrontierPoint(alpha);
-            const ui = UI_TEXT[currentLang];
 
             const badge = document.getElementById('sim-profile-badge');
             if (badge) {
                 if (alpha < 0.30) {
-                    badge.textContent = ui.sim_conservative;
+                    badge.textContent = "Profile: Conservative (Min Variance)";
                     badge.className = "px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start sm:self-center";
                 } else if (alpha < 0.75) {
-                    badge.textContent = ui.sim_balanced;
+                    badge.textContent = "Profile: Balanced Efficient Frontier";
                     badge.className = "px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold self-start sm:self-center";
                 } else {
-                    badge.textContent = ui.sim_aggressive;
+                    badge.textContent = "Profile: Aggressive (Max Sharpe)";
                     badge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold self-start sm:self-center";
                 }
             }
@@ -2032,8 +1770,8 @@ COMMIT;</code></pre>
             const volDiff = (((pt.x - 1.843) / 1.843) * 100).toFixed(1);
             if (benchEl) {
                 benchEl.textContent = volDiff <= 0
-                    ? `${volDiff}% ${ui.sim_risk_vs_index}`
-                    : `+${(pt.y - 0.021).toFixed(3)}% ${ui.sim_alpha_day}`;
+                    ? `${volDiff}% Risk vs. Index`
+                    : `+${(pt.y - 0.021).toFixed(3)}% Alpha/Day`;
             }
 
             if (markowitzChartInstance) {
@@ -2060,8 +1798,7 @@ COMMIT;</code></pre>
             }
         }
 
-        // Initial boot in English
-        setLanguage('en');
+        renderCards();
     </script>
 </body>
 </html>
