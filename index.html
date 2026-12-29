@@ -55,26 +55,24 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="hero-section" class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:24px_24px]"></div>
-        <div class="max-w-5xl mx-auto px-6 py-16 sm:py-20 relative z-10">
+  <!-- Hero Section -->
+    <header id="hero-section" class="bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-6 py-16 sm:py-20">
             <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide mb-6">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    Business Transformation & Strategy · Bridging Operations, People, Technology & Data
-                </div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">
+                    Business Transformation · Applied Analytics · Auckland, NZ
+                </p>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-6">
-                    Engineering environments and AI systems that sharpen <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">human judgment</span>.
+                    I turn messy operational problems into simple, data-driven systems.
                 </h1>
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
-                    Hi, I'm <strong>Thiago Leal</strong>. With <strong>20+ years of executive experience</strong>—including scaling an EdTech company as CEO across 200+ schools—I integrate <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>Neuroeconomics</strong>, <strong>Financial Governance</strong>, and <strong>Applied AI</strong> into auditable, data-driven architectures.
+                    Hi, I'm <strong class="text-white">Thiago Leal</strong>. Over the past 20 years, I've led businesses and transformation projects in Brazil, including scaling an EdTech company into <strong class="text-white">200+ public schools</strong>. Today I'm in Auckland finishing my Master's in Business Analytics, using Python, SQL, Power BI, and practical AI to help companies make faster, clearer decisions.
                 </p>
 
                 <!-- Interactive Credentials & Compound Subjects Buttons -->
                 <div class="mb-8">
                     <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5">
-                        Click any credential or toolkit to inspect its core disciplines & subjects:
+                        Background & toolkit (click any item to see details):
                     </p>
                     <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300" id="credential-buttons">
                         <button type="button" onclick="toggleCredential('mbi', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
@@ -100,7 +98,7 @@
                     </div>
 
                     <!-- Expandable Curriculum & Disciplines Drawer -->
-                    <div id="credential-drawer" class="hidden mt-3 p-5 rounded-xl bg-slate-900/95 border border-amber-400/35 text-xs text-slate-200 leading-relaxed shadow-xl transition-all">
+                    <div id="credential-drawer" class="hidden mt-3 p-5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 leading-relaxed shadow-xl transition-all">
                         <div class="flex justify-between items-start gap-4 mb-2">
                             <div>
                                 <span id="cred-subtitle" class="text-[10px] font-bold uppercase tracking-wider text-amber-400/90 block"></span>
@@ -110,9 +108,8 @@
                         </div>
                         <p id="cred-desc" class="text-slate-300 mb-3"></p>
                         
-                        <!-- Compound Subjects / Core Pillars Pills -->
                         <div class="mb-3.5">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Compounded By Core Subjects & Pillars:</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Core Subjects & Focus Areas:</span>
                             <div id="cred-compounds" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
@@ -124,8 +121,8 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition shadow-lg shadow-amber-500/20">
-                        Read Technical Whitepapers ↓
+                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition">
+                        Explore Projects & Case Studies ↓
                     </a>
                     <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
                         Connect on LinkedIn
@@ -142,13 +139,13 @@
         <div id="home-view">
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Technical Whitepapers & Case Studies</h2>
-                    <p class="text-sm text-slate-500">Long-form architectural analyses with live simulators, prototypes, Python/SQL code, and Mermaid diagrams.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Projects, Case Studies & Writing</h2>
+                    <p class="text-sm text-slate-500">Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
                     <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (8)</button>
-                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Choice & Cognition (3)</button>
-                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Governance & Finance (3)</button>
+                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Decision Science (3)</button>
+                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Finance & Controls (3)</button>
                     <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
                 </div>
             </div>
@@ -158,28 +155,24 @@
 
             <!-- Pillars -->
             <section id="focus" class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Executive Foundation & Analytical Pillars</h3>
-                <h2 class="text-xl font-bold text-slate-900 mb-6">Bridging Operations, People, Technology & Data</h2>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">How I Work</h3>
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Connecting Business Reality with Data & Tech</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <div class="text-lg mb-2">🧭</div>
-                        <h4 class="font-bold text-slate-900 mb-1">Choice Architecture (<em>Nudge</em>)</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Designing defaults, feedback loops, and digital environments that guide users ethically without restricting freedom.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Practical Choice Design</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <div class="text-lg mb-2">🧠</div>
-                        <h4 class="font-bold text-slate-900 mb-1">Neuroeconomics & Biases</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Applying dual-system cognition and NLP-informed communication to replace leading AI prompts with red-teaming guardrails.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Human & AI Decisions</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <div class="text-lg mb-2">📈</div>
-                        <h4 class="font-bold text-slate-900 mb-1">Governance & Financial ROI</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Pairing Three Lines of Defense governance and MBA finance rigor with deterministic Python/SQL controls to protect margins.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Finance & Guardrails</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <div class="text-lg mb-2">🇳🇿</div>
-                        <h4 class="font-bold text-slate-900 mb-1">EdTech & NZ Data Systems</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Drawing on 7+ years scaling EdTech across 200+ schools to build API-first architectures aligned with NZ Privacy Act 2020.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5">NZ Systems & Privacy</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.</p>
                     </div>
                 </div>
             </section>
@@ -188,7 +181,7 @@
         <!-- FOCUSED READER VIEW -->
         <div id="reader-view" class="hidden">
             <button onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition">
-                ← Back to All Whitepapers
+                ← Back to All Projects
             </button>
             <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-14 shadow-sm max-w-4xl mx-auto">
                 <!-- Full article renders here -->
@@ -1271,94 +1264,104 @@ COMMIT;</code></pre>
          CLEAN METADATA INDEX, CREDENTIAL COMPOUNDS, RENDERER & SIMULATOR
          ===================================================================== -->
     <script>
-        const ARTICLES = [
+        cconst ARTICLES = [
             {
-                id: "digital-choice-architecture-nudge",
-                category: "behavioural",
-                tag: "Choice Architecture · Nudge & Neuroeconomics",
-                badgeStyle: "bg-sky-50 text-sky-700",
-                readTime: "11 min read",
+                id: "markowitz-quantitative-allocation",
+                category: "governance",
+                featured: true,
+                tag: "Quantitative Finance · USP MBA Thesis",
+                badgeStyle: "bg-amber-50 text-amber-800",
+                readTime: "Live Simulator",
+                date: "USP MBA Finance",
+                title: "My USP Finance Thesis: Building a Live Portfolio Risk Simulator (B3 IBrX50)",
+                summary: "An interactive Markowitz Efficient Frontier tool built from my MBA thesis (graded 9/10), testing how correlation filtering reduces daily equity volatility compared to the market index.",
+                ctaLabel: "Open Live Simulator",
+                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+            },
+            {
+                id: "schoolbridge-system-architecture",
+                category: "nz-case",
+                featured: true,
+                tag: "Systems & SQL · NZ Case Study",
+                badgeStyle: "bg-purple-50 text-purple-700",
+                readTime: "Live Prototype",
+                date: "November 2026",
+                title: "Building a Privacy-First School Donation Portal with SQL Row Locking",
+                summary: "How I translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 rules into a 3NF MySQL schema, concurrency-safe shift bookings, and a working bilingual prototype.",
+                ctaLabel: "View Prototype & Architecture",
+                diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+            },
+            {
+                id: "autonomy-paradox",
+                category: "governance",
+                tag: "Enterprise AI · Financial Controls",
+                badgeStyle: "bg-emerald-50 text-emerald-700",
+                readTime: "Code & Write-up",
                 date: "December 2026",
-                title: "Engineering Digital Choice Architecture: Designing Ethical Nudges vs. Manipulative Sludge in Consumer Apps and AI Copilots",
-                summary: "A deep-dive architectural framework translating Thaler & Sunstein's NUDGES model and neuroeconomic decision theory into production UI defaults, recommendation engines, and Python-based AI guardrails.",
-                diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
+                title: "Why Enterprise AI Projects Get Rolled Back (and How Simple Python/SQL Checks Prevent It)",
+                summary: "A practical look at why 97% LLM accuracy isn't enough for accounts payable, paired with a deterministic Python/MySQL validation gate that catches GST errors and duplicate invoices.",
+                ctaLabel: "Read Write-up & Code",
+                diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
+            },
+            {
+                id: "nz-sisp-sovereignty",
+                category: "nz-case",
+                tag: "Strategic IS · New Zealand",
+                badgeStyle: "bg-indigo-50 text-indigo-700",
+                readTime: "Case Study",
+                date: "November 2026",
+                title: "Connecting Siloed Student Data in NZ Tertiary Education",
+                summary: "Drawing on 7+ years scaling EdTech across 200+ schools to audit the 'MyPath' student support case under NZ Privacy Act 2020, ISO 31000 risk, and Māori Data Sovereignty.",
+                ctaLabel: "Read Case Study",
+                diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
             },
             {
                 id: "system-1-ai",
                 category: "behavioural",
-                tag: "Cognitive Biases · Kahneman & AI Agents",
+                tag: "Decision Science · AI Workflows",
                 badgeStyle: "bg-amber-50 text-amber-700",
-                readTime: "12 min read",
+                readTime: "8 min read",
                 date: "December 2026",
-                title: "System 1 in, System 1 out: Why Amateur AI Prompting Amplifies Cognitive Biases—and How to Engineer Red-Teaming Guardrails",
-                summary: "An analytical and technical examination of algorithmic sycophancy, anchoring bias in corporate strategy, and a Python/Pydantic multi-agent architecture that enforces Kahneman's System 2 rigor.",
+                title: "Why Most AI Prompts Give Biased Answers (and How to Stress-Test Them)",
+                summary: "How casual prompting triggers confirmation bias and AI sycophancy in business strategy, plus a Python/Pydantic setup that forces an adversarial red-team review.",
+                ctaLabel: "Read Write-up & Code",
                 diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
+            },
+            {
+                id: "digital-choice-architecture-nudge",
+                category: "behavioural",
+                tag: "Behavioural Design · Nudge",
+                badgeStyle: "bg-sky-50 text-sky-700",
+                readTime: "9 min read",
+                date: "December 2026",
+                title: "Nudges vs. Sludge: How to Design Fairer Defaults in Apps and AI",
+                summary: "Translating Thaler and Sunstein's NUDGES framework into practical UI defaults, transparent pricing, and Python guardrails for high-stakes AI recommendations.",
+                ctaLabel: "Read Write-up & Code",
+                diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
             },
             {
                 id: "ai-elearning-cognitive-load",
                 category: "behavioural",
-                tag: "Algorithmic Bias & Cognitive Load · XAI",
+                tag: "EdTech & XAI · Research",
                 badgeStyle: "bg-rose-50 text-rose-700",
-                readTime: "10 min read",
+                readTime: "Research Framework",
                 date: "December 2026",
-                title: "Algorithmic Bias and Extraneous Cognitive Load: Evaluating AI-Driven Adaptive Learning Platforms for Multilingual Learners",
-                summary: "An explanatory sequential mixed-methods framework (NASA-TLX, SUS, and Talanoa inquiry) exposing how adaptive algorithms misclassify ESL translation overhead as academic failure.",
+                title: "When Adaptive Learning AI Penalises Multilingual Students",
+                summary: "A mixed-methods evaluation (NASA-TLX, SUS, and Talanoa interviews) showing how adaptive platforms mistake second-language translation time for poor comprehension.",
+                ctaLabel: "Read Research Framework",
                 diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
             },
             {
                 id: "gwu-internal-control-governance",
                 category: "governance",
-                tag: "Governance & Internal Control · GWU / CAF / FGV",
+                tag: "Governance · GWU / FGV Capstone",
                 badgeStyle: "bg-teal-50 text-teal-800",
-                readTime: "12 min read",
+                readTime: "Capstone Summary",
                 date: "GWU / CAF / FGV Capstone",
-                title: "Architecting Institutional Governance: Three Lines of Defense, Stakeholder Diagnostics, and Behavioral Controls in Public Administration",
-                summary: "Adapted from my GWU/CAF/FGV capstone—diagnosing why compliance laws stall without stakeholder alignment (Savage et al. Ambiguous Actors), NLP engagement, OKR transparency, and ERP telemetry.",
+                title: "Why Compliance Laws Fail Without Stakeholder Buy-In",
+                summary: "Adapted from my GWU/CAF/FGV capstone on public-sector internal controls—pairing Three Lines of Defense with stakeholder diagnostics, OKRs, and ERP workflows.",
+                ctaLabel: "Read Capstone Summary",
                 diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
-            },
-            {
-                id: "autonomy-paradox",
-                category: "governance",
-                tag: "Enterprise AI · Financial Control & FinOps",
-                badgeStyle: "bg-emerald-50 text-emerald-700",
-                readTime: "10 min read",
-                date: "December 2026",
-                title: "The Autonomy Paradox: Why Enterprise AI Rollbacks Happen and How to Architect Deterministic Financial Guardrails",
-                summary: "An architectural and financial analysis of production AI rollbacks—demonstrating how pairing probabilistic LLM extraction with deterministic Python/SQL invariants protects working capital and audit integrity.",
-                diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
-            },
-            {
-                id: "markowitz-quantitative-allocation",
-                category: "governance",
-                tag: "Quantitative Finance · USP MBA Thesis (9/10)",
-                badgeStyle: "bg-amber-50 text-amber-800",
-                readTime: "10 min read",
-                date: "USP MBA Finance",
-                title: "Beyond Intuitive Forecasting: Applying Markowitz Covariance Optimization and Automated Simulators to Equity Risk",
-                summary: "Adapted from my USP Finance MBA thesis (9/10), featuring a live interactive Efficient Frontier simulator calibrated on B3 IBrX50 equities from Minimum Variance to Max Sharpe.",
-                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
-            },
-            {
-                id: "nz-sisp-sovereignty",
-                category: "nz-case",
-                tag: "Strategic IS & Data Sovereignty · NZ",
-                badgeStyle: "bg-indigo-50 text-indigo-700",
-                readTime: "12 min read",
-                date: "November 2026",
-                title: "De-Siloing Tertiary Education: A Strategic IS Roadmap Integrating API Architecture, ISO 31000 Risk, and Māori Data Sovereignty",
-                summary: "Informed by 7+ years scaling EdTech across 200+ schools and auditing the 'MyPath' student support case under Privacy Act 2020, Te Whare Tapa Whā, Fonofale, and Te Mana Raraunga governance.",
-                diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
-            },
-            {
-                id: "schoolbridge-system-architecture",
-                category: "nz-case",
-                tag: "Systems Architecture · Concurrency & 3NF SQL",
-                badgeStyle: "bg-purple-50 text-purple-700",
-                readTime: "12 min read",
-                date: "November 2026",
-                title: "Architecting Community Trust: Concurrency Control, 3NF Privacy-by-Design, and Māori Values in a Donation Portal",
-                summary: "Translating Koha, Kaitiakitanga, and NZ Privacy Act 2020 compliance into 3NF schemas, ACID transactions, pessimistic SQL row locking (SELECT ... FOR UPDATE), and a live interactive prototype.",
-                diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
             }
         ];
 
@@ -1513,17 +1516,20 @@ COMMIT;</code></pre>
             const filtered = filter === 'all' ? ARTICLES : ARTICLES.filter(a => a.category === filter);
             
             grid.innerHTML = filtered.map(article => `
-                <div onclick="openArticle('${article.id}')" class="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between cursor-pointer card-hover">
+                <div onclick="openArticle('${article.id}')" class="bg-white rounded-2xl border ${article.featured ? 'border-amber-300/80 ring-1 ring-amber-200/60' : 'border-slate-200/90'} p-6 flex flex-col justify-between cursor-pointer card-hover">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-bold mb-3">
-                            <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${article.tag}</span>
-                            <span class="text-slate-400 font-medium">${article.readTime}</span>
+                        <div class="flex items-center justify-between gap-2 text-xs font-bold mb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${article.featured ? '<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] uppercase tracking-wider">Featured</span>' : ''}
+                                <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${article.tag}</span>
+                            </div>
+                            <span class="text-slate-400 font-medium shrink-0">${article.readTime}</span>
                         </div>
                         <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${article.title}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed mb-6">${article.summary}</p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-900">
-                        <span>Read Full Whitepaper & Code</span>
+                        <span>${article.ctaLabel || 'Read Write-up'}</span>
                         <span class="text-amber-600">→</span>
                     </div>
                 </div>
