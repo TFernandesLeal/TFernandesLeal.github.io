@@ -36,21 +36,27 @@
 
     <!-- Navbar -->
     <nav class="glass-nav text-white sticky top-0 z-30 border-b border-slate-800">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" onclick="closeArticle()" class="flex items-center gap-3 group">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-3">
+            <a href="#" onclick="closeArticle()" class="flex items-center gap-3 group shrink-0">
                 <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow">
                     TL
                 </div>
                 <div>
                     <span class="font-bold tracking-tight text-base block leading-none">Thiago Leal</span>
-                    <span class="text-[11px] text-slate-400">Auckland, New Zealand</span>
+                    <span class="text-[11px] text-slate-400" data-i18n="nav_location">Auckland, New Zealand</span>
                 </div>
             </a>
-            <div class="flex items-center gap-5 text-sm font-medium">
-                <a href="#essays" onclick="closeArticle()" class="text-slate-300 hover:text-white transition">Projects (8)</a>
-                <a href="#focus" onclick="closeArticle()" class="hidden sm:inline text-slate-300 hover:text-white transition">How I Work</a>
+            <div class="flex items-center gap-3 sm:gap-5 text-sm font-medium">
+                <a href="#essays" onclick="closeArticle()" class="hidden md:inline text-slate-300 hover:text-white transition" data-i18n="nav_projects">Projects (8)</a>
+                <a href="#focus" onclick="closeArticle()" class="hidden md:inline text-slate-300 hover:text-white transition" data-i18n="nav_pillars">How I Work</a>
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">LinkedIn ↗</a>
-                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-lg text-white transition">GitHub</a>
+                <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="hidden sm:inline bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-white transition">GitHub</a>
+
+                <!-- Language Switcher (English Default) -->
+                <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5 text-xs font-bold shrink-0" role="group" aria-label="Language switcher">
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer">EN</button>
+                    <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer">PT</button>
+                </div>
             </div>
         </div>
     </nav>
@@ -59,36 +65,36 @@
     <header id="hero-section" class="bg-slate-900 text-white border-b border-slate-800">
         <div class="max-w-5xl mx-auto px-6 py-16 sm:py-20">
             <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">
+                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4" data-i18n="hero_kicker">
                     Business Transformation · Applied Analytics · Auckland, NZ
                 </p>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-6">
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-6" data-i18n="hero_title">
                     I turn messy operational problems into simple, data-driven systems.
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8" data-i18n="hero_bio">
                     Hi, I'm <strong class="text-white">Thiago Leal</strong>. Over the past 20 years, I've led businesses and transformation projects in Brazil, including scaling an EdTech company into <strong class="text-white">200+ public schools</strong>. Today I'm in Auckland finishing my Master's in Business Analytics, using Python, SQL, Power BI, and practical AI to help companies make faster, clearer decisions.
                 </p>
 
                 <!-- Interactive Credentials & Compound Subjects Buttons -->
                 <div class="mb-8">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2.5" data-i18n="cred_prompt">
                         Background & toolkit (click any item to see details):
                     </p>
                     <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300" id="credential-buttons">
                         <button type="button" onclick="toggleCredential('mbi', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>MBI Business Analytics (Yoobee, NZ)</span>
+                            <span data-i18n="cred_btn_mbi">MBI Business Analytics (Yoobee, NZ)</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('mba', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>MBA Finance & Management (USP)</span>
+                            <span data-i18n="cred_btn_mba">MBA Finance & Management (USP)</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('neuro', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>Neuroeconomics & NLP Practitioner</span>
+                            <span data-i18n="cred_btn_neuro">Neuroeconomics & NLP Practitioner</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('gov', this)" class="cred-btn px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>GWU / FGV Governance</span>
+                            <span data-i18n="cred_btn_gov">GWU / FGV Governance</span>
                             <span class="text-amber-400 text-[10px]">ⓘ</span>
                         </button>
                         <button type="button" onclick="toggleCredential('stack', this)" class="cred-btn px-3 py-1.5 rounded-md bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 transition flex items-center gap-1.5 cursor-pointer">
@@ -107,9 +113,9 @@
                             <button type="button" onclick="closeCredential()" class="text-slate-400 hover:text-white font-bold text-sm px-1.5 cursor-pointer" aria-label="Close explanation">✕</button>
                         </div>
                         <p id="cred-desc" class="text-slate-300 mb-3"></p>
-                        
+
                         <div class="mb-3.5">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Core Subjects & Focus Areas:</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5" data-i18n="cred_subjects_label">Core Subjects & Focus Areas:</span>
                             <div id="cred-compounds" class="flex flex-wrap gap-1.5"></div>
                         </div>
 
@@ -121,10 +127,10 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition">
+                    <a href="#essays" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-lg transition" data-i18n="hero_cta_primary">
                         Explore Projects & Case Studies ↓
                     </a>
-                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition">
+                    <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-lg transition" data-i18n="hero_cta_secondary">
                         Connect on LinkedIn
                     </a>
                 </div>
@@ -139,14 +145,14 @@
         <div id="home-view">
             <div id="essays" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Projects, Case Studies & Writing</h2>
-                    <p class="text-sm text-slate-500">Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="projects_title">Projects, Case Studies & Writing</h2>
+                    <p class="text-sm text-slate-500" data-i18n="projects_subtitle">Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button onclick="filterArticles('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition">All (8)</button>
-                    <button onclick="filterArticles('behavioural', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Decision Science (3)</button>
-                    <button onclick="filterArticles('governance', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Finance & Controls (3)</button>
-                    <button onclick="filterArticles('nz-case', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">NZ Case Studies (2)</button>
+                    <button type="button" onclick="filterArticles('all', this)" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg bg-slate-900 text-white transition cursor-pointer" data-i18n="filter_all">All (8)</button>
+                    <button type="button" onclick="filterArticles('behavioural', this)" data-filter="behavioural" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_behavioural">Decision Science (3)</button>
+                    <button type="button" onclick="filterArticles('governance', this)" data-filter="governance" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_governance">Finance & Controls (3)</button>
+                    <button type="button" onclick="filterArticles('nz-case', this)" data-filter="nz-case" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition cursor-pointer" data-i18n="filter_nz">NZ Case Studies (2)</button>
                 </div>
             </div>
 
@@ -155,24 +161,24 @@
 
             <!-- Pillars -->
             <section id="focus" class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">How I Work</h3>
-                <h2 class="text-xl font-bold text-slate-900 mb-6">Connecting Business Reality with Data & Tech</h2>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2" data-i18n="pillars_kicker">How I Work</h3>
+                <h2 class="text-xl font-bold text-slate-900 mb-6" data-i18n="pillars_title">Connecting Business Reality with Data & Tech</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5">Practical Choice Design</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p1_title">Practical Choice Design</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p1_desc">Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5">Human & AI Decisions</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p2_title">Human & AI Decisions</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p2_desc">Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5">Finance & Guardrails</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p3_title">Finance & Guardrails</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p3_desc">Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 class="font-bold text-slate-900 mb-1.5">NZ Systems & Privacy</h4>
-                        <p class="text-slate-600 text-xs leading-relaxed">Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.</p>
+                        <h4 class="font-bold text-slate-900 mb-1.5" data-i18n="p4_title">NZ Systems & Privacy</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed" data-i18n="p4_desc">Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.</p>
                     </div>
                 </div>
             </section>
@@ -180,10 +186,10 @@
 
         <!-- FOCUSED READER VIEW -->
         <div id="reader-view" class="hidden">
-            <button onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition">
+            <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 mb-6 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm transition cursor-pointer" data-i18n="reader_back">
                 ← Back to All Projects
             </button>
-            <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-14 shadow-sm max-w-4xl mx-auto">
+            <article id="reader-content" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-14 shadow-sm max-w-4xl mx-auto">
                 <!-- Full article renders here -->
             </article>
         </div>
@@ -194,7 +200,7 @@
     <footer class="bg-slate-950 text-slate-400 py-10 mt-12">
         <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <div>
-                <span class="text-white font-bold">Thiago Fernandes Leal</span> · Business Transformation & Applied Analytics · Auckland, NZ
+                <span class="text-white font-bold">Thiago Fernandes Leal</span> · <span data-i18n="footer_role">Business Transformation & Applied Analytics · Auckland, NZ</span>
             </div>
             <div class="flex gap-6">
                 <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">LinkedIn</a>
@@ -209,7 +215,7 @@
 
     <!-- TEMPLATE 1: NUDGE -->
     <template id="tpl-digital-choice-architecture-nudge">
-        <div class="mermaid-source hidden">flowchart TD
+        <script type="text/plain" class="mermaid-source">flowchart TD
     USER["<b>User / Decision-Maker</b><br/><i>Bounded Rationality & Status Quo Bias</i>"] --> ENV["<b>Digital Choice Environment</b><br/><i>Ranking Order, Defaults, Framing & AI Copilots</i>"]
     ENV --> GATE{"<b>Governance & Regulatory Filter</b><br/><i>Privacy Act 2020 · Fair Trading · Ethics</i>"}
     GATE -->|"Transparent & Welfare-Enhancing"| NUDGE["<b>Libertarian Paternalism (Nudge)</b><br/>• Privacy-first opt-in defaults<br/>• Base-rate & total-cost mapping<br/>• Constructive cooling-off friction"]
@@ -220,7 +226,7 @@
     style NUDGE fill:#dcfce7,stroke:#16a34a,color:#0f172a
     style SLUDGE fill:#fee2e2,stroke:#dc2626,color:#0f172a
     style METRICS1 fill:#ecfdf5,stroke:#059669,color:#065f46
-    style METRICS2 fill:#fef2f2,stroke:#b91c1c,color:#7f1d1d</div>
+    style METRICS2 fill:#fef2f2,stroke:#b91c1c,color:#7f1d1d</script>
         <div class="article-body">
             <h2>1. The Myth of the Neutral User Interface</h2>
             <p>In classical microeconomics, agents are modeled as <em>Homo economicus</em>—possessing stable preferences, infinite computational bandwidth, and immunity to how choices are framed. Decades of empirical research in <strong>neuroeconomics</strong> and <strong>behavioural decision science</strong> demonstrate the exact opposite: human preferences are frequently constructed on the spot, heavily anchored by the immediate environment in which a decision occurs.</p>
@@ -233,49 +239,51 @@
             <h2>2. Nudge vs. Sludge: Economic & Architectural Trade-Offs</h2>
             <p>In high-velocity consumer markets (such as FMCG e-commerce, fintech, and subscription platforms), growth teams face constant pressure to optimize immediate conversion metrics. Without architectural guardrails, A/B testing loops typically drift toward <strong>Sludge</strong>—exploiting cognitive fatigue, loss aversion, and ambiguity to extract clicks.</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Architectural Dimension</th>
-                        <th>Ethical Choice Architecture (Nudge)</th>
-                        <th>Manipulative Design (Sludge / Dark Patterns)</th>
-                        <th>Long-Term Financial & Risk Impact</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Default Configuration</strong><br/><em>(Status Quo Bias)</em></td>
-                        <td>Privacy-preserving defaults; opt-in data telemetry; transparent plan comparisons.</td>
-                        <td>Pre-ticked recurring add-ons; hidden auto-renewal clauses buried in terms.</td>
-                        <td>Sludge inflates Q1 ARPU but drives refund disputes, chargebacks, and statutory penalties.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Information Mapping</strong><br/><em>(Cognitive Load)</em></td>
-                        <td>Translates complex APRs, unit prices, or nutritional/carbon data into clear visual benchmarks.</td>
-                        <td>Drip pricing (revealing mandatory fees only at final checkout step); unit-size obfuscation.</td>
-                        <td>Transparent mapping reduces cart abandonment and strengthens brand trust equity.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Decision Friction</strong><br/><em>(Impulse vs. Deliberation)</em></td>
-                        <td>One-click simplicity for routine low-risk tasks; intentional "cooling-off" prompts for high-stakes actions.</td>
-                        <td>Frictionless 1-click sign-up paired with a 7-step phone-cancellation maze ("roach motel").</td>
-                        <td>Constructive friction reduces costly human errors; asymmetric exit friction triggers regulatory action.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>AI Copilot Framing</strong><br/><em>(Epistemic Calibration)</em></td>
-                        <td>Surfaces confidence intervals, alternative options, and historical base rates alongside recommendations.</td>
-                        <td>Presents a single sponsored or margin-heavy recommendation with unwarranted authoritative certainty.</td>
-                        <td>Calibrated AI sustains executive and consumer reliance; overconfident AI erodes trust after major failures.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Architectural Dimension</th>
+                            <th>Ethical Choice Architecture (Nudge)</th>
+                            <th>Manipulative Design (Sludge / Dark Patterns)</th>
+                            <th>Long-Term Financial & Risk Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Default Configuration</strong><br/><em>(Status Quo Bias)</em></td>
+                            <td>Privacy-preserving defaults; opt-in data telemetry; transparent plan comparisons.</td>
+                            <td>Pre-ticked recurring add-ons; hidden auto-renewal clauses buried in terms.</td>
+                            <td>Sludge inflates Q1 ARPU but drives refund disputes, chargebacks, and statutory penalties.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Information Mapping</strong><br/><em>(Cognitive Load)</em></td>
+                            <td>Translates complex APRs, unit prices, or nutritional/carbon data into clear visual benchmarks.</td>
+                            <td>Drip pricing (revealing mandatory fees only at final checkout step); unit-size obfuscation.</td>
+                            <td>Transparent mapping reduces cart abandonment and strengthens brand trust equity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Decision Friction</strong><br/><em>(Impulse vs. Deliberation)</em></td>
+                            <td>One-click simplicity for routine low-risk tasks; intentional "cooling-off" prompts for high-stakes actions.</td>
+                            <td>Frictionless 1-click sign-up paired with a 7-step phone-cancellation maze ("roach motel").</td>
+                            <td>Constructive friction reduces costly human errors; asymmetric exit friction triggers regulatory action.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Copilot Framing</strong><br/><em>(Epistemic Calibration)</em></td>
+                            <td>Surfaces confidence intervals, alternative options, and historical base rates alongside recommendations.</td>
+                            <td>Presents a single sponsored or margin-heavy recommendation with unwarranted authoritative certainty.</td>
+                            <td>Calibrated AI sustains executive and consumer reliance; overconfident AI erodes trust after major failures.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>3. Operationalizing the NUDGES Framework in Software Systems</h2>
             <p>To move choice architecture from behavioural theory into repeatable software engineering, product and analytics teams can audit every user workflow against Thaler and Sunstein’s six-part <strong>NUDGES</strong> taxonomy:</p>
             <ol>
                 <li><strong>iNcentives (Salience Alignment):</strong> Make hidden future costs visible at the moment of choice. In enterprise procurement tools, displaying projected 3-year maintenance and cloud egress costs directly beside the upfront license price counters hyperbolic discounting.</li>
                 <li><strong>Understand Mappings (Translating Complexity):</strong> Human working memory struggles to evaluate multi-dimensional trade-offs. Recommendation systems should map raw product attributes onto concrete user outcomes (e.g., translating battery milliamp-hours into expected commute days).</li>
-                <li><strong>Defaults (The Power of Inertia):</strong> Because changing a default requires cognitive effort and implies active responsibility if things go wrong, defaults act as the strongest lever in software. In our <em>SchoolBridge Donations</em> architecture, setting donor registration to optional (anonymous by default) respected community <em>mana</em> and doubled completion rates.</li>
+                <li><strong>Defaults (The Power of Inertia):</strong> Because changing a default requires cognitive effort and implies active responsibility if things go wrong, defaults act as the strongest lever in software. In our <em>SchoolBridge Donations</em> architecture, setting donor registration to optional (anonymous by default) respected community <em>mana</em> and supported higher completion rates.</li>
                 <li><strong>Give Feedback (Real-Time Course Correction):</strong> Systems should notify users immediately when they are drifting off course—such as alerting a financial analyst when a proposed discount breaches contribution-margin floors before the quote is exported.</li>
                 <li><strong>Expect Error (Forgiving System Design):</strong> Humans forget attachments, misread decimal points, and click prematurely. Well-architected systems build undo windows, idempotency keys, and sanity-check confirmations directly into critical mutation endpoints.</li>
                 <li><strong>Structure Complex Choices (Collaborative Filtering):</strong> When choice sets exceed 7–9 items, decision paralysis sets in. Intelligent interfaces use progressive disclosure—narrowing options via 2–3 high-signal preference questions rather than dumping raw catalogs.</li>
@@ -290,9 +298,9 @@ from typing import List, Literal
 class ChoiceArchitectureWrapper(BaseModel):
     """
     Enforces Thaler & Sunstein's NUDGES principles on AI-generated recommendations:
-1. Maps trade-offs explicitly (Understand Mappings)
-2. Surfaces historical failure/base rates (Give Feedback)
-3. Triggers cooling-off friction on high-risk actions (Expect Error)
+    1. Maps trade-offs explicitly (Understand Mappings)
+    2. Surfaces historical failure/base rates (Give Feedback)
+    3. Triggers cooling-off friction on high-risk actions (Expect Error)
     """
     primary_recommendation: str = Field(..., description="Neutral, non-leading summary of option A")
     viable_alternatives: List[str] = Field(..., min_length=2, description="At least two counter-options to prevent tunnel vision")
@@ -308,7 +316,7 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
         ui_directive = "BLOCK_AUTO_EXECUTION: Require explicit secondary sign-off after reviewing downside_tail_risk."
     else:
         ui_directive = "STANDARD_PRESENTATION: Display primary recommendation alongside viable_alternatives."
-        
+
     return {
         "payload": ai_output.model_dump(),
         "ui_directive": ui_directive
@@ -328,7 +336,7 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
 
     <!-- TEMPLATE 2: SYSTEM 1 / KAHNEMAN -->
     <template id="tpl-system-1-ai">
-        <div class="mermaid-source hidden">flowchart TD
+        <script type="text/plain" class="mermaid-source">flowchart TD
     subgraph Amateur ["❌ Path A: Unstructured / Amateur Prompting (Bias Amplification)"]
         direction TB
         A1["<b>Executive Hunch / Anchored Hypothesis</b><br/><i>System 1: Fast, Affect-Driven, Overconfident</i>"] --> A2["<b>Leading / Suggestive Prompt</b><br/><i>'Give me 5 reasons why this launch will succeed'</i>"]
@@ -342,7 +350,7 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
         B3 --> B4["<b>Calibrated Decision Intelligence</b><br/><i>System 2: Probabilistic, Auditable & Falsifiable</i>"]
     end
     style Amateur fill:#fff5f5,stroke:#e53e3e,stroke-width:2px,color:#742a2a
-    style Governed fill:#f0fff4,stroke:#38a169,stroke-width:2px,color:#22543d</div>
+    style Governed fill:#f0fff4,stroke:#38a169,stroke-width:2px,color:#22543d</script>
         <div class="article-body">
             <h2>1. The Illusion of the Algorithmic "System 2"</h2>
             <p>Across boardrooms and product teams, the rapid adoption of Large Language Models (LLMs) rests on a seductive premise: by delegating market research, financial synthesis, and strategic brainstorming to machines, organizations replace emotional, fallible human intuition with cold mathematical rationality. In Daniel Kahneman’s dual-process taxonomy, executives assume AI automatically operates as an externalized <strong>System 2</strong>—slow, deliberative, logical, and immune to cognitive distortion.</p>
@@ -353,46 +361,48 @@ def apply_decision_guardrail(ai_output: ChoiceArchitectureWrapper) -> dict:
             <ul>
                 <li><strong>Algorithmic Sycophancy (RLHF Alignment Artifact):</strong> Because foundation models are fine-tuned via Reinforcement Learning from Human Feedback (RLHF), human raters inadvertently reward responses that agree with the user's premise, sound polite, and validate implicit assumptions. When an analyst prompts, <em>"Why is expanding into Segment X a strong strategic move?"</em>, the model treats agreement as the optimization target.</li>
                 <li><strong>Linguistic Fluency as a Proxy for Truth (Cognitive Ease):</strong> Kahneman notes that when information is presented smoothly and coherently, System 1 experiences <em>cognitive ease</em> and mistakes fluency for veracity. An LLM can generate a four-page market justification for a flawed product concept in ten seconds, creating a compelling—yet entirely synthetic—consensus.</li>
-                <li><strong>Inside-View Anchoring:</strong> Product and finance teams naturally adopt an "inside view," focusing on unique internal capabilities while ignoring external industry base rates (e.g., the empirical reality that over 70% of new FMCG SKU launches fail to sustain velocity past 12 months). Unconstrained prompts reinforce this internal anchor.</li>
+                <li><strong>Inside-View Anchoring:</strong> Product and finance teams naturally adopt an "inside view," focusing on unique internal capabilities while ignoring external industry base rates (e.g., a large share of new FMCG SKU launches failing to sustain velocity past 12 months). Unconstrained prompts reinforce this internal anchor.</li>
             </ul>
 
             <h2>3. Diagnostic Matrix: Common Strategic Biases in Human-AI Workflows</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Cognitive Bias</th>
-                        <th>Amateur Prompt Pattern</th>
-                        <th>AI Failure Mechanism</th>
-                        <th>Engineered Debiasing Countermeasure</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Confirmation Bias</strong></td>
-                        <td><em>"List evidence supporting our price increase."</em></td>
-                        <td>Selective retrieval of favorable elasticity cases; omission of churn risk.</td>
-                        <td>Mandate symmetric Steel-Man / Red-Team outputs before synthesis.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Anchoring Effect</strong></td>
-                        <td><em>"Can we hit $4.5M ARR by Q4 with this campaign?"</em></td>
-                        <td>Model works backward from the $4.5M anchor using optimistic assumptions.</td>
-                        <td>Strip target numbers from prompt; request bottom-up range estimation first.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Sunk Cost Fallacy</strong></td>
-                        <td><em>"How do we salvage our $300k legacy CRM integration?"</em></td>
-                        <td>Generates complex patching plans instead of recommending write-off.</td>
-                        <td>Frame prompt as a zero-based capital allocation decision starting today.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Availability Heuristic</strong></td>
-                        <td><em>"React to yesterday's competitor viral campaign."</em></td>
-                        <td>Overweights vivid, recent anecdotes over longitudinal market share data.</td>
-                        <td>Require multi-quarter time-series context prior to strategic response.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cognitive Bias</th>
+                            <th>Amateur Prompt Pattern</th>
+                            <th>AI Failure Mechanism</th>
+                            <th>Engineered Debiasing Countermeasure</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Confirmation Bias</strong></td>
+                            <td><em>"List evidence supporting our price increase."</em></td>
+                            <td>Selective retrieval of favorable elasticity cases; omission of churn risk.</td>
+                            <td>Mandate symmetric Steel-Man / Red-Team outputs before synthesis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anchoring Effect</strong></td>
+                            <td><em>"Can we hit $4.5M ARR by Q4 with this campaign?"</em></td>
+                            <td>Model works backward from the $4.5M anchor using optimistic assumptions.</td>
+                            <td>Strip target numbers from prompt; request bottom-up range estimation first.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sunk Cost Fallacy</strong></td>
+                            <td><em>"How do we salvage our $300k legacy CRM integration?"</em></td>
+                            <td>Generates complex patching plans instead of recommending write-off.</td>
+                            <td>Frame prompt as a zero-based capital allocation decision starting today.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Availability Heuristic</strong></td>
+                            <td><em>"React to yesterday's competitor viral campaign."</em></td>
+                            <td>Overweights vivid, recent anecdotes over longitudinal market share data.</td>
+                            <td>Require multi-quarter time-series context prior to strategic response.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>4. Technical Architecture: Building an Adversarial Red-Teaming Pipeline in Python</h2>
             <p>Solving cognitive bias in enterprise AI cannot rely solely on telling employees to "write better prompts." Just as financial controls require automated audit trails, decision workflows require <strong>structural cognitive friction</strong>. Below is a modular Python architecture using <code>pydantic</code> and asynchronous orchestration to route every strategic hypothesis through an adversarial <em>Pre-Mortem</em> and <em>Reference Class Forecast</em> before an executive sees a recommendation:</p>
@@ -423,14 +433,14 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
         "Do NOT validate the user's enthusiasm. Identify unstated anchors, "
         "apply Reference Class Forecasting, and construct a rigorous Pre-Mortem."
     )
-    
+
     prompt = f"""
     Evaluate the following capital allocation proposal:
     Decision: {hypothesis.decision_statement}
     Capital at Risk: NZD ${hypothesis.proposed_capital_nzd:,.2f}
     Stated Assumptions: {', '.join(hypothesis.core_assumptions)}
     """
-    
+
     # Enforces structured JSON output matching RedTeamAuditReport schema
     audit_result = await llm_client.generate_structured(
         system=system_instruction,
@@ -441,7 +451,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
     return audit_result</code></pre>
 
             <h2>5. Governance Implications for Data & Product Leaders</h2>
-            <p>When organizations embed this three-stage guardrail—<strong>Pre-Prompt Neutralization</strong>, <strong>Adversarial Red-Teaming</strong>, and <strong>Reference-Class Calibration</strong>—AI shifts from an expensive echo chamber into a true cognitive prosthetic. The goal is not to slow down innovation, but to ensure that when leadership moves fast, it is acting on calibrated probabilities rather than algorithmic flattery.</p>
+            <p>When organizations embed this three-stage guardrail—<strong>Pre-Prompt Neutralization</strong>, <strong>Adversarial Red-Teaming</strong>, and <strong>Reference-Class Calibration</strong>—AI shifts from an expensive echo chamber into a practical decision aid. The goal is not to slow down innovation, but to ensure that when leadership moves fast, it is acting on calibrated probabilities rather than algorithmic flattery.</p>
 
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
                 <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Theoretical Foundations</p>
@@ -455,7 +465,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
 
     <!-- TEMPLATE 3: ALGORITHMIC BIAS & COGNITIVE LOAD IN AI LEARNING (MBI803) -->
     <template id="tpl-ai-elearning-cognitive-load">
-        <div class="mermaid-source hidden">flowchart TD
+        <script type="text/plain" class="mermaid-source">flowchart TD
     subgraph P1 ["Phase 1: Quantitative Strand (Cross-Sectional Telemetry & Psychometrics)"]
         direction LR
         S1["<b>Sample (N ≈ 200)</b><br/><i>Auckland Postgraduate ESL Cohort<br/>(G*Power 0.80 Power)</i>"] --> S2["<b>Validated Instruments</b><br/><i>NASA-TLX Cognitive Load +<br/>System Usability Scale (SUS)</i>"]
@@ -470,7 +480,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
     P1 --> GATE --> P2
     style P1 fill:#f0f9ff,stroke:#0284c7,color:#0f172a
     style GATE fill:#fef3c7,stroke:#d97706,color:#0f172a
-    style P2 fill:#f0fdf4,stroke:#16a34a,color:#0f172a</div>
+    style P2 fill:#f0fdf4,stroke:#16a34a,color:#0f172a</script>
         <div class="article-body">
             <h2>1. The Hidden Linguistic Tax in Adaptive AI Systems</h2>
             <p>AI-supported Learning Management Systems (LMS) increasingly rely on principles from cognitive neuropsychology to dynamically adjust task difficulty, pace curricula, and trigger automated feedback. Their operational premise is straightforward: behavioral telemetry—such as time-on-task, mouse hesitation, and pathway regressions—acts as an objective proxy for the learner's cognitive state.</p>
@@ -483,36 +493,38 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
             <h2>2. Cognitive Load Theory Meets Algorithmic Bias</h2>
             <p>Sweller’s <strong>Cognitive Load Theory</strong> distinguishes between <em>germane load</em> (productive mental effort devoted to schema construction) and <em>extraneous load</em> (unnecessary cognitive friction caused by interface ambiguity or linguistic complexity). When adaptive platforms ignore linguistic context, three architectural failure modes emerge:</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Behavioral Proxy</th>
-                        <th>Naive Algorithmic Assumption</th>
-                        <th>Multilingual / ESL Reality</th>
-                        <th>Inclusive XAI & UX Countermeasure</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Extended Time-on-Task</strong></td>
-                        <td>Student lacks foundational mastery; automatically downgrade module difficulty.</td>
-                        <td>Student understands domain concept but is translating dense academic English idioms.</td>
-                        <td>Decouple reading latency from conceptual accuracy; offer native-language glossary toggles.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Opaque Automated Alerts</strong></td>
-                        <td>Generic "You seem to be struggling" pop-ups nudge faster completion.</td>
-                        <td>Triggers stereotype threat and spikes extraneous anxiety during timed assessments.</td>
-                        <td>Implement <strong>Explainable AI (XAI)</strong> rationales showing exact rubric criteria and opt-in scaffolding.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Western Focus-Group UX</strong></td>
-                        <td>Assumes direct, rapid vocal critique during software usability testing.</td>
-                        <td>Māori, Pasifika, and ESL learners avoid public contradiction due to hierarchy and translation load.</td>
-                        <td>Adopt <strong>Talanoa</strong> ("talking freely") dialogue and bilingual facilitators during requirements engineering.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Behavioral Proxy</th>
+                            <th>Naive Algorithmic Assumption</th>
+                            <th>Multilingual / ESL Reality</th>
+                            <th>Inclusive XAI & UX Countermeasure</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Extended Time-on-Task</strong></td>
+                            <td>Student lacks foundational mastery; automatically downgrade module difficulty.</td>
+                            <td>Student understands domain concept but is translating dense academic English idioms.</td>
+                            <td>Decouple reading latency from conceptual accuracy; offer native-language glossary toggles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opaque Automated Alerts</strong></td>
+                            <td>Generic "You seem to be struggling" pop-ups nudge faster completion.</td>
+                            <td>Triggers stereotype threat and spikes extraneous anxiety during timed assessments.</td>
+                            <td>Implement <strong>Explainable AI (XAI)</strong> rationales showing exact rubric criteria and opt-in scaffolding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Western Focus-Group UX</strong></td>
+                            <td>Assumes direct, rapid vocal critique during software usability testing.</td>
+                            <td>Māori, Pasifika, and ESL learners may avoid public contradiction due to hierarchy and translation load.</td>
+                            <td>Adopt <strong>Talanoa</strong> ("talking freely") dialogue and bilingual facilitators during requirements engineering.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>3. Explanatory Sequential Mixed-Methods Evaluation Architecture</h2>
             <p>To audit adaptive AI systems before institutions commit to multi-year procurement cycles, I designed an <strong>explanatory sequential mixed-methods framework</strong> (Creswell & Creswell, 2018) combining quantitative telemetry triangulation with culturally grounded qualitative inquiry:</p>
@@ -538,19 +550,19 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
 
     <!-- TEMPLATE 4: GWU / CAF / FGV PUBLIC-SECTOR INTERNAL CONTROL & GOVERNANCE -->
     <template id="tpl-gwu-internal-control-governance">
-        <div class="mermaid-source hidden">flowchart TD
-    LEG["<b>Statutory & Governance Mandate</b><br/><i>Fiscal Responsibility Law · Lei 4.320/64 · CGU IN 01/2016</i>"] --> 3LOD["<b>Three Lines of Defense Architecture</b><br/><i>1st: Operational · 2nd: Risk/Compliance · 3rd: Independent Audit</i>"]
-    3LOD --> SAV{"<b>Savage et al. Stakeholder Matrix</b><br/><i>Diagnosing Potential to Threaten vs. Cooperate</i>"}
+        <script type="text/plain" class="mermaid-source">flowchart TD
+    LEG["<b>Statutory & Governance Mandate</b><br/><i>Fiscal Responsibility Law · Lei 4.320/64 · CGU IN 01/2016</i>"] --> TLOD["<b>Three Lines of Defense Architecture</b><br/><i>1st: Operational · 2nd: Risk/Compliance · 3rd: Independent Audit</i>"]
+    TLOD --> SAV{"<b>Savage et al. Stakeholder Matrix</b><br/><i>Diagnosing Potential to Threaten vs. Cooperate</i>"}
     SAV -->|"Ambiguous Actors (High Threat + High Cooperation)"| ENG["<b>Four-Pillar Change & Governance Solution</b><br/>1. Behavioral Engagement (NLP & Coaching)<br/>2. Targeted Upskilling (Low-Cost Moodle LMS)<br/>3. Transparent Execution (3-Tier OKRs)<br/>4. Process Automation (Integrated ERP)"]
     SAV -->|"Supportive Actors (Citizens & Audit Courts)"| PUB["<b>Principle of Publicity & Open Accountability</b><br/><i>Public Scorecards & External Audit Alignment</i>"]
     ENG --> OUT["<b>Auditable Institutional Governance</b><br/><i>Reduced Fiscal Risk, Higher Compliance & Citizen Trust</i>"]
     PUB --> OUT
     style LEG fill:#f1f5f9,stroke:#64748b,color:#0f172a
-    style 3LOD fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    style TLOD fill:#e0f2fe,stroke:#0284c7,color:#0f172a
     style SAV fill:#fef3c7,stroke:#d97706,color:#0f172a
     style ENG fill:#dcfce7,stroke:#16a34a,color:#0f172a
     style PUB fill:#fae8ff,stroke:#9333ea,color:#0f172a
-    style OUT fill:#ecfdf5,stroke:#059669,color:#065f46</div>
+    style OUT fill:#ecfdf5,stroke:#059669,color:#065f46</script>
         <div class="article-body">
             <h2>1. The Governance Implementation Gap: Why Laws Alone Do Not Create Control</h2>
             <p>Across public administration and regulated enterprises, governance failures rarely stem from an absence of legislation. In Brazil, for example, internal control requirements span decades of statutory evolution—from <strong>Law 4.320/64</strong> and <strong>Decree-Law 200/67</strong> to <strong>Articles 70 and 74 of the 1988 Federal Constitution</strong> (establishing joint liability for control officers), the <strong>Fiscal Responsibility Law (LC 101/2000)</strong>, the <strong>Access to Information Law (Law 12.527/2011)</strong>, the <strong>Anti-Corruption Law (Law 12.846/2013)</strong>, and <strong>CGU/MPOG Joint Normative Instruction 01/2016</strong>.</p>
@@ -571,42 +583,44 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
             <h2>3. Stakeholder Diagnostics: Navigating "Ambiguous Actors" (Savage et al.)</h2>
             <p>Applying the stakeholder diagnostic framework of <strong>Savage et al. (1991)</strong>—which classifies actors across two dimensions: <em>potential to threaten</em> and <em>potential to cooperate</em>—exposes why technical control rollouts stall:</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Stakeholder Group</th>
-                        <th>Savage et al. Classification</th>
-                        <th>Threat vs. Cooperation Dynamics</th>
-                        <th>Recommended Governance Strategy</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Civil Servants & Managers</strong><br/><em>(Technical, Managerial & Control)</em></td>
-                        <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
-                        <td>Fear punitive blame for errors or lack technical training, leading to passive resistance; yet hold operational knowledge needed to make controls work.</td>
-                        <td><strong>Collaborate:</strong> Combine behavioral engagement (NLP/coaching), targeted LMS upskilling, and intuitive ERP tools.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Elected Officials & Executives</strong></td>
-                        <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
-                        <td>Hold decisive sponsorship power; may deprioritize controls for short-term political agendas or champion them to protect legal accountability.</td>
-                        <td><strong>Collaborate:</strong> Align internal controls with executive mandate protection and fiscal compliance.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Citizens & Audit Courts</strong><br/><em>(Tribunais de Contas)</em></td>
-                        <td><strong>Type 1: Supportive Actors</strong><br/><em>(Low Threat · High Cooperation)</em></td>
-                        <td>Demand transparency, fiscal integrity, and reliable audit trails; amplify accountability through external oversight.</td>
-                        <td><strong>Involve:</strong> Enforce the Principle of Publicity via open scorecards and transparent reporting.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Suppliers & Institutional Entity</strong></td>
-                        <td><strong>Type 2: Marginal Actors</strong><br/><em>(Low Threat · Low Cooperation)</em></td>
-                        <td>Low direct influence over internal design, though impacted by procurement compliance rules and institutional reputation.</td>
-                        <td><strong>Monitor:</strong> Standardize vendor compliance onboarding and automated ERP checks.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stakeholder Group</th>
+                            <th>Savage et al. Classification</th>
+                            <th>Threat vs. Cooperation Dynamics</th>
+                            <th>Recommended Governance Strategy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Civil Servants & Managers</strong><br/><em>(Technical, Managerial & Control)</em></td>
+                            <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
+                            <td>Fear punitive blame for errors or lack technical training, leading to passive resistance; yet hold operational knowledge needed to make controls work.</td>
+                            <td><strong>Collaborate:</strong> Combine behavioral engagement (NLP/coaching), targeted LMS upskilling, and intuitive ERP tools.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Elected Officials & Executives</strong></td>
+                            <td><strong>Type 4: Ambiguous Actors</strong><br/><em>(High Threat · High Cooperation)</em></td>
+                            <td>Hold decisive sponsorship power; may deprioritize controls for short-term political agendas or champion them to protect legal accountability.</td>
+                            <td><strong>Collaborate:</strong> Align internal controls with executive mandate protection and fiscal compliance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Citizens & Audit Courts</strong><br/><em>(Tribunais de Contas)</em></td>
+                            <td><strong>Type 1: Supportive Actors</strong><br/><em>(Low Threat · High Cooperation)</em></td>
+                            <td>Demand transparency, fiscal integrity, and reliable audit trails; amplify accountability through external oversight.</td>
+                            <td><strong>Involve:</strong> Enforce the Principle of Publicity via open scorecards and transparent reporting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Suppliers & Institutional Entity</strong></td>
+                            <td><strong>Type 2: Marginal Actors</strong><br/><em>(Low Threat · Low Cooperation)</em></td>
+                            <td>Low direct influence over internal design, though impacted by procurement compliance rules and institutional reputation.</td>
+                            <td><strong>Monitor:</strong> Standardize vendor compliance onboarding and automated ERP checks.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>4. Four-Pillar Transformation Architecture (12-Month Implementation Roadmap)</h2>
             <p>To convert Ambiguous Actors into active champions, our capstone designed a four-pillar operational blueprint sequenced across a 12-month delivery cycle:</p>
@@ -620,32 +634,34 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
             <h2>5. Evolving the 2016 Blueprint: Choice Architecture & Real-Time Telemetry (2026 Perspective)</h2>
             <p>Revisiting this 2016 framework through the lens of modern <strong>Choice Architecture (<em>Nudge</em>)</strong>, <strong>econometric analytics</strong>, and <strong>automated AI guardrails</strong> reveals how the exact gaps left open in the original study—most notably the reliance on exogenous "political will" and periodic manual reporting—can now be engineered directly into the institutional environment:</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>2016 Capstone Dimension</th>
-                        <th>Original Public-Sector Limitation</th>
-                        <th>2026 Choice Architecture & Data Analytics Upgrade</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Executive & Political Sponsorship</strong></td>
-                        <td>Deferred political alignment as an external constraint beyond administrative control.</td>
-                        <td><strong>Reputational Choice Architecture:</strong> Automated public transparency defaults and open compliance scorecards make non-adoption visible to voters, bondholders, and external audit courts—shifting executive incentives organically.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Control Monitoring Cadence</strong></td>
-                        <td>Relied on staff manually reviewing periodic fiscal reports (such as AUDESP), which 51% neglected.</td>
-                        <td><strong>Real-Time Deterministic Telemetry:</strong> Continuous SQL invariants and Power BI exception queues intercept anomalies (duplicate payments, threshold breaches) at transaction time rather than post-facto audit cycles.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Diagnostic Validation</strong></td>
-                        <td>Descriptive and documentary legal synthesis based on practitioner observation.</td>
-                        <td><strong>Econometric & Mixed-Methods Rigor:</strong> Panel regression modeling (STATA/Python) correlating internal control maturity indices with audit rejection rates, paired with structured behavioral telemetry.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>2016 Capstone Dimension</th>
+                            <th>Original Public-Sector Limitation</th>
+                            <th>2026 Choice Architecture & Data Analytics Upgrade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Executive & Political Sponsorship</strong></td>
+                            <td>Deferred political alignment as an external constraint beyond administrative control.</td>
+                            <td><strong>Reputational Choice Architecture:</strong> Automated public transparency defaults and open compliance scorecards make non-adoption visible to voters, bondholders, and external audit courts—shifting executive incentives organically.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control Monitoring Cadence</strong></td>
+                            <td>Relied on staff manually reviewing periodic fiscal reports (such as AUDESP), which 51% neglected.</td>
+                            <td><strong>Real-Time Deterministic Telemetry:</strong> Continuous SQL invariants and Power BI exception queues intercept anomalies (duplicate payments, threshold breaches) at transaction time rather than post-facto audit cycles.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diagnostic Validation</strong></td>
+                            <td>Descriptive and documentary legal synthesis based on practitioner observation.</td>
+                            <td><strong>Econometric & Mixed-Methods Rigor:</strong> Panel regression modeling (STATA/Python) correlating internal control maturity indices with audit rejection rates, paired with structured behavioral telemetry.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <p>Whether governing municipal budgets or enterprise AI agents, the foundational principle remains unchanged: <strong>durable governance is built at the intersection of human incentives, transparent defaults, and deterministic system controls</strong>.</p>
 
@@ -661,7 +677,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
 
     <!-- TEMPLATE 5: AUTONOMY PARADOX -->
     <template id="tpl-autonomy-paradox">
-        <div class="mermaid-source hidden">flowchart TD
+        <script type="text/plain" class="mermaid-source">flowchart TD
     IN["<b>Unstructured Input</b><br/><i>Multi-Currency Invoices, POs & Logs</i>"] --> LLM["<b>Probabilistic Layer (LLM / Skill)</b><br/><i>Semantic Extraction & Line-Item Mapping</i>"]
     LLM --> GATE{"<b>Deterministic Policy Gate</b><br/><i>Python & SQL Invariants</i>"}
     GATE -->|"Pass: Exact Match & Tolerance OK"| COMMIT["<b>ACID Ledger Commit</b><br/><i>Automated Straight-Through Processing</i>"]
@@ -672,7 +688,7 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
     style LLM fill:#e0f2fe,stroke:#0284c7,color:#0f172a
     style GATE fill:#fef3c7,stroke:#d97706,color:#0f172a
     style COMMIT fill:#dcfce7,stroke:#16a34a,color:#0f172a
-    style AUDIT fill:#fee2e2,stroke:#dc2626,color:#0f172a</div>
+    style AUDIT fill:#fee2e2,stroke:#dc2626,color:#0f172a</script>
         <div class="article-body">
             <h2>1. The Anatomy of an Enterprise AI Rollback</h2>
             <p>Across enterprise software and corporate operations, a quiet pattern has emerged behind the headlines of generative AI adoption: high-profile autonomous agent pilots are being rolled back or heavily restricted within months of production launch. These rollbacks rarely occur because the underlying Large Language Model lacks linguistic fluency. They happen because organizations commit a fundamental systems-architecture error—treating <strong>probabilistic token generators</strong> as if they were <strong>deterministic accounting engines</strong>.</p>
@@ -683,37 +699,39 @@ async def run_debiasing_pipeline(hypothesis: StrategicHypothesis, llm_client) ->
             </div>
 
             <h2>2. Probabilistic Reasoning vs. Deterministic Controls</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Operational Layer</th>
-                        <th>Pure End-to-End LLM Agent (Fragile)</th>
-                        <th>Hybrid Bounded-Autonomy Architecture (Production-Grade)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Document Ingestion</strong></td>
-                        <td>LLM extracts fields and infers missing tax or FX values heuristically.</td>
-                        <td>LLM extracts raw fields into a strict schema; missing or ambiguous fields trigger explicit <code>NULL</code> flags.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>3-Way Matching & Tax</strong></td>
-                        <td>Prompt instructions ask the model to "verify if invoice matches PO and GST rules."</td>
-                        <td>Deterministic Python/SQL engine checks exact PO tolerances, NZ GST (15% vs. 0% cross-border SaaS), and credit-note offsets.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Duplicate & Fraud Defense</strong></td>
-                        <td>Relies on conversational context window memory.</td>
-                        <td>Database-level composite unique constraints and historical hash checks block duplicate invoice IDs.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Auditability & Governance</strong></td>
-                        <td>Non-deterministic prose explanations that shift across runs.</td>
-                        <td>Immutable <code>audit_exceptions</code> SQL table logging rule codes, variance amounts, and human sign-off timestamps.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operational Layer</th>
+                            <th>Pure End-to-End LLM Agent (Fragile)</th>
+                            <th>Hybrid Bounded-Autonomy Architecture (Production-Grade)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Document Ingestion</strong></td>
+                            <td>LLM extracts fields and infers missing tax or FX values heuristically.</td>
+                            <td>LLM extracts raw fields into a strict schema; missing or ambiguous fields trigger explicit <code>NULL</code> flags.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3-Way Matching & Tax</strong></td>
+                            <td>Prompt instructions ask the model to "verify if invoice matches PO and GST rules."</td>
+                            <td>Deterministic Python/SQL engine checks exact PO tolerances, NZ GST (15% vs. 0% cross-border SaaS), and credit-note offsets.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Duplicate & Fraud Defense</strong></td>
+                            <td>Relies on conversational context window memory.</td>
+                            <td>Database-level composite unique constraints and historical hash checks block duplicate invoice IDs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Auditability & Governance</strong></td>
+                            <td>Non-deterministic prose explanations that shift across runs.</td>
+                            <td>Immutable <code>audit_exceptions</code> SQL table logging rule codes, variance amounts, and human sign-off timestamps.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>3. Technical Implementation: Deterministic Reconciliation Gate in Python & SQL</h2>
             <p>In my applied reconciliation workflows combining Python Agent Skills, MySQL, and Power BI, edge cases—such as a 0% NZ GST USD SaaS invoice, a duplicate submission, or a vendor credit note—are intercepted deterministically before any financial commitment occurs:</p>
@@ -792,11 +810,11 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
 
     <!-- TEMPLATE 6: MARKOWITZ PORTFOLIO OPTIMIZATION (USP MBA + LIVE SIMULATOR) -->
     <template id="tpl-markowitz-quantitative-allocation">
-        <div class="mermaid-source hidden">flowchart TD
+        <script type="text/plain" class="mermaid-source">flowchart TD
     UNIV["<b>1. Asset Universe (IBrX50 Index)</b><br/><i>50 Liquid B3 Equities · 4-Year Daily Log Returns (2018–2021)</i>"] --> CORR["<b>2. Correlation Screening Filter</b><br/><i>Isolate 10 Cross-Sector Equities with Low / Negative Pairwise Correlation</i>"]
     CORR --> COV["<b>3. 10×10 Variance-Covariance Matrix</b><br/><i>Quantifying Pairwise Co-Movement & Systemic Risk Offsets</i>"]
     COV --> OPT{"<b>4. Constrained Non-Linear Solver (GRG)</b><br/><i>Subject to: ∑wᵢ = 1, wᵢ ≥ 0 (Long-Only)</i>"}
-    
+
     OPT -->|"Minimize Portfolio Variance (σ²)"| MINV["<b>Minimum Variance Portfolio</b><br/><i>Daily Volatility: 1.200% (-34.9% vs. Index)</i>"]
     OPT -->|"Maximize Sharpe Ratio (Rₚ - Rꜰ) / σₚ"| MAXS["<b>Optimal Tangency Portfolio (Max Sharpe)</b><br/><i>Mean Daily Return: 0.144% vs. Index 0.021%</i>"]
 
@@ -807,11 +825,11 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
     style CORR fill:#e0f2fe,stroke:#0284c7,color:#0f172a
     style COV fill:#fef3c7,stroke:#d97706,color:#0f172a
     style MINV fill:#dcfce7,stroke:#16a34a,color:#0f172a
-    style MAXS fill:#fae8ff,stroke:#9333ea,color:#0f172a</div>
+    style MAXS fill:#fae8ff,stroke:#9333ea,color:#0f172a</script>
         <div class="article-body">
             <h2>1. Overcoming Intuitive Forecasting and "False Diversification"</h2>
             <p>When allocating capital under uncertainty, human intuition systematically fails. As Daniel Kahneman and Amos Tversky demonstrated in their research on <em>insensitivity to predictability</em>, decision-makers routinely forecast asset performance by relying on narrative representativeness—equating a compelling company story with future returns while ignoring statistical variance. Andrew Lo’s <em>Adaptive Markets Hypothesis</em> further explains how our evolutionary drive to detect patterns leads investors to see structure in market noise.</p>
-            <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they collapse simultaneously during systemic market stress. Risk reduction comes not from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
+            <p>A common manifestation of this cognitive trap is <strong>false diversification</strong>: holding ten different assets that feel distinct, yet share high positive covariance—meaning they tend to fall together during systemic market stress. Risk reduction comes not from the number of assets held, but from engineering low or negative pairwise correlation across the portfolio.</p>
 
             <div class="my-6 p-5 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl font-sans text-sm text-slate-800">
                 <strong>Quantitative Thesis:</strong> Rather than guessing individual winners, Modern Portfolio Theory (Markowitz, 1952) treats capital allocation as a constrained quadratic optimization problem—filtering an equity universe by minimum pairwise correlation (2,420 negative vs. 944 positive pairwise correlations across the IBrX50) and solving for the Efficient Frontier across risk profiles.
@@ -871,121 +889,125 @@ def validate_invoice_deterministically(inv: ExtractedInvoice, po_balance: Decima
             <h2>3. Empirical Backtest Results & 10-Asset Universe (2018–2021)</h2>
             <p>Screening all 50 equities in Brazil's <strong>IBrX50 index</strong> from January 2018 through December 2021—a window capturing emerging-market rate cycles and the 2020 pandemic liquidity shock—isolated 10 cross-sector assets with low or negative pairwise covariance. Even before optimization, simply combining these 10 negatively correlated stocks in equal 100-share lots cut daily volatility from <strong>1.843%</strong> (IBrX50) down to <strong>1.304%</strong>:</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ticker & Company</th>
-                        <th>Sector</th>
-                        <th>Mean Daily Return</th>
-                        <th>Daily Volatility (σ)</th>
-                        <th>Min Variance Weight</th>
-                        <th>Max Sharpe Weight</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>BBSE3</strong> (BB Seguridade)</td>
-                        <td>Insurance & Pension</td>
-                        <td>-0.034%</td>
-                        <td>1.91%</td>
-                        <td><strong>29%</strong></td>
-                        <td>0%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>B3SA3</strong> (B3 Exchange)</td>
-                        <td>Financial Services</td>
-                        <td>-0.034%</td>
-                        <td>2.07%</td>
-                        <td><strong>11%</strong></td>
-                        <td>0%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>BRAP4</strong> (Bradespar)</td>
-                        <td>Mining & Materials</td>
-                        <td>-0.034%</td>
-                        <td>2.07%</td>
-                        <td><strong>9%</strong></td>
-                        <td>0%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>CCRO3</strong> (CCR S.A.)</td>
-                        <td>Logistics & Transport</td>
-                        <td>-0.034%</td>
-                        <td>2.87%</td>
-                        <td><strong>14%</strong></td>
-                        <td>0%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>VVBR3</strong> (Vibra Energia)</td>
-                        <td>Energy Distribution</td>
-                        <td>+0.022%</td>
-                        <td>2.83%</td>
-                        <td><strong>15%</strong></td>
-                        <td>0%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>PETR4</strong> (Petrobras)</td>
-                        <td>Oil, Gas & Biofuels</td>
-                        <td>+0.055%</td>
-                        <td>3.28%</td>
-                        <td><strong>11%</strong></td>
-                        <td><strong>10%</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>BPAC11</strong> (BTG Pactual)</td>
-                        <td>Investment Banking</td>
-                        <td>+0.154%</td>
-                        <td>3.32%</td>
-                        <td>0%</td>
-                        <td><strong>90%</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>CYRE3 / ITUB4 / COGN3</strong></td>
-                        <td>Real Estate / Bank / Ed</td>
-                        <td>-0.207% to +0.015%</td>
-                        <td>3.39% – 3.83%</td>
-                        <td><strong>11%</strong> (Combined)</td>
-                        <td>0%</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticker & Company</th>
+                            <th>Sector</th>
+                            <th>Mean Daily Return</th>
+                            <th>Daily Volatility (σ)</th>
+                            <th>Min Variance Weight</th>
+                            <th>Max Sharpe Weight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BBSE3</strong> (BB Seguridade)</td>
+                            <td>Insurance & Pension</td>
+                            <td>-0.034%</td>
+                            <td>1.91%</td>
+                            <td><strong>29%</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B3SA3</strong> (B3 Exchange)</td>
+                            <td>Financial Services</td>
+                            <td>-0.034%</td>
+                            <td>2.07%</td>
+                            <td><strong>11%</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BRAP4</strong> (Bradespar)</td>
+                            <td>Mining & Materials</td>
+                            <td>-0.034%</td>
+                            <td>2.07%</td>
+                            <td><strong>9%</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CCRO3</strong> (CCR S.A.)</td>
+                            <td>Logistics & Transport</td>
+                            <td>-0.034%</td>
+                            <td>2.87%</td>
+                            <td><strong>14%</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VVBR3</strong> (Vibra Energia)</td>
+                            <td>Energy Distribution</td>
+                            <td>+0.022%</td>
+                            <td>2.83%</td>
+                            <td><strong>15%</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PETR4</strong> (Petrobras)</td>
+                            <td>Oil, Gas & Biofuels</td>
+                            <td>+0.055%</td>
+                            <td>3.28%</td>
+                            <td><strong>11%</strong></td>
+                            <td><strong>10%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BPAC11</strong> (BTG Pactual)</td>
+                            <td>Investment Banking</td>
+                            <td>+0.154%</td>
+                            <td>3.32%</td>
+                            <td>0%</td>
+                            <td><strong>90%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>CYRE3 / ITUB4 / COGN3</strong></td>
+                            <td>Real Estate / Bank / Ed</td>
+                            <td>-0.207% to +0.015%</td>
+                            <td>3.39% – 3.83%</td>
+                            <td><strong>11%</strong> (Combined)</td>
+                            <td>0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Portfolio Strategy (2018–2021 Daily Series)</th>
-                        <th>Mean Daily Return</th>
-                        <th>Daily Volatility (σ)</th>
-                        <th>Risk-Return Structural Role</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>IBrX50 Benchmark Index</strong></td>
-                        <td>0.021%</td>
-                        <td>1.843%</td>
-                        <td>Market baseline (50-stock capitalization-weighted index).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Equal-Weight Base Basket (10 Stocks)</strong></td>
-                        <td>0.013%</td>
-                        <td>1.304%</td>
-                        <td>Unoptimized 100-share allocation; correlation filter alone cuts volatility by ~29%.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Minimum Variance Portfolio</strong></td>
-                        <td>-0.012%</td>
-                        <td><strong>1.200%</strong></td>
-                        <td>Capital preservation anchor; reduces daily volatility by 34.9% vs. benchmark.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Optimal Tangency Portfolio (Max Sharpe)</strong></td>
-                        <td><strong>0.144%</strong></td>
-                        <td>3.010%</td>
-                        <td>Maximizes risk-adjusted excess return over the Selic risk-free rate.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Portfolio Strategy (2018–2021 Daily Series)</th>
+                            <th>Mean Daily Return</th>
+                            <th>Daily Volatility (σ)</th>
+                            <th>Risk-Return Structural Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IBrX50 Benchmark Index</strong></td>
+                            <td>0.021%</td>
+                            <td>1.843%</td>
+                            <td>Market baseline (50-stock capitalization-weighted index).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Equal-Weight Base Basket (10 Stocks)</strong></td>
+                            <td>0.013%</td>
+                            <td>1.304%</td>
+                            <td>Unoptimized 100-share allocation; correlation filter alone cuts volatility by ~29%.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Minimum Variance Portfolio</strong></td>
+                            <td>-0.012%</td>
+                            <td><strong>1.200%</strong></td>
+                            <td>Capital preservation anchor; reduces daily volatility by 34.9% vs. benchmark.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Optimal Tangency Portfolio (Max Sharpe)</strong></td>
+                            <td><strong>0.144%</strong></td>
+                            <td>3.010%</td>
+                            <td>Maximizes risk-adjusted excess return over the Selic risk-free rate.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>4. Vectorized Python Implementation (SciPy SLSQP Optimizer)</h2>
             <p>While the original thesis automated live <code>GOOGLEFINANCE</code> ingestion and GRG Nonlinear Solver optimization inside a multi-tab spreadsheet architecture (<code>Dados</code>, <code>Correlação</code>, <code>Marko10 ATIVOS</code>, and <code>Backtest</code>) with long-only constraints (<code>∑wᵢ = 1, wᵢ ≥ 0</code>), the exact quadratic optimization translates cleanly into production Python using <code>numpy</code> and <code>scipy.optimize</code>:</p>
@@ -1031,7 +1053,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
     }</code></pre>
 
             <h2>5. From Financial Portfolios to Enterprise Capital Allocation</h2>
-            <p>While developed for equity selection on the B3 exchange, the underlying mathematical architecture applies directly to corporate finance and product strategy: any multi-product company allocating capital across R&D bets, inventory SKUs, or regional markets faces a covariance matrix. Quantifying cross-asset correlation prevents organizations from over-concentrating risk in correlated initiatives.</p>
+            <p>While developed for equity selection on the B3 exchange, the underlying mathematical architecture applies directly to corporate finance and product strategy: any multi-product company allocating capital across R&D bets, inventory SKUs, or regional markets faces a covariance matrix. Quantifying cross-asset correlation helps organizations avoid over-concentrating risk in correlated initiatives.</p>
 
             <div class="mt-8 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
                 <p class="font-bold text-slate-700 uppercase tracking-wider mb-2">References & Quantitative Foundations</p>
@@ -1045,7 +1067,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
 
     <!-- TEMPLATE 7: NZ SISP SOVEREIGNTY + MYPATH CASE STUDY (MBI800) -->
     <template id="tpl-nz-sisp-sovereignty">
-        <div class="mermaid-source hidden">erDiagram
+        <script type="text/plain" class="mermaid-source">erDiagram
     FACULTY ||--o{ COURSE : administers
     COURSE ||--o{ ENROLMENT : contains
     STUDENT ||--o{ ENROLMENT : completes
@@ -1081,7 +1103,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
         string RiskCategory
         date AlertDate
         string InterventionStatus
-    }</div>
+    }</script>
         <div class="article-body">
             <h2>1. Systems Thinking: Why Manual Spreadsheets Persist</h2>
             <p>Having led the deployment of educational management platforms across more than 200 schools, I have consistently observed that operational bottlenecks in education rarely stem from a lack of software—they stem from <strong>architectural fragmentation</strong>. When Student Management Systems (SMS), Learning Management Systems (LMS), and finance ledgers operate in disconnected silos, staff compensate by exporting unencrypted CSV spreadsheets and emailing them across departments.</p>
@@ -1096,49 +1118,51 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
             <h2>2. Regulatory & Cultural Imperatives in Aotearoa New Zealand</h2>
             <p>In New Zealand, modernizing educational data infrastructure cannot begin with predictive AI dashboards; it must begin with statutory privacy compliance and Treaty-aligned data governance:</p>
             <ul>
-                <li><strong>Privacy Act 2020 (IPP 1, 3A, 5 & 11):</strong> Collecting sensitive student wellbeing indicators without defined necessity breaches IPP 1 (purpose limitation), while emailing unencrypted student records or projecting unfiltered dashboards breaches IPP 5 (storage and security safeguards) and IPP 11 (disclosure limits).</li>
+                <li><strong>Privacy Act 2020 (IPP 1, 3A, 5 & 11):</strong> Collecting sensitive student wellbeing indicators without defined necessity breaches IPP 1 (purpose limitation), while emailing unencrypted student records or projecting unfiltered dashboards risks breaching IPP 5 (storage and security safeguards) and IPP 11 (disclosure limits).</li>
                 <li><strong>Te Tiriti o Waitangi & Māori Data Sovereignty:</strong> Guided by <em>Te Mana Raraunga</em> principles (Rangatiratanga, Kaitiakitanga, and Kotahitanga) and WAI 2575 principles, Māori learner data is recognized as <em>taonga</em>. Storing sensitive student records in offshore cloud regions without Iwi governance creates jurisdictional alienation and erodes community trust.</li>
             </ul>
 
             <h2>3. Applied Case Audit: Redesigning the "MyPath" Student Support Platform</h2>
             <p>A critical failure mode in tertiary analytics occurs when institutions deploy student-support platforms without consulting Indigenous stakeholders (Mendelow high-legitimacy groups) or grounding metrics in holistic wellbeing models. Auditing the <strong>"MyPath" Student Support Platform</strong> scenario exposes four systemic design flaws—and illustrates how Privacy-by-Design (Cavoukian, 2009) and Treaty-aligned governance resolve them:</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Architectural Dimension</th>
-                        <th>Flawed "MyPath" Baseline</th>
-                        <th>Statutory & Cultural Breach</th>
-                        <th>Culturally & Legally Aligned Redesign</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Data Residency & Authority</strong></td>
-                        <td>Offshore cloud storage with no Iwi or Pasifika governance veto.</td>
-                        <td>Breaches Te Tiriti Article 2 (<em>tino rangatiratanga</em>) and <em>Te Mana Raraunga</em>.</td>
-                        <td>Repatriate to onshore Aotearoa cloud regions under an <strong>Iwi & Pasifika Governance Council</strong> with purpose veto rights.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Consent & Enrolment</strong></td>
-                        <td>Forced auto-enrolment capturing sensitive wellbeing indicators without choice.</td>
-                        <td>Violates Privacy Act IPP 1 (necessity) and IPP 3 (notification); echoes 2017 MSD Inquiry precedent.</td>
-                        <td>Replace auto-enrolment with granular, informed <strong>opt-in consent</strong> and transparent purpose notices.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Wellbeing Metrics & AI Nudges</strong></td>
-                        <td>Reduces wellbeing to raw attendance/clicks; treats family duties as disengagement.</td>
-                        <td>Bypasses <strong>Te Whare Tapa Whā</strong> (<em>wairua</em>, <em>whānau</em>) and <strong>Fonofale</strong>; omits <em>talanoa</em>.</td>
-                        <td>Co-design holistic wellbeing indicators via <em>talanoa</em> dialogue and audit automated nudges for deficit framing.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Dashboard Access Control</strong></td>
-                        <td>Projecting unmasked student risk dashboards in open staff meetings.</td>
-                        <td>Breaches IPP 5 (security safeguards) and causes unauthorized disclosure (IPP 11).</td>
-                        <td>Enforce least-privilege <strong>Role-Based Access Control (RBAC)</strong> and masked aggregate views for general meetings.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Architectural Dimension</th>
+                            <th>Flawed "MyPath" Baseline</th>
+                            <th>Statutory & Cultural Breach</th>
+                            <th>Culturally & Legally Aligned Redesign</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Residency & Authority</strong></td>
+                            <td>Offshore cloud storage with no Iwi or Pasifika governance veto.</td>
+                            <td>Breaches Te Tiriti Article 2 (<em>tino rangatiratanga</em>) and <em>Te Mana Raraunga</em>.</td>
+                            <td>Repatriate to onshore Aotearoa cloud regions under an <strong>Iwi & Pasifika Governance Council</strong> with purpose veto rights.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consent & Enrolment</strong></td>
+                            <td>Forced auto-enrolment capturing sensitive wellbeing indicators without choice.</td>
+                            <td>Violates Privacy Act IPP 1 (necessity) and IPP 3 (notification); echoes 2017 MSD Inquiry precedent.</td>
+                            <td>Replace auto-enrolment with granular, informed <strong>opt-in consent</strong> and transparent purpose notices.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wellbeing Metrics & AI Nudges</strong></td>
+                            <td>Reduces wellbeing to raw attendance/clicks; treats family duties as disengagement.</td>
+                            <td>Bypasses <strong>Te Whare Tapa Whā</strong> (<em>wairua</em>, <em>whānau</em>) and <strong>Fonofale</strong>; omits <em>talanoa</em>.</td>
+                            <td>Co-design holistic wellbeing indicators via <em>talanoa</em> dialogue and audit automated nudges for deficit framing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dashboard Access Control</strong></td>
+                            <td>Projecting unmasked student risk dashboards in open staff meetings.</td>
+                            <td>Breaches IPP 5 (security safeguards) and causes unauthorized disclosure (IPP 11).</td>
+                            <td>Enforce least-privilege <strong>Role-Based Access Control (RBAC)</strong> and masked aggregate views for general meetings.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>4. ISO 31000 Risk Register & Phased 36-Month Roadmap</h2>
             <p>Evaluating organizational, technical, and cultural risks on an <strong>ISO 31000 Likelihood × Impact</strong> matrix proves why foundational plumbing must precede predictive analytics. Paired with <strong>Lewin’s (1947) Unfreeze–Change–Refreeze</strong> change model, delivery is sequenced across three horizons:</p>
@@ -1162,7 +1186,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
 
     <!-- TEMPLATE 8: SCHOOLBRIDGE ARCHITECTURE + 3NF + LIVE PROTOTYPE (MBI801 & MBI802) -->
     <template id="tpl-schoolbridge-system-architecture">
-        <div class="mermaid-source hidden">sequenceDiagram
+        <script type="text/plain" class="mermaid-source">sequenceDiagram
     actor Volunteer
     participant UI as ShiftBookingForm
     participant Ctrl as BookingController
@@ -1186,7 +1210,7 @@ def optimize_markowitz_portfolio(prices_df: pd.DataFrame, risk_free_daily: float
     else remainingSlots == 0
         DB-->>Ctrl: ROLLBACK
         Ctrl-->>UI: ErrorDTO (Shift Full)
-    end</div>
+    end</script>
         <div class="article-body">
             <h2>1. Why Community Software Demands Enterprise Engineering Rigor</h2>
             <p>A primary school donation and volunteer shift portal appears deceptively simple on the surface. Yet real-world operational constraints make it a rich systems-engineering challenge: sharp traffic bursts on event mornings, minimal tolerance for double-booked volunteer shifts, strict statutory duties under New Zealand's <strong>Privacy Act 2020</strong>, and deep cultural alignment with <em>Te Ao Māori</em> values.</p>
@@ -1247,7 +1271,7 @@ COMMIT;</code></pre>
                     </a>
                 </div>
             </div>
-            
+
             <p class="text-sm text-slate-500 italic mt-6 pt-4 border-t border-slate-100">System architecture designed by Thiago Leal (MBI801, Auckland).</p>
 
             <div class="mt-6 pt-6 border-t border-slate-200 font-sans text-xs text-slate-500 space-y-1">
@@ -1261,209 +1285,426 @@ COMMIT;</code></pre>
     </template>
 
     <!-- =====================================================================
-         CLEAN METADATA INDEX, CREDENTIAL COMPOUNDS, RENDERER & SIMULATOR
+         BILINGUAL ENGINE (EN DEFAULT / PT), METADATA, RENDERER & SIMULATOR
          ===================================================================== -->
     <script>
+        let currentLang = 'en';
+        let currentFilter = 'all';
+        let activeCredKey = null;
+        let currentOpenArticleId = null;
+
+        const UI_TEXT = {
+            en: {
+                page_title: "Thiago Leal | Business Transformation & Applied Analytics",
+                nav_location: "Auckland, New Zealand",
+                nav_projects: "Projects (8)",
+                nav_pillars: "How I Work",
+                hero_kicker: "Business Transformation · Applied Analytics · Auckland, NZ",
+                hero_title: "I turn messy operational problems into simple, data-driven systems.",
+                hero_bio: `Hi, I'm <strong class="text-white">Thiago Leal</strong>. Over the past 20 years, I've led businesses and transformation projects in Brazil, including scaling an EdTech company into <strong class="text-white">200+ public schools</strong>. Today I'm in Auckland finishing my Master's in Business Analytics, using Python, SQL, Power BI, and practical AI to help companies make faster, clearer decisions.`,
+                cred_prompt: "Background & toolkit (click any item to see details):",
+                cred_btn_mbi: "MBI Business Analytics (Yoobee, NZ)",
+                cred_btn_mba: "MBA Finance & Management (USP)",
+                cred_btn_neuro: "Neuroeconomics & NLP Practitioner",
+                cred_btn_gov: "GWU / FGV Governance",
+                cred_subjects_label: "Core Subjects & Focus Areas:",
+                hero_cta_primary: "Explore Projects & Case Studies ↓",
+                hero_cta_secondary: "Connect on LinkedIn",
+                projects_title: "Projects, Case Studies & Writing",
+                projects_subtitle: "Practical analyses, live simulators, prototypes, and Python/SQL code from my work and postgraduate research.",
+                filter_all: "All (8)",
+                filter_behavioural: "Decision Science (3)",
+                filter_governance: "Finance & Controls (3)",
+                filter_nz: "NZ Case Studies (2)",
+                featured_badge: "Featured",
+                pillars_kicker: "How I Work",
+                pillars_title: "Connecting Business Reality with Data & Tech",
+                p1_title: "Practical Choice Design",
+                p1_desc: "Setting up defaults, interfaces, and workflows so the easiest option for users is also the right one.",
+                p2_title: "Human & AI Decisions",
+                p2_desc: "Using behavioural economics and NLP to spot cognitive blind spots and stop AI tools from just telling us what we want to hear.",
+                p3_title: "Finance & Guardrails",
+                p3_desc: "Pairing financial discipline with simple Python and SQL checks so automated processes don't leak cash or fail audits.",
+                p4_title: "NZ Systems & Privacy",
+                p4_desc: "Applying lessons from scaling EdTech across 200+ schools to build clean databases aligned with NZ Privacy Act 2020.",
+                reader_back: "← Back to All Projects",
+                reader_footer_title: "Discuss this project or explore code implementations",
+                reader_footer_sub: "Connect on LinkedIn or view Python/SQL repositories on GitHub.",
+                reader_btn_linkedin: "Connect on LinkedIn",
+                reader_btn_github: "View GitHub",
+                reader_pt_notice: "",
+                footer_role: "Business Transformation & Applied Analytics · Auckland, NZ",
+                sim_conservative: "Profile: Conservative (Min Variance)",
+                sim_balanced: "Profile: Balanced Efficient Frontier",
+                sim_aggressive: "Profile: Aggressive (Max Sharpe)",
+                sim_risk_vs_index: "Risk vs. Index",
+                sim_alpha_day: "Alpha/Day"
+            },
+            pt: {
+                page_title: "Thiago Leal | Transformação de Negócios & Analytics Aplicado",
+                nav_location: "Auckland, Nova Zelândia",
+                nav_projects: "Projetos (8)",
+                nav_pillars: "Como Trabalho",
+                hero_kicker: "Transformação de Negócios · Analytics Aplicado · Auckland, NZ",
+                hero_title: "Transformo problemas operacionais complexos em sistemas simples e orientados a dados.",
+                hero_bio: `Olá, sou <strong class="text-white">Thiago Leal</strong>. Nos últimos 20 anos, liderei empresas e projetos de transformação no Brasil, incluindo a expansão de uma EdTech para <strong class="text-white">mais de 200 escolas públicas</strong>. Hoje estou em Auckland concluindo meu Mestrado em Business Analytics, usando Python, SQL, Power BI e IA prática para ajudar empresas a tomarem decisões mais rápidas e claras.`,
+                cred_prompt: "Formação e ferramentas (clique em qualquer item para ver detalhes):",
+                cred_btn_mbi: "Mestrado Business Analytics (Yoobee, NZ)",
+                cred_btn_mba: "MBA Finanças e Gestão (USP)",
+                cred_btn_neuro: "Neuroeconomia & Master em PNL",
+                cred_btn_gov: "Governança GWU / FGV",
+                cred_subjects_label: "Principais Disciplinas e Áreas de Foco:",
+                hero_cta_primary: "Explorar Projetos e Estudos ↓",
+                hero_cta_secondary: "Conectar no LinkedIn",
+                projects_title: "Projetos, Estudos de Caso e Artigos",
+                projects_subtitle: "Análises práticas, simuladores interativos, protótipos e códigos em Python/SQL da minha atuação e pesquisa de pós-graduação.",
+                filter_all: "Todos (8)",
+                filter_behavioural: "Ciência da Decisão (3)",
+                filter_governance: "Finanças e Controles (3)",
+                filter_nz: "Casos da NZ (2)",
+                featured_badge: "Destaque",
+                pillars_kicker: "Como Trabalho",
+                pillars_title: "Conectando Realidade de Negócios com Dados e Tecnologia",
+                p1_title: "Design Prático de Escolhas",
+                p1_desc: "Configurando padrões, interfaces e fluxos para que a opção mais fácil para o usuário seja também a mais correta.",
+                p2_title: "Decisões Humanas e IA",
+                p2_desc: "Usando economia comportamental e PNL para identificar pontos cegos cognitivos e evitar que ferramentas de IA apenas confirmem nossos vieses.",
+                p3_title: "Finanças e Controles",
+                p3_desc: "Combinando disciplina financeira com validações simples em Python e SQL para que processos automatizados não gerem perdas ou falhas de auditoria.",
+                p4_title: "Sistemas e Privacidade na NZ",
+                p4_desc: "Aplicando lições da escala em mais de 200 escolas para estruturar bancos de dados limpos e alinhados ao Privacy Act 2020 da Nova Zelândia.",
+                reader_back: "← Voltar para Todos os Projetos",
+                reader_footer_title: "Discuta este projeto ou explore o código",
+                reader_footer_sub: "Conecte-se no LinkedIn ou veja os repositórios Python/SQL no GitHub.",
+                reader_btn_linkedin: "Conectar no LinkedIn",
+                reader_btn_github: "Ver GitHub",
+                reader_pt_notice: "Nota: O conteúdo técnico completo deste estudo de caso, códigos e referências estão publicados originalmente em inglês para o mercado internacional.",
+                footer_role: "Transformação de Negócios & Analytics Aplicado · Auckland, NZ",
+                sim_conservative: "Perfil: Conservador (Mínima Variância)",
+                sim_balanced: "Perfil: Fronteira Eficiente Balanceada",
+                sim_aggressive: "Perfil: Agressivo (Máximo Sharpe)",
+                sim_risk_vs_index: "Risco vs. Índice",
+                sim_alpha_day: "Alfa/Dia"
+            }
+        };
+
         const ARTICLES = [
             {
                 id: "markowitz-quantitative-allocation",
                 category: "governance",
                 featured: true,
-                tag: "Quantitative Finance · USP MBA Thesis",
                 badgeStyle: "bg-amber-50 text-amber-800",
-                readTime: "Live Simulator",
-                date: "USP MBA Finance",
-                title: "My USP Finance Thesis: Building a Live Portfolio Risk Simulator (B3 IBrX50)",
-                summary: "An interactive Markowitz Efficient Frontier tool built from my MBA thesis (graded 9/10), testing how correlation filtering reduces daily equity volatility compared to the market index.",
-                ctaLabel: "Open Live Simulator",
-                diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+                en: {
+                    tag: "Quantitative Finance · USP MBA Thesis",
+                    readTime: "Live Simulator",
+                    date: "USP MBA Finance",
+                    title: "My USP Finance Thesis: Building a Live Portfolio Risk Simulator (B3 IBrX50)",
+                    summary: "An interactive Markowitz Efficient Frontier tool built from my MBA thesis (graded 9/10), testing how correlation filtering reduces daily equity volatility compared to the market index.",
+                    ctaLabel: "Open Live Simulator",
+                    diagramTitle: "Figure 6: Ten-Stage Markowitz Correlation Filtering & Efficient Frontier Pipeline"
+                },
+                pt: {
+                    tag: "Finanças Quantitativas · Tese MBA USP",
+                    readTime: "Simulador ao Vivo",
+                    date: "MBA Finanças USP",
+                    title: "Minha Tese na USP: Construindo um Simulador Interativo de Risco de Portfólio (IBrX50)",
+                    summary: "Ferramenta interativa da Fronteira Eficiente de Markowitz baseada na minha tese de MBA (nota 9/10), testando como o filtro de correlação reduz a volatilidade diária frente ao índice.",
+                    ctaLabel: "Abrir Simulador Interativo",
+                    diagramTitle: "Figura 6: Pipeline de Filtro de Correlação e Fronteira Eficiente de Markowitz"
+                }
             },
             {
                 id: "schoolbridge-system-architecture",
                 category: "nz-case",
                 featured: true,
-                tag: "Systems & SQL · NZ Case Study",
                 badgeStyle: "bg-purple-50 text-purple-700",
-                readTime: "Live Prototype",
-                date: "November 2026",
-                title: "Building a Privacy-First School Donation Portal with SQL Row Locking",
-                summary: "How I translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 rules into a 3NF MySQL schema, concurrency-safe shift bookings, and a working bilingual prototype.",
-                ctaLabel: "View Prototype & Architecture",
-                diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+                en: {
+                    tag: "Systems & SQL · NZ Case Study",
+                    readTime: "Live Prototype",
+                    date: "November 2026",
+                    title: "Building a Privacy-First School Donation Portal with SQL Row Locking",
+                    summary: "How I translated Koha, Kaitiakitanga, and NZ Privacy Act 2020 rules into a 3NF MySQL schema, concurrency-safe shift bookings, and a working bilingual prototype.",
+                    ctaLabel: "View Prototype & Architecture",
+                    diagramTitle: "Figure 8: Concurrency-Safe Shift Booking & Asynchronous Notification Sequence"
+                },
+                pt: {
+                    tag: "Sistemas e SQL · Caso na NZ",
+                    readTime: "Protótipo ao Vivo",
+                    date: "Novembro 2026",
+                    title: "Portal Escolar de Doações com Foco em Privacidade e Controle de Concorrência SQL",
+                    summary: "Como traduzi valores Māori (Koha e Kaitiakitanga) e o NZ Privacy Act 2020 em um esquema MySQL 3FN, reserva segura contra concorrência e um protótipo bilíngue funcional.",
+                    ctaLabel: "Ver Protótipo e Arquitetura",
+                    diagramTitle: "Figura 8: Sequência de Reserva Segura contra Concorrência e Notificação Assíncrona"
+                }
             },
             {
                 id: "autonomy-paradox",
                 category: "governance",
-                tag: "Enterprise AI · Financial Controls",
                 badgeStyle: "bg-emerald-50 text-emerald-700",
-                readTime: "Code & Write-up",
-                date: "December 2026",
-                title: "Why Enterprise AI Projects Get Rolled Back (and How Simple Python/SQL Checks Prevent It)",
-                summary: "A practical look at why 97% LLM accuracy isn't enough for accounts payable, paired with a deterministic Python/MySQL validation gate that catches GST errors and duplicate invoices.",
-                ctaLabel: "Read Write-up & Code",
-                diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
+                en: {
+                    tag: "Enterprise AI · Financial Controls",
+                    readTime: "Code & Write-up",
+                    date: "December 2026",
+                    title: "Why Enterprise AI Projects Get Rolled Back (and How Simple Python/SQL Checks Prevent It)",
+                    summary: "A practical look at why 97% LLM accuracy isn't enough for accounts payable, paired with a deterministic Python/MySQL validation gate that catches GST errors and duplicate invoices.",
+                    ctaLabel: "Read Write-up & Code",
+                    diagramTitle: "Figure 5: Bounded Autonomy Control Loop for Financial & Operational AI"
+                },
+                pt: {
+                    tag: "IA Corporativa · Controles Financeiros",
+                    readTime: "Código e Análise",
+                    date: "Dezembro 2026",
+                    title: "Por que Projetos de IA Corporativa São Cancelados (e Como Checagens em Python/SQL Evitam Isso)",
+                    summary: "Uma visão prática de por que 97% de precisão em LLMs não basta para contas a pagar, com uma camada determinística em Python/MySQL que bloqueia duplicidades e erros fiscais.",
+                    ctaLabel: "Ler Análise e Código",
+                    diagramTitle: "Figura 5: Fluxo de Autonomia Controlada para IA Financeira e Operacional"
+                }
             },
             {
                 id: "nz-sisp-sovereignty",
                 category: "nz-case",
-                tag: "Strategic IS · New Zealand",
                 badgeStyle: "bg-indigo-50 text-indigo-700",
-                readTime: "Case Study",
-                date: "November 2026",
-                title: "Connecting Siloed Student Data in NZ Tertiary Education",
-                summary: "Drawing on 7+ years scaling EdTech across 200+ schools to audit the 'MyPath' student support case under NZ Privacy Act 2020, ISO 31000 risk, and Māori Data Sovereignty.",
-                ctaLabel: "Read Case Study",
-                diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
+                en: {
+                    tag: "Strategic IS · New Zealand",
+                    readTime: "Case Study",
+                    date: "November 2026",
+                    title: "Connecting Siloed Student Data in NZ Tertiary Education",
+                    summary: "Drawing on 7+ years scaling EdTech across 200+ schools to audit the 'MyPath' student support case under NZ Privacy Act 2020, ISO 31000 risk, and Māori Data Sovereignty.",
+                    ctaLabel: "Read Case Study",
+                    diagramTitle: "Figure 7: Normalized Relational Schema & 36-Month API Modernization Architecture"
+                },
+                pt: {
+                    tag: "SI Estratégico · Nova Zelândia",
+                    readTime: "Estudo de Caso",
+                    date: "Novembro 2026",
+                    title: "Integrando Dados Fragmentados de Alunos no Ensino Superior da Nova Zelândia",
+                    summary: "Aplicando 7+ anos escalando EdTech em 200+ escolas para auditar o caso 'MyPath' sob o Privacy Act 2020, gestão de riscos ISO 31000 e Soberania de Dados Māori.",
+                    ctaLabel: "Ler Estudo de Caso",
+                    diagramTitle: "Figura 7: Esquema Relacional Normalizado e Arquitetura de Modernização via API"
+                }
             },
             {
                 id: "system-1-ai",
                 category: "behavioural",
-                tag: "Decision Science · AI Workflows",
                 badgeStyle: "bg-amber-50 text-amber-700",
-                readTime: "8 min read",
-                date: "December 2026",
-                title: "Why Most AI Prompts Give Biased Answers (and How to Stress-Test Them)",
-                summary: "How casual prompting triggers confirmation bias and AI sycophancy in business strategy, plus a Python/Pydantic setup that forces an adversarial red-team review.",
-                ctaLabel: "Read Write-up & Code",
-                diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
+                en: {
+                    tag: "Decision Science · AI Workflows",
+                    readTime: "8 min read",
+                    date: "December 2026",
+                    title: "Why Most AI Prompts Give Biased Answers (and How to Stress-Test Them)",
+                    summary: "How casual prompting triggers confirmation bias and AI sycophancy in business strategy, plus a Python/Pydantic setup that forces an adversarial red-team review.",
+                    ctaLabel: "Read Write-up & Code",
+                    diagramTitle: "Figure 2: Cognitive Framing & Multi-Agent Red-Teaming Architecture"
+                },
+                pt: {
+                    tag: "Ciência da Decisão · Fluxos de IA",
+                    readTime: "8 min de leitura",
+                    date: "Dezembro 2026",
+                    title: "Por que a Maioria dos Prompts de IA Gera Respostas Enviesadas (e Como Testá-los)",
+                    summary: "Como prompts informais amplificam o viés de confirmação e a bajulação algorítmica na estratégia, mais uma arquitetura em Python/Pydantic para revisão crítica automatizada.",
+                    ctaLabel: "Ler Análise e Código",
+                    diagramTitle: "Figura 2: Enquadramento Cognitivo e Arquitetura Multiagente de Red-Teaming"
+                }
             },
             {
                 id: "digital-choice-architecture-nudge",
                 category: "behavioural",
-                tag: "Behavioural Design · Nudge",
                 badgeStyle: "bg-sky-50 text-sky-700",
-                readTime: "9 min read",
-                date: "December 2026",
-                title: "Nudges vs. Sludge: How to Design Fairer Defaults in Apps and AI",
-                summary: "Translating Thaler and Sunstein's NUDGES framework into practical UI defaults, transparent pricing, and Python guardrails for high-stakes AI recommendations.",
-                ctaLabel: "Read Write-up & Code",
-                diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
+                en: {
+                    tag: "Behavioural Design · Nudge",
+                    readTime: "9 min read",
+                    date: "December 2026",
+                    title: "Nudges vs. Sludge: How to Design Fairer Defaults in Apps and AI",
+                    summary: "Translating Thaler and Sunstein's NUDGES framework into practical UI defaults, transparent pricing, and Python guardrails for high-stakes AI recommendations.",
+                    ctaLabel: "Read Write-up & Code",
+                    diagramTitle: "Figure 1: Choice Architecture Governance & Feedback Pipeline in Digital Products"
+                },
+                pt: {
+                    tag: "Design Comportamental · Nudge",
+                    readTime: "9 min de leitura",
+                    date: "Dezembro 2026",
+                    title: "Nudges vs. Sludge: Como Projetar Padrões Mais Justos em Aplicativos e IA",
+                    summary: "Traduzindo o framework NUDGES de Thaler e Sunstein em padrões práticos de interface, precificação transparente e guardrails em Python para recomendações de IA.",
+                    ctaLabel: "Ler Análise e Código",
+                    diagramTitle: "Figura 1: Governança de Arquitetura de Escolhas em Produtos Digitais"
+                }
             },
             {
                 id: "ai-elearning-cognitive-load",
                 category: "behavioural",
-                tag: "EdTech & XAI · Research",
                 badgeStyle: "bg-rose-50 text-rose-700",
-                readTime: "Research Framework",
-                date: "December 2026",
-                title: "When Adaptive Learning AI Penalises Multilingual Students",
-                summary: "A mixed-methods evaluation (NASA-TLX, SUS, and Talanoa interviews) showing how adaptive platforms mistake second-language translation time for poor comprehension.",
-                ctaLabel: "Read Research Framework",
-                diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
+                en: {
+                    tag: "EdTech & XAI · Research",
+                    readTime: "Research Framework",
+                    date: "December 2026",
+                    title: "When Adaptive Learning AI Penalises Multilingual Students",
+                    summary: "A mixed-methods evaluation (NASA-TLX, SUS, and Talanoa interviews) showing how adaptive platforms mistake second-language translation time for poor comprehension.",
+                    ctaLabel: "Read Research Framework",
+                    diagramTitle: "Figure 3: Explanatory Sequential Mixed-Methods Evaluation Architecture"
+                },
+                pt: {
+                    tag: "EdTech & XAI · Pesquisa",
+                    readTime: "Modelo de Pesquisa",
+                    date: "Dezembro 2026",
+                    title: "Quando a IA de Ensino Adaptativo Penaliza Estudantes Multilíngues",
+                    summary: "Uma avaliação de métodos mistos (NASA-TLX, SUS e entrevistas Talanoa) mostrando como plataformas adaptativas confundem tempo de tradução com falta de compreensão.",
+                    ctaLabel: "Ler Modelo de Pesquisa",
+                    diagramTitle: "Figura 3: Arquitetura de Avaliação Sequencial Explicativa de Métodos Mistos"
+                }
             },
             {
                 id: "gwu-internal-control-governance",
                 category: "governance",
-                tag: "Governance · GWU / FGV Capstone",
                 badgeStyle: "bg-teal-50 text-teal-800",
-                readTime: "Capstone Summary",
-                date: "GWU / CAF / FGV Capstone",
-                title: "Why Compliance Laws Fail Without Stakeholder Buy-In",
-                summary: "Adapted from my GWU/CAF/FGV capstone on public-sector internal controls—pairing Three Lines of Defense with stakeholder diagnostics, OKRs, and ERP workflows.",
-                ctaLabel: "Read Capstone Summary",
-                diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
+                en: {
+                    tag: "Governance · GWU / FGV Capstone",
+                    readTime: "Capstone Summary",
+                    date: "GWU / CAF / FGV Capstone",
+                    title: "Why Compliance Laws Fail Without Stakeholder Buy-In",
+                    summary: "Adapted from my GWU/CAF/FGV capstone on public-sector internal controls—pairing Three Lines of Defense with stakeholder diagnostics, OKRs, and ERP workflows.",
+                    ctaLabel: "Read Capstone Summary",
+                    diagramTitle: "Figure 4: Three Lines of Defense & Stakeholder-Aligned Governance Architecture"
+                },
+                pt: {
+                    tag: "Governança · Capstone GWU / FGV",
+                    readTime: "Resumo do Capstone",
+                    date: "Capstone GWU / CAF / FGV",
+                    title: "Por que Leis de Compliance Falham Sem Engajamento dos Stakeholders",
+                    summary: "Adaptado do meu capstone na GWU/CAF/FGV sobre controles internos no setor público, unindo Três Linhas de Defesa, diagnóstico de stakeholders, OKRs e fluxos de ERP.",
+                    ctaLabel: "Ler Resumo do Capstone",
+                    diagramTitle: "Figura 4: Três Linhas de Defesa e Arquitetura de Governança Alinhada"
+                }
             }
         ];
 
         const CREDENTIALS_INFO = {
             mbi: {
-                subtitle: "Postgraduate Specialization · Yoobee Colleges, Auckland NZ",
-                title: "Master of Business Informatics (MBI) — Business Analytics",
-                desc: "Integrates technical data engineering with enterprise strategy and Aotearoa regulatory governance to turn raw institutional data into strategic advantage.",
-                compounds: [
-                    "Data Analytics & Predictive Modeling",
-                    "Business Intelligence (BI)",
-                    "Business Strategy & Transformation",
-                    "Strategic IS Planning (SISP)",
-                    "Systems Analysis & 3NF Databases",
-                    "NZ Privacy Act 2020 & Māori Data Sovereignty",
-                    "Applied Research Methodology"
-                ],
                 articleId: "nz-sisp-sovereignty",
-                actionLabel: "Read NZ Strategic IS & Data Sovereignty Case Study →",
                 extUrl: "https://www.yoobee.ac.nz/courses/technology/business-analytics",
-                extLabel: "Programme Overview (Yoobee NZ) ↗"
+                en: {
+                    subtitle: "Postgraduate Specialization · Yoobee Colleges, Auckland NZ",
+                    title: "Master of Business Informatics (MBI) — Business Analytics",
+                    desc: "Integrates technical data engineering with enterprise strategy and Aotearoa regulatory governance to turn raw institutional data into strategic advantage.",
+                    compounds: ["Data Analytics & Predictive Modeling", "Business Intelligence (BI)", "Business Strategy & Transformation", "Strategic IS Planning (SISP)", "Systems Analysis & 3NF Databases", "NZ Privacy Act 2020 & Māori Data Sovereignty", "Applied Research Methodology"],
+                    actionLabel: "Read NZ Strategic IS & Data Sovereignty Case Study →",
+                    extLabel: "Programme Overview (Yoobee NZ) ↗"
+                },
+                pt: {
+                    subtitle: "Especialização de Pós-Graduação · Yoobee Colleges, Auckland NZ",
+                    title: "Master of Business Informatics (MBI) — Business Analytics",
+                    desc: "Integra engenharia de dados com estratégia corporativa e governança regulatória da Nova Zelândia para transformar dados brutos em vantagem estratégica.",
+                    compounds: ["Análise de Dados e Modelagem Preditiva", "Business Intelligence (BI)", "Estratégia e Transformação de Negócios", "Planejamento Estratégico de SI", "Análise de Sistemas e Bancos 3FN", "NZ Privacy Act 2020 e Soberania de Dados", "Metodologia de Pesquisa Aplicada"],
+                    actionLabel: "Ler Estudo de Caso de SI na Nova Zelândia →",
+                    extLabel: "Detalhes do Programa (Yoobee NZ) ↗"
+                }
             },
             mba: {
-                subtitle: "Completed Master's Degree · University of São Paulo (USP)",
-                title: "MBA in Finance & Management",
-                desc: "Rigorous quantitative finance and executive management program focused on capital allocation, risk-adjusted returns, and corporate value creation (thesis graded 9.0/10).",
-                compounds: [
-                    "Corporate Finance & Valuation",
-                    "Capital Markets & Portfolio Optimization",
-                    "Managerial Accounting & Margin Control",
-                    "Financial Risk & Derivatives",
-                    "Macroeconomics & Fixed Income",
-                    "Strategic Management & Capital Budgeting"
-                ],
                 articleId: "markowitz-quantitative-allocation",
-                actionLabel: "Open Live Markowitz Efficient Frontier Simulator →"
+                en: {
+                    subtitle: "Completed Master's Degree · University of São Paulo (USP)",
+                    title: "MBA in Finance & Management",
+                    desc: "Rigorous quantitative finance and executive management program focused on capital allocation, risk-adjusted returns, and corporate value creation (thesis graded 9.0/10).",
+                    compounds: ["Corporate Finance & Valuation", "Capital Markets & Portfolio Optimization", "Managerial Accounting & Margin Control", "Financial Risk & Derivatives", "Macroeconomics & Fixed Income", "Strategic Management & Capital Budgeting"],
+                    actionLabel: "Open Live Markowitz Efficient Frontier Simulator →"
+                },
+                pt: {
+                    subtitle: "Pós-Graduação Concluída · Universidade de São Paulo (USP)",
+                    title: "MBA em Finanças e Gestão",
+                    desc: "Programa rigoroso de finanças quantitativas e gestão executiva focado em alocação de capital, retorno ajustado ao risco e geração de valor (tese nota 9,0/10).",
+                    compounds: ["Finanças Corporativas e Valuation", "Mercado de Capitais e Otimização de Carteiras", "Contabilidade Gerencial e Margens", "Risco Financeiro e Derivativos", "Macroeconomia e Renda Fixa", "Gestão Estratégica e Orçamento de Capital"],
+                    actionLabel: "Abrir Simulador da Fronteira Eficiente de Markowitz →"
+                }
             },
             neuro: {
-                subtitle: "Behavioral Science & Master Practitioner Certification",
-                title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
-                desc: "Bridges empirical decision neuroscience with precision communication frameworks to reduce cognitive blind spots in user interfaces, leadership, and AI prompting.",
-                compounds: [
-                    "Dual-Process Cognition (System 1 / System 2)",
-                    "Choice Architecture & Nudges",
-                    "Cognitive Biases & Heuristics",
-                    "Precision Linguistic Framing (Meta-Model)",
-                    "Perceptual Positions & Stakeholder Alignment",
-                    "Human-AI Epistemic Calibration"
-                ],
                 articleId: "system-1-ai",
-                actionLabel: "Read AI Prompting & Red-Teaming Write-up →"
+                en: {
+                    subtitle: "Behavioral Science & Master Practitioner Certification",
+                    title: "Neuroeconomics & Neuro-Linguistic Programming (NLP)",
+                    desc: "Bridges empirical decision neuroscience with precision communication frameworks to reduce cognitive blind spots in user interfaces, leadership, and AI prompting.",
+                    compounds: ["Dual-Process Cognition (System 1 / System 2)", "Choice Architecture & Nudges", "Cognitive Biases & Heuristics", "Precision Linguistic Framing (Meta-Model)", "Perceptual Positions & Stakeholder Alignment", "Human-AI Epistemic Calibration"],
+                    actionLabel: "Read AI Prompting & Red-Teaming Write-up →"
+                },
+                pt: {
+                    subtitle: "Ciência Comportamental e Certificação Master Practitioner",
+                    title: "Neuroeconomia & Programação Neurolinguística (PNL)",
+                    desc: "Conecta neurociência da decisão com comunicação de precisão para reduzir pontos cegos cognitivos em interfaces, liderança e uso estratégico de IA.",
+                    compounds: ["Cognição Dual (Sistema 1 / Sistema 2)", "Arquitetura de Escolhas e Nudges", "Vieses Cognitivos e Heurísticas", "Enquadramento Linguístico (Metamodelo)", "Alinhamento de Stakeholders", "Calibração Humano-IA"],
+                    actionLabel: "Ler Análise sobre Vieses e Red-Teaming em IA →"
+                }
             },
             gov: {
-                subtitle: "GWU · CAF · FGV Executive Capstone (2016)",
-                title: "Governance, Internal Controls & Public-Sector Compliance",
-                desc: "Capstone research on Critical Success Factors for implementing Internal Control systems in Public Administration—bridging statutory compliance with stakeholder diagnostics (Savage et al.) and human-centered change management (thesis graded A).",
-                compounds: [
-                    "Three Lines of Defense & Internal Control",
-                    "Stakeholder Power/Threat Matrix (Ambiguous Actors)",
-                    "Fiscal Responsibility & Anti-Corruption Compliance",
-                    "NLP & Coaching for Change Adoption",
-                    "OKR Goal Transparency & ERP / LMS Integration",
-                    "Public Accountability & Openness Principles"
-                ],
                 articleId: "gwu-internal-control-governance",
-                actionLabel: "Read GWU / CAF / FGV Governance Summary →"
+                en: {
+                    subtitle: "GWU · CAF · FGV Executive Capstone (2016)",
+                    title: "Governance, Internal Controls & Public-Sector Compliance",
+                    desc: "Capstone research on Critical Success Factors for implementing Internal Control systems in Public Administration—bridging statutory compliance with stakeholder diagnostics and human-centered change management (thesis graded A).",
+                    compounds: ["Three Lines of Defense & Internal Control", "Stakeholder Power/Threat Matrix", "Fiscal Responsibility & Anti-Corruption", "NLP & Coaching for Change Adoption", "OKR Goal Transparency & ERP / LMS", "Public Accountability & Openness"],
+                    actionLabel: "Read GWU / CAF / FGV Governance Summary →"
+                },
+                pt: {
+                    subtitle: "Capstone Executivo GWU · CAF · FGV (2016)",
+                    title: "Governança, Controles Internos e Compliance Público",
+                    desc: "Pesquisa sobre Fatores Críticos de Sucesso na implementação de Controle Interno na Administração Pública, integrando compliance legal, diagnóstico de stakeholders e gestão de mudanças (nota A).",
+                    compounds: ["Três Linhas de Defesa e Controle Interno", "Matriz de Stakeholders (Atores Ambíguos)", "Responsabilidade Fiscal e Anticorrupção", "PNL e Coaching para Adoção de Mudanças", "Transparência via OKRs e ERP / LMS", "Accountability e Publicidade"],
+                    actionLabel: "Ler Resumo de Governança GWU / CAF / FGV →"
+                }
             },
             stack: {
-                subtitle: "Applied Data Engineering, BI & Econometrics",
-                title: "Technical Analytics & Statistical Stack",
-                desc: "End-to-end production toolkit connecting econometric modeling, relational database integrity, deterministic Python guardrails, and executive Power BI telemetry.",
-                compounds: [
-                    "Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)",
-                    "SQL & MySQL (3NF Schema, ACID, Row Locking)",
-                    "Power BI (DAX, Star Schema, Executive KPIs)",
-                    "STATA (Econometrics & Panel Regression)",
-                    "Mermaid.js & UML Architecture"
-                ],
                 articleId: "schoolbridge-system-architecture",
-                actionLabel: "Inspect 3NF SQL & Concurrency Architecture →"
+                en: {
+                    subtitle: "Applied Data Engineering, BI & Econometrics",
+                    title: "Technical Analytics & Statistical Stack",
+                    desc: "End-to-end production toolkit connecting econometric modeling, relational database integrity, deterministic Python guardrails, and executive Power BI telemetry.",
+                    compounds: ["Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)", "SQL & MySQL (3NF Schema, ACID, Row Locking)", "Power BI (DAX, Star Schema, Executive KPIs)", "STATA (Econometrics & Panel Regression)", "Mermaid.js & UML Architecture"],
+                    actionLabel: "Inspect 3NF SQL & Concurrency Architecture →"
+                },
+                pt: {
+                    subtitle: "Engenharia de Dados Aplicada, BI e Econometria",
+                    title: "Stack Técnico de Analytics e Estatística",
+                    desc: "Conjunto prático de ferramentas conectando modelagem econométrica, integridade de bancos relacionais, validações em Python e dashboards executivos em Power BI.",
+                    compounds: ["Python (Pandas, NumPy, SciPy, Pydantic, FastAPI)", "SQL e MySQL (Esquema 3FN, ACID, Row Locking)", "Power BI (DAX, Star Schema, KPIs Executivos)", "STATA (Econometria e Regressão em Painel)", "Mermaid.js e Arquitetura UML"],
+                    actionLabel: "Ver Arquitetura SQL 3FN e Concorrência →"
+                }
             }
         };
 
-        let activeCredKey = null;
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+            document.title = UI_TEXT[lang].page_title;
 
-        function toggleCredential(key, btnEl) {
-            const drawer = document.getElementById('credential-drawer');
-            const info = CREDENTIALS_INFO[key];
-            if (!drawer || !info) return;
-
-            document.querySelectorAll('.cred-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-amber-400', 'bg-white/20');
-            });
-
-            if (activeCredKey === key) {
-                drawer.classList.add('hidden');
-                activeCredKey = null;
-                return;
+            const btnEn = document.getElementById('lang-btn-en');
+            const btnPt = document.getElementById('lang-btn-pt');
+            if (lang === 'en') {
+                btnEn.className = "px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer";
+                btnPt.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer";
+            } else {
+                btnPt.className = "px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 transition cursor-pointer";
+                btnEn.className = "px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition cursor-pointer";
             }
 
-            activeCredKey = key;
-            btnEl.classList.add('ring-2', 'ring-amber-400', 'bg-white/20');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (UI_TEXT[lang][key] !== undefined) {
+                    el.innerHTML = UI_TEXT[lang][key];
+                }
+            });
+
+            renderCards(currentFilter);
+
+            if (activeCredKey) {
+                populateCredentialDrawer(activeCredKey);
+            }
+
+            if (currentOpenArticleId) {
+                openArticle(currentOpenArticleId, false);
+            }
+        }
+
+        function populateCredentialDrawer(key) {
+            const base = CREDENTIALS_INFO[key];
+            if (!base) return;
+            const info = base[currentLang];
 
             document.getElementById('cred-subtitle').textContent = info.subtitle;
             document.getElementById('cred-title').textContent = info.title;
@@ -1480,18 +1721,36 @@ COMMIT;</code></pre>
             actionBtn.textContent = info.actionLabel;
             actionBtn.onclick = () => {
                 closeCredential();
-                openArticle(info.articleId);
+                openArticle(base.articleId);
             };
 
             const extLink = document.getElementById('cred-ext-link');
-            if (info.extUrl) {
-                extLink.href = info.extUrl;
+            if (base.extUrl) {
+                extLink.href = base.extUrl;
                 extLink.textContent = info.extLabel;
                 extLink.classList.remove('hidden');
             } else {
                 extLink.classList.add('hidden');
             }
+        }
 
+        function toggleCredential(key, btnEl) {
+            const drawer = document.getElementById('credential-drawer');
+            if (!drawer || !CREDENTIALS_INFO[key]) return;
+
+            document.querySelectorAll('.cred-btn').forEach(b => {
+                b.classList.remove('ring-2', 'ring-amber-400', 'bg-white/20');
+            });
+
+            if (activeCredKey === key) {
+                drawer.classList.add('hidden');
+                activeCredKey = null;
+                return;
+            }
+
+            activeCredKey = key;
+            btnEl.classList.add('ring-2', 'ring-amber-400', 'bg-white/20');
+            populateCredentialDrawer(key);
             drawer.classList.remove('hidden');
         }
 
@@ -1505,29 +1764,34 @@ COMMIT;</code></pre>
         }
 
         function renderCards(filter = 'all') {
+            currentFilter = filter;
             const grid = document.getElementById('articles-grid');
             if (!grid) return;
             const filtered = filter === 'all' ? ARTICLES : ARTICLES.filter(a => a.category === filter);
-            
-            grid.innerHTML = filtered.map(article => `
+            const featuredLabel = UI_TEXT[currentLang].featured_badge;
+
+            grid.innerHTML = filtered.map(article => {
+                const t = article[currentLang];
+                return `
                 <div onclick="openArticle('${article.id}')" class="bg-white rounded-2xl border ${article.featured ? 'border-amber-300/80 ring-1 ring-amber-200/60' : 'border-slate-200/90'} p-6 flex flex-col justify-between cursor-pointer card-hover">
                     <div>
                         <div class="flex items-center justify-between gap-2 text-xs font-bold mb-3">
                             <div class="flex items-center gap-2 flex-wrap">
-                                ${article.featured ? '<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] uppercase tracking-wider">Featured</span>' : ''}
-                                <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${article.tag}</span>
+                                ${article.featured ? `<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] uppercase tracking-wider">${featuredLabel}</span>` : ''}
+                                <span class="px-2.5 py-1 rounded-md ${article.badgeStyle}">${t.tag}</span>
                             </div>
-                            <span class="text-slate-400 font-medium shrink-0">${article.readTime}</span>
+                            <span class="text-slate-400 font-medium shrink-0">${t.readTime}</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${article.title}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-6">${article.summary}</p>
+                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3">${t.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">${t.summary}</p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-900">
-                        <span>${article.ctaLabel || 'Read Write-up'}</span>
+                        <span>${t.ctaLabel}</span>
                         <span class="text-amber-600">→</span>
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function filterArticles(category, clickedBtn) {
@@ -1542,33 +1806,49 @@ COMMIT;</code></pre>
             renderCards(category);
         }
 
-        async function openArticle(id) {
+        async function openArticle(id, shouldScroll = true) {
             const article = ARTICLES.find(a => a.id === id);
             const tpl = document.getElementById(`tpl-${id}`);
             if (!article || !tpl) return;
 
+            const prevSliderEl = document.getElementById('markowitz-slider');
+            const prevSliderVal = prevSliderEl ? Number(prevSliderEl.value) : 25;
+
+            currentOpenArticleId = id;
+            const t = article[currentLang];
+            const ui = UI_TEXT[currentLang];
+
             const clone = tpl.content.cloneNode(true);
-            const mermaidCode = clone.querySelector('.mermaid-source').textContent.trim();
-            const bodyContent = clone.querySelector('.article-body').innerHTML;
+            const mermaidEl = clone.querySelector('.mermaid-source');
+            const mermaidCode = mermaidEl ? mermaidEl.textContent.trim() : '';
+            const bodyEl = clone.querySelector('.article-body');
+            const bodyContent = bodyEl ? bodyEl.innerHTML : '';
 
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('hero-section').classList.add('hidden');
             const readerView = document.getElementById('reader-view');
             const readerContent = document.getElementById('reader-content');
-            
-            readerContent.innerHTML = `
-                <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-amber-600 mb-3">
-                    <span>${article.tag}</span>
-                    <span>•</span>
-                    <span class="text-slate-400">${article.date}</span>
-                    <span>•</span>
-                    <span class="text-slate-400">${article.readTime}</span>
+
+            const ptNoticeHtml = currentLang === 'pt' ? `
+                <div class="mb-6 px-4 py-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 font-sans">
+                    ${ui.reader_pt_notice}
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">${article.title}</h1>
-                <p class="text-lg text-slate-500 leading-relaxed pb-8 mb-8 border-b border-slate-100">${article.summary}</p>
-                
+            ` : '';
+
+            readerContent.innerHTML = `
+                ${ptNoticeHtml}
+                <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-amber-600 mb-3">
+                    <span>${t.tag}</span>
+                    <span>•</span>
+                    <span class="text-slate-400">${t.date}</span>
+                    <span>•</span>
+                    <span class="text-slate-400">${t.readTime}</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">${t.title}</h1>
+                <p class="text-lg text-slate-500 leading-relaxed pb-8 mb-8 border-b border-slate-100">${t.summary}</p>
+
                 <div class="my-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">${article.diagramTitle}</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">${t.diagramTitle}</p>
                     <div class="mermaid flex justify-center overflow-x-auto">${mermaidCode}</div>
                 </div>
 
@@ -1578,33 +1858,40 @@ COMMIT;</code></pre>
 
                 <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
                     <div>
-                        <p class="text-sm font-bold text-slate-900">Discuss this project or explore code implementations</p>
-                        <p class="text-xs text-slate-500">Connect on LinkedIn or view Python/SQL repositories on GitHub.</p>
+                        <p class="text-sm font-bold text-slate-900">${ui.reader_footer_title}</p>
+                        <p class="text-xs text-slate-500">${ui.reader_footer_sub}</p>
                     </div>
                     <div class="flex gap-3">
                         <a href="https://www.linkedin.com/in/thiagofleal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-700 transition">
-                            Connect on LinkedIn
+                            ${ui.reader_btn_linkedin}
                         </a>
                         <a href="https://github.com/TFernandesLeal" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-semibold rounded-lg hover:bg-slate-50 transition">
-                            View GitHub
+                            ${ui.reader_btn_github}
                         </a>
                     </div>
                 </div>
             `;
 
             readerView.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (window.mermaidInstance) {
-                await window.mermaidInstance.run({ querySelector: '.mermaid' });
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             if (id === 'markowitz-quantitative-allocation') {
-                initMarkowitzSim();
+                initMarkowitzSim(shouldScroll ? 25 : prevSliderVal);
+            }
+
+            if (window.mermaidInstance && mermaidCode) {
+                try {
+                    await window.mermaidInstance.run({ nodes: readerContent.querySelectorAll('.mermaid') });
+                } catch (err) {
+                    console.warn('Mermaid diagram render warning:', err);
+                }
             }
         }
 
         function closeArticle() {
+            currentOpenArticleId = null;
             document.getElementById('reader-view').classList.add('hidden');
             document.getElementById('home-view').classList.remove('hidden');
             document.getElementById('hero-section').classList.remove('hidden');
@@ -1636,8 +1923,10 @@ COMMIT;</code></pre>
             return { x: Number(vol.toFixed(3)), y: Number(ret.toFixed(3)) };
         }
 
-        function initMarkowitzSim() {
+        function initMarkowitzSim(initialVal = 25) {
             const canvas = document.getElementById('markowitzChart');
+            const slider = document.getElementById('markowitz-slider');
+            if (slider) slider.value = initialVal;
             if (!canvas || typeof Chart === 'undefined') return;
 
             const frontierCurve = [];
@@ -1653,7 +1942,7 @@ COMMIT;</code></pre>
                     datasets: [
                         {
                             label: 'Selected Portfolio',
-                            data: [computeFrontierPoint(0.25)],
+                            data: [computeFrontierPoint(initialVal / 100)],
                             backgroundColor: '#fbbf24',
                             borderColor: '#ffffff',
                             borderWidth: 2,
@@ -1712,30 +2001,40 @@ COMMIT;</code></pre>
                 }
             });
 
-            updateMarkowitzSim(25);
+            updateMarkowitzSim(initialVal);
         }
 
         function updateMarkowitzSim(sliderVal) {
             const alpha = Number(sliderVal) / 100;
             const pt = computeFrontierPoint(alpha);
+            const ui = UI_TEXT[currentLang];
 
             const badge = document.getElementById('sim-profile-badge');
-            if (alpha < 0.30) {
-                badge.textContent = "Profile: Conservative (Min Variance)";
-                badge.className = "px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start sm:self-center";
-            } else if (alpha < 0.75) {
-                badge.textContent = "Profile: Balanced Efficient Frontier";
-                badge.className = "px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold self-start sm:self-center";
-            } else {
-                badge.textContent = "Profile: Aggressive (Max Sharpe)";
-                badge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold self-start sm:self-center";
+            if (badge) {
+                if (alpha < 0.30) {
+                    badge.textContent = ui.sim_conservative;
+                    badge.className = "px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold self-start sm:self-center";
+                } else if (alpha < 0.75) {
+                    badge.textContent = ui.sim_balanced;
+                    badge.className = "px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold self-start sm:self-center";
+                } else {
+                    badge.textContent = ui.sim_aggressive;
+                    badge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold self-start sm:self-center";
+                }
             }
 
-            document.getElementById('sim-ret').textContent = `${pt.y >= 0 ? '+' : ''}${pt.y.toFixed(3)}%`;
-            document.getElementById('sim-vol').textContent = `${pt.x.toFixed(2)}%`;
+            const retEl = document.getElementById('sim-ret');
+            const volEl = document.getElementById('sim-vol');
+            const benchEl = document.getElementById('sim-bench');
+            if (retEl) retEl.textContent = `${pt.y >= 0 ? '+' : ''}${pt.y.toFixed(3)}%`;
+            if (volEl) volEl.textContent = `${pt.x.toFixed(2)}%`;
 
             const volDiff = (((pt.x - 1.843) / 1.843) * 100).toFixed(1);
-            document.getElementById('sim-bench').textContent = volDiff <= 0 ? `${volDiff}% Risk vs. Index` : `+${(pt.y - 0.021).toFixed(3)}% Alpha/Day`;
+            if (benchEl) {
+                benchEl.textContent = volDiff <= 0
+                    ? `${volDiff}% ${ui.sim_risk_vs_index}`
+                    : `+${(pt.y - 0.021).toFixed(3)}% ${ui.sim_alpha_day}`;
+            }
 
             if (markowitzChartInstance) {
                 markowitzChartInstance.data.datasets[0].data = [pt];
@@ -1761,7 +2060,8 @@ COMMIT;</code></pre>
             }
         }
 
-        renderCards();
+        // Initial boot in English
+        setLanguage('en');
     </script>
 </body>
 </html>
